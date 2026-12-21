@@ -543,6 +543,8 @@
     "product_title_typography": "Tipografía del nombre del producto",
     "x_position": "Posición horizontal",
     "y_position": "Posición vertical",
+    "show_savings": "Mostrar el porcentaje de descuento",
+    "show_policies": "Mostrar las políticas de la tienda",
     "enable_sticky_add_to_cart": "Barra fija de agregar al carrito",
     "sticky_add_to_cart": "Agregar al carrito fijo",
     "actions_display_style": "Estilo del menú",

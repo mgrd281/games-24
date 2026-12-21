@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "Navigacijska staza",
+    "share": "Podijeli",
+    "copy_link": "Kopiraj poveznicu",
+    "copied": "Poveznica je kopirana",
+    "copy_error": "Kopiranje poveznice nije uspjelo",
+    "discount": "Uštedite {{ percent }} %",
+    "related": "Možda će vam se svidjeti i"
+  },
   "blocks": {
     "load_video": "Učitaj videozapis: {{ description }}",
     "sold_out": "Rasprodano",

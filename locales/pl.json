@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "Ścieżka nawigacji",
+    "share": "Udostępnij",
+    "copy_link": "Kopiuj link",
+    "copied": "Link skopiowany",
+    "copy_error": "Nie udało się skopiować linku",
+    "discount": "Oszczędzasz {{ percent }}%",
+    "related": "Może Ci się też spodobać"
+  },
   "blocks": {
     "load_video": "Załaduj film: {{ description }}",
     "sold_out": "Wyprzedane",

@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "Asukoharada",
+    "share": "Jaga",
+    "copy_link": "Kopeeri link",
+    "copied": "Link kopeeritud",
+    "copy_error": "Linki ei õnnestunud kopeerida",
+    "discount": "Säästa {{ percent }}%",
+    "related": "Sulle võivad meeldida ka"
+  },
   "accessibility": {
     "account": "Konto",
     "active_filters": "Aktiivsed filtrid:",

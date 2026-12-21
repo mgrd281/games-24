@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "Naršymo kelias",
+    "share": "Bendrinti",
+    "copy_link": "Kopijuoti nuorodą",
+    "copied": "Nuoroda nukopijuota",
+    "copy_error": "Nepavyko nukopijuoti nuorodos",
+    "discount": "Sutaupykite {{ percent }} %",
+    "related": "Jums taip pat gali patikti"
+  },
   "blocks": {
     "load_video": "Įkelti vaizdo įrašą „{{ description }}“",
     "sold_out": "Išparduota",

@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "導覽路徑",
+    "share": "分享",
+    "copy_link": "複製連結",
+    "copied": "已複製連結",
+    "copy_error": "無法複製連結",
+    "discount": "省下 {{ percent }}%",
+    "related": "您可能也會喜歡"
+  },
   "blocks": {
     "load_video": "載入影片：{{ description }}",
     "sold_out": "售罄",

@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "ნავიგაციის ბილიკი",
+    "share": "გაზიარება",
+    "copy_link": "ბმულის კოპირება",
+    "copied": "ბმული დაკოპირდა",
+    "copy_error": "ბმულის კოპირება ვერ მოხერხდა",
+    "discount": "{{ percent }}%-იანი ფასდაკლება",
+    "related": "შეიძლება ასევე მოგეწონოთ"
+  },
   "accessibility": {
     "account": "ანგარიში",
     "active_filters": "აქტიური ფილტრები:",

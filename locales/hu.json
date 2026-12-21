@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "Navigációs útvonal",
+    "share": "Megosztás",
+    "copy_link": "Hivatkozás másolása",
+    "copied": "Hivatkozás kimásolva",
+    "copy_error": "Nem sikerült másolni a hivatkozást",
+    "discount": "{{ percent }}% kedvezmény",
+    "related": "Ezek is tetszhetnek"
+  },
   "blocks": {
     "load_video": "Videó betöltése: {{ description }}",
     "sold_out": "Elfogyott",

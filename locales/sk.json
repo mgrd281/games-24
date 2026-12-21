@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "Navigačná cesta",
+    "share": "Zdieľať",
+    "copy_link": "Kopírovať odkaz",
+    "copied": "Odkaz bol skopírovaný",
+    "copy_error": "Odkaz sa nepodarilo skopírovať",
+    "discount": "Ušetríte {{ percent }} %",
+    "related": "Mohlo by sa vám páčiť aj"
+  },
   "blocks": {
     "load_video": "Načítať video: {{ description }}",
     "sold_out": "Vypredané",

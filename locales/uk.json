@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "Шлях навігації",
+    "share": "Поділитися",
+    "copy_link": "Копіювати посилання",
+    "copied": "Посилання скопійовано",
+    "copy_error": "Не вдалося скопіювати посилання",
+    "discount": "Знижка {{ percent }} %",
+    "related": "Вам також може сподобатися"
+  },
   "accessibility": {
     "account": "Обліковий запис",
     "active_filters": "Активні фільтри:",

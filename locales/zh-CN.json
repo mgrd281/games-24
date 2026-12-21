@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "面包屑导航",
+    "share": "分享",
+    "copy_link": "复制链接",
+    "copied": "链接已复制",
+    "copy_error": "无法复制链接",
+    "discount": "节省 {{ percent }}%",
+    "related": "您可能还喜欢"
+  },
   "blocks": {
     "load_video": "加载视频：{{ description }}",
     "sold_out": "售罄",

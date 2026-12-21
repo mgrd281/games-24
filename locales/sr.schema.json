@@ -787,6 +787,8 @@
     "enable_filtering": "Filteri",
     "enable_grid_density": "Kontrola mrežnog rasporeda",
     "enable_sorting": "Sortiranje",
+    "show_savings": "Prikaži procenat popusta",
+    "show_policies": "Prikaži smernice prodavnice",
     "enable_sticky_add_to_cart": "Fiksirana traka za dodavanje u korpu",
     "enable_sticky_content": "Fiksirani sadržaj na desktopu",
     "enable_video_looping": "Ponavljanje videa u petlji",

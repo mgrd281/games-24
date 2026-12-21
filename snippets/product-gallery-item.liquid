@@ -1,0 +1,40 @@
+{% doc %}
+  Image, video or model content shared by the grid and the carousel.
+  @param {object} media - Gallery item
+  @param {object} block_settings - Gallery block settings
+  @param {string} sizes - Responsive image sizes
+  @param {string} [sizes_single] - Responsive sizes for a large first image
+  @param {number} index - Zero-based media index
+  @param {boolean} [show_zoom_button] - Render the carousel zoom control
+  @param {string} [block_id] - Parent gallery block ID for the zoom dialog
+{% enddoc %}
+{% liquid
+  assign position = index | plus: 1
+  assign first_item = false
+  if index == 0
+    assign first_item = true
+    if sizes_single != blank
+      assign sizes = sizes_single
+    endif
+  endif
+%}
+{% if block_settings.aspect_ratio != 'adapt' and block_settings.constrain_to_viewport %}
+  <div class="product-media-constraint-wrapper">
+    {% render 'product-media', media: media, sizes: sizes, is_main_product_media: first_item %}
+  </div>
+{% else %}
+  {% render 'product-media', media: media, sizes: sizes, is_main_product_media: first_item %}
+{% endif %}
+{% if show_zoom_button and block_settings.zoom and media.media_type == 'image' %}
+  <button
+    type="button"
+    class="product-gallery-zoom"
+    aria-label="{{ 'actions.zoom_media' | t: index: position | escape }}"
+    on:click="#zoom-dialog-{{ block_id }}/open/{{ index }}"
+  >
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="10.5" cy="10.5" r="7.5"/>
+      <path d="M16 16l5 5M7.5 10.5h6M10.5 7.5v6"/>
+    </svg>
+  </button>
+{% endif %}

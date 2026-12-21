@@ -543,6 +543,8 @@
     "product_title_typography": "Typografi for produkttittel",
     "x_position": "Vannrett posisjon",
     "y_position": "Loddrett posisjon",
+    "show_savings": "Vis rabatt i prosent",
+    "show_policies": "Vis butikkens retningslinjer",
     "enable_sticky_add_to_cart": "Festet «Legg i handlekurv»-linje",
     "sticky_add_to_cart": "Festet «Legg i handlekurv»",
     "actions_display_style": "Menystil",

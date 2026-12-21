@@ -19,6 +19,15 @@
     },
     "slider_label": "Cursore"
   },
+  "product_page": {
+    "breadcrumbs": "Percorso di navigazione",
+    "share": "Condividi",
+    "copy_link": "Copia link",
+    "copied": "Link copiato",
+    "copy_error": "Impossibile copiare il link",
+    "discount": "Risparmia il {{ percent }}%",
+    "related": "Potrebbe piacerti anche"
+  },
   "accessibility": {
     "play_model": "Riproduci modello 3D",
     "play_video": "Riproduci video",

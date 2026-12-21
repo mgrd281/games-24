@@ -543,6 +543,8 @@
     "product_title_typography": "Typografie názvu produktu",
     "x_position": "Horizontální umístění",
     "y_position": "Vertikální umístění",
+    "show_savings": "Zobrazit procentuální slevu",
+    "show_policies": "Zobrazit zásady obchodu",
     "enable_sticky_add_to_cart": "Přilepený panel Přidat do košíku",
     "sticky_add_to_cart": "Přilepené tlačítko Přidat do košíku",
     "actions_display_style": "Styl nabídky",

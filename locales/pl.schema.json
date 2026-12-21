@@ -543,6 +543,8 @@
     "product_title_typography": "Typografia tytułu produktu",
     "x_position": "Pozycja pozioma",
     "y_position": "Pozycja pionowa",
+    "show_savings": "Pokaż rabat procentowy",
+    "show_policies": "Pokaż zasady sklepu",
     "enable_sticky_add_to_cart": "Przypięty pasek dodawania do koszyka",
     "sticky_add_to_cart": "Przypięte dodawanie do koszyka",
     "actions_display_style": "Styl menu",

@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "Navigācijas ceļš",
+    "share": "Kopīgot",
+    "copy_link": "Kopēt saiti",
+    "copied": "Saite nokopēta",
+    "copy_error": "Neizdevās nokopēt saiti",
+    "discount": "Ietaupiet {{ percent }} %",
+    "related": "Jums varētu patikt arī"
+  },
   "accessibility": {
     "account": "Konts",
     "active_filters": "Aktīvie filtri:",

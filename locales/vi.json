@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "Đường dẫn điều hướng",
+    "share": "Chia sẻ",
+    "copy_link": "Sao chép liên kết",
+    "copied": "Đã sao chép liên kết",
+    "copy_error": "Không thể sao chép liên kết",
+    "discount": "Tiết kiệm {{ percent }}%",
+    "related": "Có thể bạn cũng thích"
+  },
   "blocks": {
     "load_video": "Tải video: {{ description }}",
     "sold_out": "Hết hàng",

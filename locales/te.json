@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "నావిగేషన్ మార్గం",
+    "share": "షేర్ చేయండి",
+    "copy_link": "లింక్‌ను కాపీ చేయండి",
+    "copied": "లింక్ కాపీ చేయబడింది",
+    "copy_error": "లింక్‌ను కాపీ చేయలేకపోయాము",
+    "discount": "{{ percent }}% తగ్గింపు",
+    "related": "మీకు ఇవి కూడా నచ్చవచ్చు"
+  },
   "accessibility": {
     "account": "అకౌంట్",
     "active_filters": "యాక్టివ్ ఫిల్టర్‌లు:",

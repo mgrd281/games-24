@@ -543,6 +543,8 @@
     "product_title_typography": "제품 이름 서체",
     "x_position": "가로 위치",
     "y_position": "세로 위치",
+    "show_savings": "할인율 표시",
+    "show_policies": "스토어 정책 표시",
     "enable_sticky_add_to_cart": "고정 카트 추가 바",
     "sticky_add_to_cart": "고정 카트 추가",
     "actions_display_style": "메뉴 스타일",

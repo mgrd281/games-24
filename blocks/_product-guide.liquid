@@ -1,0 +1,68 @@
+{% liquid
+  assign description = closest.product.description
+  assign shipping = shop.shipping_policy
+  assign returns = shop.refund_policy
+%}
+
+{% capture policy_links %}
+  {%- if block.settings.show_policies -%}
+    {%- if shipping.body != blank -%}
+      <a href="{{ shipping.url }}">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M3 17H2V5h13v12H9m6-9h4l3 5v4h-1m-6 0h1"/>
+          <circle cx="6.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/>
+        </svg>
+        {{ shipping.title | escape }}
+      </a>
+    {%- endif -%}
+    {%- if returns.body != blank -%}
+      <a href="{{ returns.url }}">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M8 3 3 8l5 5M3 8h12a6 6 0 0 1 0 12H8"/>
+        </svg>
+        {{ returns.title | escape }}
+      </a>
+    {%- endif -%}
+  {%- endif -%}
+{% endcapture %}
+
+{% if description != blank or policy_links != blank %}
+  <div class="product-guide" {{ block.shopify_attributes }}>
+    {% if policy_links != blank %}
+      <div class="product-guide__links">{{ policy_links }}</div>
+    {% endif %}
+    {% if description != blank %}
+      <details {% if block.settings.open_by_default %}open{% endif %}>
+        <summary>
+          {{ 'accessibility.product_details' | t }}
+          {{ 'icon-plus.svg' | inline_asset_content }}
+        </summary>
+        <div class="product-guide__description rte">{{ description }}</div>
+      </details>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:names.product_description",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "open_by_default",
+      "label": "t:settings.open_by_default",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policies",
+      "label": "t:settings.show_policies",
+      "default": true
+    }
+  ],
+  "presets": [
+    { "name": "t:names.product_description", "category": "t:categories.product" }
+  ]
+}
+{% endschema %}

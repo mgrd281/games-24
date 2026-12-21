@@ -19,6 +19,15 @@
     },
     "slider_label": "Slider"
   },
+  "product_page": {
+    "breadcrumbs": "Brotkrumennavigation",
+    "share": "Teilen",
+    "copy_link": "Link kopieren",
+    "copied": "Link kopiert",
+    "copy_error": "Link konnte nicht kopiert werden",
+    "discount": "{{ percent }} % sparen",
+    "related": "Das könnte dir auch gefallen"
+  },
   "accessibility": {
     "play_model": "3D-Modell abspielen",
     "play_video": "Video abspielen",

@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "Drobečková navigace",
+    "share": "Sdílet",
+    "copy_link": "Zkopírovat odkaz",
+    "copied": "Odkaz zkopírován",
+    "copy_error": "Odkaz se nepodařilo zkopírovat",
+    "discount": "Ušetříte {{ percent }} %",
+    "related": "Mohlo by se vám také líbit"
+  },
   "blocks": {
     "load_video": "Načíst video: {{ description }}",
     "sold_out": "Vyprodáno",

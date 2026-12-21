@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "เส้นทางการนำทาง",
+    "share": "แชร์",
+    "copy_link": "คัดลอกลิงก์",
+    "copied": "คัดลอกลิงก์แล้ว",
+    "copy_error": "ไม่สามารถคัดลอกลิงก์ได้",
+    "discount": "ประหยัด {{ percent }}%",
+    "related": "คุณอาจชอบสินค้าต่อไปนี้"
+  },
   "blocks": {
     "load_video": "โหลดวิดีโอ: {{ description }}",
     "sold_out": "ขายหมดแล้ว",

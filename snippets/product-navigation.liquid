@@ -1,0 +1,35 @@
+{% doc %}
+  @param {product} product - Product displayed on the current page.
+{% enddoc %}
+
+<script src="{{ 'product-share.js' | asset_url }}" type="module"></script>
+<div class="section section--page-width">
+  <div class="product-navigation">
+    <nav aria-label="{{ 'product_page.breadcrumbs' | t | escape }}">
+      <a href="{{ routes.root_url }}">{{ 'accessibility.link_to_home' | t }}</a>
+      {{ 'icon-chevron-right.svg' | inline_asset_content }}
+      {% if collection != blank %}
+        <a href="{{ collection.url }}">{{ collection.title | escape }}</a>
+      {% else %}
+        <a href="{{ routes.all_products_collection_url }}">{{ 'accessibility.link_to_catalog' | t }}</a>
+      {% endif %}
+      {{ 'icon-chevron-right.svg' | inline_asset_content }}
+      <span aria-current="page">{{ product.title | escape }}</span>
+    </nav>
+    <product-share
+      hidden
+      data-copy="{{ 'product_page.copy_link' | t | escape }}"
+      data-copied="{{ 'product_page.copied' | t | escape }}"
+      data-error="{{ 'product_page.copy_error' | t | escape }}"
+    >
+      <button type="button" class="button-unstyled">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.7">
+          <circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="12" r="3"/>
+          <path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/>
+        </svg>
+        <span>{{ 'product_page.share' | t }}</span>
+      </button>
+      <span role="status"></span>
+    </product-share>
+  </div>
+</div>

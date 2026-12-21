@@ -19,6 +19,15 @@
     },
     "slider_label": "Liukusäädin"
   },
+  "product_page": {
+    "breadcrumbs": "Murupolku",
+    "share": "Jaa",
+    "copy_link": "Kopioi linkki",
+    "copied": "Linkki kopioitu",
+    "copy_error": "Linkin kopiointi epäonnistui",
+    "discount": "Säästä {{ percent }} %",
+    "related": "Saatat pitää myös näistä"
+  },
   "accessibility": {
     "play_model": "Toista 3D-malli",
     "play_video": "Toista video",

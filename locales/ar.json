@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "مسار التنقل",
+    "share": "مشاركة",
+    "copy_link": "نسخ الرابط",
+    "copied": "تم نسخ الرابط",
+    "copy_error": "تعذّر نسخ الرابط",
+    "discount": "خصم {{ percent }}٪",
+    "related": "قد يعجبك أيضًا"
+  },
   "accessibility": {
     "account": "الحساب",
     "active_filters": "عوامل التصفية النشطة:",
@@ -241,7 +250,7 @@
     "remove_all": "إزالة الكل",
     "remove_all_items_confirmation": "هل تريد إزالة جميع العناصر البالغ عددها {{ count }} من سلة التسوق الخاصة بك؟",
     "remove_one_item_confirmation": "هل تريد إزالة عنصر واحد من سلة التسوق الخاصة بك؟",
-    "reviews": "المراجعات",
+    "reviews": "مراجعة",
     "read_more": "قراءة المزيد...",
     "search_input_label": "بحث",
     "search_input_placeholder": "بحث",

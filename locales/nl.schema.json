@@ -543,6 +543,8 @@
     "product_title_typography": "Typografie producttitel",
     "x_position": "Horizontale positie",
     "y_position": "Verticale positie",
+    "show_savings": "Kortingspercentage tonen",
+    "show_policies": "Winkelbeleid tonen",
     "enable_sticky_add_to_cart": "Vaste 'Toevoegen aan winkelwagen'-balk",
     "sticky_add_to_cart": "Vaste 'Toevoegen aan winkelwagen'-balk",
     "actions_display_style": "Menustijl",

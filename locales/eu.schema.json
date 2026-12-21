@@ -787,6 +787,8 @@
     "enable_filtering": "Iragazkiak",
     "enable_grid_density": "Sareta-diseinuaren kontrola",
     "enable_sorting": "Ordenatzea",
+    "show_savings": "Erakutsi deskontuaren ehunekoa",
+    "show_policies": "Erakutsi dendaren politikak",
     "enable_sticky_add_to_cart": "\"Gehitu saskian\" barra itsaskorra",
     "enable_sticky_content": "Eduki itsaskorra mahaigainean",
     "enable_video_looping": "Bideo-begizta",

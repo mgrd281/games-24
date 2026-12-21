@@ -787,6 +787,8 @@
     "enable_filtering": "Filtri",
     "enable_grid_density": "Režģa izkārtojuma vadība",
     "enable_sorting": "Kārtošana",
+    "show_savings": "Rādīt atlaidi procentos",
+    "show_policies": "Rādīt veikala politikas",
     "enable_sticky_add_to_cart": "Fiksētā josla \"Pievienot grozam\"",
     "enable_sticky_content": "Fiksēts saturs darbvirsmā",
     "enable_video_looping": "Videoklipa atkārtošana",

@@ -786,6 +786,8 @@
     "enable_filtering": "عوامل التصفية",
     "enable_grid_density": "التحكم في تخطيط الشبكة",
     "enable_sorting": "الفرز",
+    "show_savings": "إظهار نسبة الخصم",
+    "show_policies": "عرض سياسات المتجر",
     "enable_sticky_add_to_cart": "شريط إضافة إلى السلة ثابت",
     "enable_sticky_content": "محتوى ثابت على سطح المكتب",
     "enable_video_looping": "تكرار الفيديو",

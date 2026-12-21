@@ -787,6 +787,8 @@
     "enable_filtering": "फिल्टर्स",
     "enable_grid_density": "ग्रिड लेआउट नियंत्रण",
     "enable_sorting": "सॉर्टिंग",
+    "show_savings": "सवलतीची टक्केवारी दाखवा",
+    "show_policies": "स्टोअरची धोरणे दाखवा",
     "enable_sticky_add_to_cart": "स्टिकी 'कार्टमध्ये जोडा' बार",
     "enable_sticky_content": "डेस्कटॉपवरील स्टिकी आशय",
     "enable_video_looping": "व्हिडीओ लूपिंग",

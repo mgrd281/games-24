@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "탐색 경로",
+    "share": "공유",
+    "copy_link": "링크 복사",
+    "copied": "링크가 복사되었습니다",
+    "copy_error": "링크를 복사할 수 없습니다",
+    "discount": "{{ percent }}% 할인",
+    "related": "추천 상품"
+  },
   "blocks": {
     "load_video": "동영상 로드: {{ description }}",
     "sold_out": "품절",

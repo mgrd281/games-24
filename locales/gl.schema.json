@@ -787,6 +787,8 @@
     "enable_filtering": "Filtros",
     "enable_grid_density": "Control de deseño en cuadrícula",
     "enable_sorting": "Ordenación",
+    "show_savings": "Mostrar a porcentaxe de desconto",
+    "show_policies": "Mostrar as políticas da tenda",
     "enable_sticky_add_to_cart": "Barra persistente de engadir ao carro",
     "enable_sticky_content": "Contido persistente no escritorio",
     "enable_video_looping": "Reprodución en bucle do vídeo",

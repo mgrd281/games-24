@@ -19,6 +19,15 @@
     },
     "slider_label": "Schuifregelaar"
   },
+  "product_page": {
+    "breadcrumbs": "Kruimelpad",
+    "share": "Delen",
+    "copy_link": "Link kopiëren",
+    "copied": "Link gekopieerd",
+    "copy_error": "Kopiëren van de link is mislukt",
+    "discount": "Bespaar {{ percent }}%",
+    "related": "Misschien vind je dit ook leuk"
+  },
   "accessibility": {
     "play_model": "3D-model afspelen",
     "play_video": "Video afspelen",

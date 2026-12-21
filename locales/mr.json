@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "नेव्हिगेशन मार्ग",
+    "share": "शेअर करा",
+    "copy_link": "लिंक कॉपी करा",
+    "copied": "लिंक कॉपी केली",
+    "copy_error": "लिंक कॉपी करता आली नाही",
+    "discount": "{{ percent }}% सूट",
+    "related": "तुम्हाला हे देखील आवडू शकते"
+  },
   "accessibility": {
     "account": "खाते",
     "active_filters": "सक्रिय फिल्टर्स:",

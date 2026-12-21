@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "Cale de navigare",
+    "share": "Distribuie",
+    "copy_link": "Copiază linkul",
+    "copied": "Link copiat",
+    "copy_error": "Nu s-a putut copia linkul",
+    "discount": "Economisești {{ percent }}%",
+    "related": "S-ar putea să-ți placă și"
+  },
   "blocks": {
     "load_video": "Încarcă clipul video: {{ description }}",
     "sold_out": "Stoc epuizat",

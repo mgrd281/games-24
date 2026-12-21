@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "নেভিগেশন পথ",
+    "share": "শেয়ার করুন",
+    "copy_link": "লিঙ্ক কপি করুন",
+    "copied": "লিঙ্ক কপি করা হয়েছে",
+    "copy_error": "লিঙ্ক কপি করা যায়নি",
+    "discount": "{{ percent }}% ছাড়",
+    "related": "আপনার এগুলোও পছন্দ হতে পারে"
+  },
   "accessibility": {
     "account": "অ্যাকাউন্ট",
     "active_filters": "সক্রিয় ফিল্টার:",

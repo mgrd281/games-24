@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "Путь навигации",
+    "share": "Поделиться",
+    "copy_link": "Скопировать ссылку",
+    "copied": "Ссылка скопирована",
+    "copy_error": "Не удалось скопировать ссылку",
+    "discount": "Скидка {{ percent }} %",
+    "related": "Вам также может понравиться"
+  },
   "blocks": {
     "load_video": "Загрузить видео: {{ description }}",
     "sold_out": "Продано",

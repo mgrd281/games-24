@@ -787,6 +787,8 @@
     "enable_filtering": "Filtrid",
     "enable_grid_density": "Ruudustikpaigutuse juhtelement",
     "enable_sorting": "Sorteerimine",
+    "show_savings": "Kuva allahindlus protsentides",
+    "show_policies": "Kuva poe eeskirjad",
     "enable_sticky_add_to_cart": "Fikseeritud ostukorvi lisamise riba",
     "enable_sticky_content": "Fikseeritud sisu töölaual",
     "enable_video_looping": "Video kordamine",

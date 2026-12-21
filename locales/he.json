@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "נתיב ניווט",
+    "share": "שיתוף",
+    "copy_link": "העתקת קישור",
+    "copied": "הקישור הועתק",
+    "copy_error": "לא ניתן להעתיק את הקישור",
+    "discount": "{{ percent }}% הנחה",
+    "related": "אולי יעניין אותך גם"
+  },
   "accessibility": {
     "account": "חשבון",
     "active_filters": "מסננים פעילים:",

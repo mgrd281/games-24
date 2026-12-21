@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "Putanja navigacije",
+    "share": "Podeli",
+    "copy_link": "Kopiraj vezu",
+    "copied": "Veza je kopirana",
+    "copy_error": "Kopiranje veze nije uspelo",
+    "discount": "Uštedite {{ percent }}%",
+    "related": "Možda će vam se svideti i"
+  },
   "accessibility": {
     "account": "Nalog",
     "active_filters": "Aktivni filteri:",

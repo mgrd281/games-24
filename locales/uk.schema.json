@@ -787,6 +787,8 @@
     "enable_filtering": "Фільтри",
     "enable_grid_density": "Управління макетом сітки",
     "enable_sorting": "Сортування",
+    "show_savings": "Показувати відсоток знижки",
+    "show_policies": "Показувати політики магазину",
     "enable_sticky_add_to_cart": "Закріплена панель додавання в кошик",
     "enable_sticky_content": "Закріплений контент на десктопі",
     "enable_video_looping": "Зациклення відео",

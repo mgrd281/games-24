@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "パンくずリスト",
+    "share": "共有",
+    "copy_link": "リンクをコピー",
+    "copied": "リンクをコピーしました",
+    "copy_error": "リンクをコピーできませんでした",
+    "discount": "{{ percent }}%オフ",
+    "related": "こちらもおすすめ"
+  },
   "blocks": {
     "load_video": "ビデオを読み込む: {{ description }}",
     "sold_out": "売り切れ",

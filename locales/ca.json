@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "Ruta de navegació",
+    "share": "Comparteix",
+    "copy_link": "Copia l’enllaç",
+    "copied": "S’ha copiat l’enllaç",
+    "copy_error": "No s’ha pogut copiar l’enllaç",
+    "discount": "Estalvia un {{ percent }} %",
+    "related": "També et pot agradar"
+  },
   "accessibility": {
     "account": "Compte",
     "active_filters": "Filtres actius:",

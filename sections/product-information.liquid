@@ -1,4 +1,19 @@
-
+{{ 'product-page.css' | asset_url | stylesheet_tag }}
+{% style %}
+  @font-face {
+    font-family: 'Plex Arabic';
+    src: url("{{ 'plex-arabic-400.woff2' | asset_url }}") format('woff2');
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Plex Arabic';
+    src: url("{{ 'plex-arabic-600.woff2' | asset_url }}") format('woff2');
+    font-weight: 500 900;
+    font-display: swap;
+  }
+{% endstyle %}
+{% render 'product-navigation', product: closest.product %}
 
 <script type="application/ld+json">
   {{ closest.product | structured_data }}
@@ -8,6 +23,7 @@
   {%- content_for 'block',
     type: '_product-media-gallery',
     id: 'media-gallery',
+    show_zoom_button: true,
     closest.product: closest.product
   -%}
 {% endcapture %}
@@ -126,6 +142,9 @@
         class="sticky-add-to-cart__button add-to-cart-button button"
         ref="addToCartButton"
         on:click="/handleAddToCartClick"
+        {% if current_variant.available %}
+          aria-label="{{ 'products.product.add_to_cart' | t | escape }}"
+        {% endif %}
         {% unless current_variant.available %}
           disabled
         {% endunless %}
@@ -399,6 +418,7 @@
 {% schema %}
 {
   "name": "t:names.product_information",
+  "class": "game-product",
   "blocks": [
     {
       "type": "@theme"

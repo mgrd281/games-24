@@ -787,6 +787,8 @@
     "enable_filtering": "ფილტრები",
     "enable_grid_density": "ბადისებრი განლაგების კონტროლი",
     "enable_sorting": "დახარისხება",
+    "show_savings": "ფასდაკლების პროცენტის ჩვენება",
+    "show_policies": "მაღაზიის წესების ჩვენება",
     "enable_sticky_add_to_cart": "მუდმივი კალათაში დამატების პანელი",
     "enable_sticky_content": "მუდმივი კონტენტი დესკტოპზე",
     "enable_video_looping": "ვიდეოს განმეორებით დაკვრა",

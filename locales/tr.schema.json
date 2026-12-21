@@ -543,6 +543,8 @@
     "product_title_typography": "Ürün başlığı tipografisi",
     "x_position": "Yatay konum",
     "y_position": "Dikey konum",
+    "show_savings": "İndirim yüzdesini göster",
+    "show_policies": "Mağaza politikalarını göster",
     "enable_sticky_add_to_cart": "Sabit sepete ekle çubuğu",
     "sticky_add_to_cart": "Sabit sepete ekle",
     "actions_display_style": "Menü stili",

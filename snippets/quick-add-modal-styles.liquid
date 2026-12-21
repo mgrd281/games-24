@@ -207,6 +207,11 @@
     }
   }
 
+  /* The modal reuses the product grid but its gallery is non-interactive. */
+  .quick-add-modal__content :is(.product-gallery-zoom, .product-savings) {
+    display: none;
+  }
+
   .quick-add-modal__content .product-media-container__zoom-button {
     cursor: default;
   }

@@ -543,6 +543,8 @@
     "product_title_typography": "Typografi for produkttitel",
     "x_position": "Vandret position",
     "y_position": "Lodret position",
+    "show_savings": "Vis rabat i procent",
+    "show_policies": "Vis butikkens politikker",
     "enable_sticky_add_to_cart": "Fastgjort bjælke med 'Læg i kurv'",
     "sticky_add_to_cart": "Fastgjort 'Læg i kurv'",
     "actions_display_style": "Menustil",

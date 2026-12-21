@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "Jejak navigasi",
+    "share": "Bagikan",
+    "copy_link": "Salin tautan",
+    "copied": "Tautan disalin",
+    "copy_error": "Tautan tidak dapat disalin",
+    "discount": "Hemat {{ percent }}%",
+    "related": "Anda mungkin juga menyukai"
+  },
   "blocks": {
     "load_video": "Muat video: {{ description }}",
     "sold_out": "Habis",

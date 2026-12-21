@@ -19,6 +19,15 @@
     },
     "slider_label": "Controle deslizante"
   },
+  "product_page": {
+    "breadcrumbs": "Trilha de navegação",
+    "share": "Compartilhar",
+    "copy_link": "Copiar link",
+    "copied": "Link copiado",
+    "copy_error": "Não foi possível copiar o link",
+    "discount": "Economize {{ percent }}%",
+    "related": "Você também pode gostar"
+  },
   "accessibility": {
     "play_model": "Reproduzir modelo 3D",
     "play_video": "Reproduzir vídeo",

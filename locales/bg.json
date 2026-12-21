@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "Навигационна пътека",
+    "share": "Споделяне",
+    "copy_link": "Копиране на връзката",
+    "copied": "Връзката е копирана",
+    "copy_error": "Връзката не може да се копира",
+    "discount": "Спестете {{ percent }}%",
+    "related": "Може да харесате и"
+  },
   "blocks": {
     "load_video": "Зареждане на видео: {{ description }}",
     "sold_out": "Изчерпано",

@@ -19,6 +19,15 @@
     },
     "slider_label": "Glidefelt"
   },
+  "product_page": {
+    "breadcrumbs": "Brødsmulesti",
+    "share": "Del",
+    "copy_link": "Kopier lenke",
+    "copied": "Lenken er kopiert",
+    "copy_error": "Kunne ikke kopiere lenken",
+    "discount": "Spar {{ percent }} %",
+    "related": "Du vil kanskje også like"
+  },
   "accessibility": {
     "play_model": "Spill av 3D-modell",
     "play_video": "Spill av video",

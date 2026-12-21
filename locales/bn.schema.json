@@ -787,6 +787,8 @@
     "enable_filtering": "ফিল্টার",
     "enable_grid_density": "গ্রিড লেআউট কন্ট্রোল",
     "enable_sorting": "সর্টিং",
+    "show_savings": "ছাড়ের শতাংশ দেখান",
+    "show_policies": "স্টোরের নীতিগুলি দেখান",
     "enable_sticky_add_to_cart": "স্টিকি অ্যাড টু কার্ট বার",
     "enable_sticky_content": "ডেস্কটপে স্টিকি কনটেন্ট",
     "enable_video_looping": "ভিডিও লুপিং",

@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "Nabigazio-bidea",
+    "share": "Partekatu",
+    "copy_link": "Kopiatu esteka",
+    "copied": "Esteka kopiatu da",
+    "copy_error": "Ezin izan da esteka kopiatu",
+    "discount": "Aurreztu % {{ percent }}",
+    "related": "Hauek ere gustatuko zaizkizu agian"
+  },
   "accessibility": {
     "account": "Kontua",
     "active_filters": "Iragazki aktiboak:",

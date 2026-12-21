@@ -543,6 +543,8 @@
     "product_title_typography": "Typografi för produktnamn",
     "x_position": "Horisontell position",
     "y_position": "Vertikal position",
+    "show_savings": "Visa rabatt i procent",
+    "show_policies": "Visa butikens policyer",
     "enable_sticky_add_to_cart": "Fast fält för ”Lägg till i varukorgen”",
     "sticky_add_to_cart": "Fast ”Lägg till i varukorgen”",
     "actions_display_style": "Menystil",

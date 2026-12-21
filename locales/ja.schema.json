@@ -543,6 +543,8 @@
     "product_title_typography": "商品名のタイポグラフィ",
     "x_position": "横位置",
     "y_position": "縦位置",
+    "show_savings": "割引率を表示",
+    "show_policies": "ストアポリシーを表示",
     "enable_sticky_add_to_cart": "固定「カートに追加」バー",
     "sticky_add_to_cart": "固定「カートに追加」",
     "actions_display_style": "メニュースタイル",

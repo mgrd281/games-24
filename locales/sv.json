@@ -19,6 +19,15 @@
     },
     "slider_label": "Bild"
   },
+  "product_page": {
+    "breadcrumbs": "Brödsmulor",
+    "share": "Dela",
+    "copy_link": "Kopiera länk",
+    "copied": "Länken har kopierats",
+    "copy_error": "Det gick inte att kopiera länken",
+    "discount": "Spara {{ percent }} %",
+    "related": "Du kanske också gillar"
+  },
   "accessibility": {
     "play_model": "Spela 3D-modell",
     "play_video": "Spela video",

@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "Gezinti yolu",
+    "share": "Paylaş",
+    "copy_link": "Bağlantıyı kopyala",
+    "copied": "Bağlantı kopyalandı",
+    "copy_error": "Bağlantı kopyalanamadı",
+    "discount": "%{{ percent }} indirim",
+    "related": "Bunlar da hoşunuza gidebilir"
+  },
   "blocks": {
     "load_video": "Videoyu yükle: {{ description }}",
     "sold_out": "Tükendi",

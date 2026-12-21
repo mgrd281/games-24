@@ -8,6 +8,15 @@
  * ------------------------------------------------------------
  */
 {
+  "product_page": {
+    "breadcrumbs": "Breadcrumbs",
+    "share": "Share",
+    "copy_link": "Copy link",
+    "copied": "Link copied",
+    "copy_error": "Unable to copy link",
+    "discount": "Save {{ percent }}%",
+    "related": "You may also like"
+  },
   "accessibility": {
     "account": "Account",
     "active_filters": "Active filters:",

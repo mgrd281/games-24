@@ -543,6 +543,8 @@
     "product_title_typography": "产品标题排版",
     "x_position": "水平位置",
     "y_position": "垂直位置",
+    "show_savings": "显示折扣百分比",
+    "show_policies": "显示商店政策",
     "enable_sticky_add_to_cart": "悬浮“添加到购物车”栏",
     "sticky_add_to_cart": "悬浮“添加到购物车”",
     "actions_display_style": "菜单样式",

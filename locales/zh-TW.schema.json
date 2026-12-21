@@ -543,6 +543,8 @@
     "product_title_typography": "產品名稱文字樣式",
     "x_position": "水平位置",
     "y_position": "垂直位置",
+    "show_savings": "顯示折扣百分比",
+    "show_policies": "顯示商店政策",
     "enable_sticky_add_to_cart": "固定加入購物車列",
     "sticky_add_to_cart": "固定加入購物車",
     "actions_display_style": "選單樣式",

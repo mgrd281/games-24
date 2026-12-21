@@ -543,6 +543,8 @@
     "product_title_typography": "Tuotenimikkeen typografia",
     "x_position": "Vaakasuuntainen sijainti",
     "y_position": "Pystysuuntainen sijainti",
+    "show_savings": "Näytä alennusprosentti",
+    "show_policies": "Näytä kaupan käytännöt",
     "enable_sticky_add_to_cart": "Kiinteä Lisää ostoskoriin -palkki",
     "sticky_add_to_cart": "Kiinteä Lisää ostoskoriin -toiminto",
     "actions_display_style": "Valikkotyyli",

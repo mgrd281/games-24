@@ -787,6 +787,8 @@
     "enable_filtering": "வடிகட்டிகள்",
     "enable_grid_density": "கிரிட் தளவமைப்புக் கட்டுப்பாடு",
     "enable_sorting": "வரிசைப்படுத்துதல்",
+    "show_savings": "தள்ளுபடி சதவீதத்தைக் காட்டு",
+    "show_policies": "ஸ்டோர் கொள்கைகளைக் காட்டு",
     "enable_sticky_add_to_cart": "ஸ்டிக்கி கார்ட்டில் சேர் பட்டி",
     "enable_sticky_content": "டெஸ்க்டாப்பில் ஸ்டிக்கி உள்ளடக்கம்",
     "enable_video_looping": "வீடியோ லூப்பிங்",

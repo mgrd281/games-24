@@ -9,6 +9,7 @@
   @param {string} block_shopify_attributes - Block shopify attributes
   @param {block} block - The current block object
   @param {section} section - The current section object
+  @param {boolean} [show_zoom_button] - Include a keyboard-accessible zoom control on image slides.
 
   @example
   {% render 'product-media-gallery-content',
@@ -425,21 +426,15 @@
     {% capture slides %}
       {% for media in sorted_media %}
         {% capture children %}
-          {%- liquid
-              if needs_both_sizes and forloop.first
-                assign media_sizes = sizes_single
-              else
-                assign media_sizes = sizes
-              endif
-          -%}
-          {% if block_settings.aspect_ratio != 'adapt' and block_settings.constrain_to_viewport %}
-            <div
-              class="product-media-constraint-wrapper">
-              {%- render 'product-media', media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
-            </div>
-          {% else %}
-            {%- render 'product-media', media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
-          {% endif %}
+          {% render 'product-gallery-item',
+            media: media,
+            block_settings: block_settings,
+            sizes: sizes,
+            sizes_single: sizes_single,
+            index: forloop.index0,
+            show_zoom_button: show_zoom_button,
+            block_id: block_id
+          %}
         {% endcapture %}
         {% capture class %}
           {{ product_media_container_class }} product-media-container--{{ media.media_type }}{% if block_settings.zoom %} product-media-container--zoomable{% endif %}{% if forloop.index0 == lowest_aspect_ratio_index and block_settings.aspect_ratio == 'adapt' %} product-media-container--tallest{% endif %}
@@ -541,20 +536,13 @@
                 {% endif %}
               ></button>
             {%- endif -%}
-            {%- liquid
-              if needs_both_sizes and forloop.first
-                assign media_sizes = sizes_single
-              else
-                assign media_sizes = sizes
-              endif
-            -%}
-            {% if block_settings.aspect_ratio != 'adapt' and block_settings.constrain_to_viewport %}
-              <div class="product-media-constraint-wrapper">
-                {%- render 'product-media', media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
-              </div>
-            {% else %}
-              {%- render 'product-media', media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
-            {% endif %}
+            {% render 'product-gallery-item',
+              media: media,
+              block_settings: block_settings,
+              sizes: sizes,
+              sizes_single: sizes_single,
+              index: forloop.index0
+            %}
           </li>
         {% endfor %}
       </ul>
@@ -619,7 +607,6 @@
                         widths: '240, 352, 832, 1200',
                         alt: media.alt,
                         style: focal_point_style
-                      | escape
                     }}
                   </button>
                 {%- endfor -%}

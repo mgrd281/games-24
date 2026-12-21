@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "نیویگیشن کا راستہ",
+    "share": "شیئر کریں",
+    "copy_link": "لنک کاپی کریں",
+    "copied": "لنک کاپی ہو گیا",
+    "copy_error": "لنک کاپی نہیں ہو سکا",
+    "discount": "{{ percent }}٪ رعایت",
+    "related": "آپ کو یہ بھی پسند آ سکتے ہیں"
+  },
   "accessibility": {
     "account": "اکاؤنٹ",
     "active_filters": "فعال فلٹر:",

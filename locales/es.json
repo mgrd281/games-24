@@ -19,6 +19,15 @@
     },
     "slider_label": "Carrusel"
   },
+  "product_page": {
+    "breadcrumbs": "Ruta de navegación",
+    "share": "Compartir",
+    "copy_link": "Copiar enlace",
+    "copied": "Enlace copiado",
+    "copy_error": "No se pudo copiar el enlace",
+    "discount": "Ahorra un {{ percent }} %",
+    "related": "También te puede gustar"
+  },
   "accessibility": {
     "play_model": "Reproducir el modelo 3D",
     "play_video": "Reproducir el video",

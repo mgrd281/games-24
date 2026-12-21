@@ -19,6 +19,15 @@
     },
     "slider_label": "Billedkarrusel"
   },
+  "product_page": {
+    "breadcrumbs": "Brødkrummesti",
+    "share": "Del",
+    "copy_link": "Kopiér link",
+    "copied": "Link kopieret",
+    "copy_error": "Linket kunne ikke kopieres",
+    "discount": "Spar {{ percent }} %",
+    "related": "Du vil måske også synes om"
+  },
   "accessibility": {
     "play_model": "Afspil 3D-model",
     "play_video": "Afspil video",

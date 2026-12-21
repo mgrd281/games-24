@@ -543,6 +543,8 @@
     "product_title_typography": "รูปแบบตัวอักษรของชื่อสินค้า",
     "x_position": "ตำแหน่งแนวนอน",
     "y_position": "ตำแหน่งแนวตั้ง",
+    "show_savings": "แสดงเปอร์เซ็นต์ส่วนลด",
+    "show_policies": "แสดงนโยบายร้านค้า",
     "enable_sticky_add_to_cart": "แถบเพิ่มลงในตะกร้าสินค้าแบบตรึง",
     "sticky_add_to_cart": "เพิ่มลงในตะกร้าสินค้าแบบตรึง",
     "actions_display_style": "รูปแบบเมนู",

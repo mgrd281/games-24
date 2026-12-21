@@ -787,6 +787,8 @@
     "enable_filtering": "Filtres",
     "enable_grid_density": "Control del disseny de quadrícula",
     "enable_sorting": "Ordenació",
+    "show_savings": "Mostra el percentatge de descompte",
+    "show_policies": "Mostra les polítiques de la botiga",
     "enable_sticky_add_to_cart": "Barra d'afegeix al carretó fixa",
     "enable_sticky_content": "Contingut fix a l'escriptori",
     "enable_video_looping": "Vídeo en bucle",

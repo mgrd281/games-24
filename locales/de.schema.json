@@ -543,6 +543,8 @@
     "product_title_typography": "Produkttitel-Typografie",
     "x_position": "Horizontale Position",
     "y_position": "Vertikale Position",
+    "show_savings": "Rabatt in Prozent anzeigen",
+    "show_policies": "Shop-Richtlinien anzeigen",
     "enable_sticky_add_to_cart": "Fixierte Leiste „In den Warenkorb“",
     "sticky_add_to_cart": "Fixierte Schaltfläche „In den Warenkorb“",
     "actions_display_style": "Menüstil",

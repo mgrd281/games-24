@@ -786,6 +786,8 @@
     "enable_filtering": "מסננים",
     "enable_grid_density": "שליטה בפריסת רשת",
     "enable_sorting": "מיון",
+    "show_savings": "הצגת אחוז ההנחה",
+    "show_policies": "הצגת מדיניות החנות",
     "enable_sticky_add_to_cart": "סרגל 'הוספה לסל' דביק",
     "enable_sticky_content": "תוכן דביק במחשב שולחני",
     "enable_video_looping": "וידאו בלולאה",

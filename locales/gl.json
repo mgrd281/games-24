@@ -1,4 +1,13 @@
 {
+  "product_page": {
+    "breadcrumbs": "Ruta de navegación",
+    "share": "Compartir",
+    "copy_link": "Copiar ligazón",
+    "copied": "Ligazón copiada",
+    "copy_error": "Non se puido copiar a ligazón",
+    "discount": "Aforra un {{ percent }} %",
+    "related": "Tamén che pode gustar"
+  },
   "accessibility": {
     "account": "Conta",
     "active_filters": "Filtros activos:",
