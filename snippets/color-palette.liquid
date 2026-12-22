@@ -165,6 +165,17 @@
 {% style %}
   /* Palette colors */
   :root {
+    /* Shared storefront colors from the theme editor. */
+    --g24-ink: {{ settings.color_palette.foreground | default: '#000000' }};
+    --g24-ink-rgb: {{ settings.color_palette.foreground.rgb | default: '0 0 0' }};
+    --g24-paper: {{ settings.color_palette.background | default: '#ffffff' }};
+    --g24-strong: {{ settings.color_palette.color1 | default: '#262626' }};
+    --g24-secondary: {{ settings.color_palette.color2 | default: '#434343' }};
+    --g24-divider: {{ settings.color_palette.color3 | default: '#d9d9d9' }};
+    --g24-control: {{ settings.color_palette.color4 | default: '#858585' }};
+    --g24-surface: {{ settings.color_palette.color5 | default: '#f5f5f5' }};
+    accent-color: var(--g24-ink);
+
     --color-background: {{ settings.page_background_color }};
     --color-background-rgb: {{ settings.page_background_color.rgb }};
     --color-foreground: {{ settings.page_text_color }};
@@ -234,5 +245,38 @@
   body {
     color: var(--color-foreground);
     background-color: var(--color-background);
+  }
+
+  /* Only Shopify's inline placeholder artwork. Uploaded images and payment logos retain their colors. */
+  svg:is(
+    .hotspots__background-image,
+    .hotspot-dialog__placeholder-product-image,
+    .product-media-gallery__placeholder-image,
+    .slide__image,
+    .layered-slideshow__image,
+    .image-block__placeholder,
+    .media-block__placeholder,
+    .blog-placeholder-svg
+  ),
+  :is(
+    .card-gallery__placeholder,
+    .resource-image__image,
+    .media-block__media,
+    .background-image-container,
+    .video-background,
+    .video-placeholder-wrapper,
+    .comparison-slider__placeholder
+  ) > svg {
+    filter: grayscale(1);
+  }
+
+  /* Leave enough contrast for black collection titles over the white page. */
+  .collection-card--image-bg .resource-image__image > svg {
+    opacity: 0.48;
+  }
+
+  /* Keep the white heading readable over the stock illustration. */
+  svg.hero__media {
+    filter: grayscale(1) brightness(0.46);
   }
 {% endstyle %}

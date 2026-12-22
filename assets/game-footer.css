@@ -1,12 +1,9 @@
 /* Games 24 within the theme's existing footer landmark. */
 .g24-footer {
-  --g24-ink: #062019;
-  --g24-paper: #f3f6ef;
-  --g24-mint: #8bf1c1;
-  --g24-muted: #b1c6bd;
-  --g24-line: #38524a;
+  --g24-muted: var(--g24-divider);
+  --g24-line: var(--g24-secondary);
   color: var(--g24-paper);
-  background: radial-gradient(ellipse 75% 100% at 95% 85%, #0b382c, transparent 83%), var(--g24-ink);
+  background: var(--g24-ink);
   font: 520 1rem/1.5 'Manrope', system-ui, sans-serif;
   letter-spacing: -0.015em;
   text-align: start;
@@ -47,19 +44,19 @@
 }
 
 .g24-footer a:is(:hover, :focus-visible) {
-  color: var(--g24-mint);
+  color: var(--g24-paper);
   text-decoration-line: underline;
 }
 
 .g24-footer :is(a, button, input):focus-visible {
-  outline: 2px solid var(--g24-mint);
+  outline: 2px solid var(--g24-paper);
   outline-offset: 4px;
   border-radius: 3px;
 }
 
 .g24-footer h2 {
   margin-block-end: 20px;
-  color: var(--g24-mint);
+  color: var(--g24-paper);
   font-size: 0.75rem;
   font-weight: 730;
   line-height: 1.4;
@@ -92,7 +89,7 @@
 }
 
 .g24-footer__headline span {
-  color: var(--g24-mint);
+  color: var(--g24-muted);
 }
 
 .g24-footer__form {
@@ -105,11 +102,11 @@
   align-items: center;
   gap: 10px;
   padding-block-end: 12px;
-  border-block-end: 1px solid #79988a;
+  border-block-end: 1px solid var(--g24-control);
 }
 
 .g24-footer__field:focus-within {
-  border-color: var(--g24-mint);
+  border-color: var(--g24-paper);
 }
 
 .g24-footer__field input {
@@ -156,12 +153,12 @@
 }
 
 .g24-footer__arrow {
-  background: var(--g24-mint);
+  background: var(--g24-paper);
   color: var(--g24-ink);
 }
 
 .g24-footer__field button:is(:hover, :focus-visible) .g24-footer__arrow {
-  background: var(--g24-paper);
+  background: var(--g24-muted);
 }
 
 .g24-footer__icon {
@@ -180,13 +177,14 @@
 
 .g24-footer__form .g24-footer__success {
   margin: 0;
-  color: var(--g24-mint);
+  color: var(--g24-paper);
   font-size: 1rem;
 }
 
 .g24-footer__error {
   margin-block-start: 12px;
-  color: #ffc4b7;
+  color: var(--g24-paper);
+  font-weight: 700;
   font-size: 0.9375rem;
 }
 
@@ -197,7 +195,7 @@
 }
 
 .g24-footer__service .g24-footer__icon {
-  color: var(--g24-mint);
+  color: var(--g24-paper);
 }
 
 .g24-footer__service address {
@@ -245,7 +243,7 @@
 }
 
 .g24-footer__digits {
-  color: var(--g24-mint);
+  color: #adadad;
   fill: currentColor;
 }
 
@@ -289,13 +287,13 @@
 }
 
 .g24-footer__top-icon {
-  color: var(--g24-mint);
-  border: 1px solid #638478;
+  color: var(--g24-paper);
+  border: 1px solid var(--g24-control);
 }
 
 .g24-footer__top:is(:hover, :focus-visible) .g24-footer__top-icon {
-  background: var(--g24-mint);
-  border-color: var(--g24-mint);
+  background: var(--g24-paper);
+  border-color: var(--g24-paper);
   color: var(--g24-ink);
 }
 
@@ -405,7 +403,7 @@
   .g24-footer__field input {
     flex: none;
     padding-block: 0.4em;
-    border-block-end: 1px solid #79988a;
+    border-block-end: 1px solid var(--g24-control);
   }
 
   .g24-footer__field button {

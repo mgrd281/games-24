@@ -40,7 +40,7 @@
   margin: 0;
   border: 0;
   border-radius: 20px;
-  background: var(--product-muted);
+  background: var(--g24-control);
 }
 
 .game-comparison__filter input[type='checkbox']:checked {

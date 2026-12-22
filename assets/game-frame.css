@@ -1,9 +1,9 @@
 /* Dwell's existing navigation and drawer stay in the merchant's section groups. */
 body:has(.game-product) {
   --frame-font: 'Manrope', system-ui, sans-serif;
-  --frame-ink: #10261f;
-  --frame-accent: #006246;
-  --frame-line: #dde6e1;
+  --frame-ink: var(--g24-ink);
+  --frame-accent: var(--g24-secondary);
+  --frame-line: var(--g24-divider);
 
   :is(#header-group, #cart-drawer, #search-modal) {
     --font-body--family: var(--frame-font);
@@ -126,7 +126,7 @@ body:has(.game-product) {
   }
 
   #search-modal .search-input::placeholder {
-    color: #556a60;
+    color: var(--g24-secondary);
   }
 
   #search-modal .predictive-search-form__header:has(.search-input:focus) {
@@ -136,7 +136,7 @@ body:has(.game-product) {
 
   #cart-drawer .theme-drawer__dialog {
     --color-foreground: var(--frame-ink);
-    --color-foreground-rgb: 16 38 31;
+    --color-foreground-rgb: var(--g24-ink-rgb);
     --style-border-radius-inputs: 10px;
     color: var(--frame-ink);
   }
@@ -178,7 +178,7 @@ body:has(.game-product) {
 .game-product + .shopify-section .product-recommendations {
   --page-width: min(100%, calc(80rem + 2 * var(--page-margin)));
   --product-font: 'Manrope', system-ui, sans-serif;
-  --product-ink: #10261f;
+  --product-ink: var(--g24-ink);
 
   .product-related-title {
     color: var(--product-ink);
@@ -188,7 +188,7 @@ body:has(.game-product) {
   }
 
   .product-card .card-gallery {
-    background-color: #f0f5f2;
+    background-color: var(--g24-surface);
     border-radius: 16px;
     overflow: clip;
   }
