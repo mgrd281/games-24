@@ -199,7 +199,7 @@ class GameArticle extends HTMLElement {
       if (!this.isConnected) return;
       const next = detail?.html?.getElementById(this.id);
       if (!next) return;
-      for (const selector of ['[data-article-number]', '[data-article-specs]']) {
+      for (const selector of ['[data-article-number]', '[data-article-specs]', '[data-article-related]']) {
         const updated = next.querySelector(selector);
         if (updated) this.querySelector(selector).replaceWith(updated.cloneNode(true));
       }

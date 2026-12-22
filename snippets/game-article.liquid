@@ -11,7 +11,6 @@
   assign variant = product.selected_or_first_available_variant
   assign profile = product.metafields.custom.game_profile.value
   assign boxed_code = product.metafields.custom.code_in_box.value
-  assign complementary = product.metafields['shopify--discovery--product_recommendation'].complementary_products.value
   # The article is German even on the shop's default English storefront route.
   assign heading = 'Artikelbeschreibung'
   assign format_note = 'Downloadcode in der Box · Keine Disc'
@@ -182,17 +181,7 @@
         {{ information }}
       </div>
     {% endif %}
-    {% if complementary != blank %}
-      <div class="game-article__related">
-        <h2>Passend dazu</h2>
-        {% for item in complementary limit: 3 %}
-          <a href="{{ item.url | escape }}">
-            {{ item.title | escape }}
-            <bdi>{% if item.price_varies %}ab {% endif %}{{ item.price | money }}</bdi>
-          </a>
-        {% endfor %}
-      </div>
-    {% endif %}
+    {% render 'game-accessories', product: product, variant: variant %}
   </div>
 </game-article>
 <script type="module" src="{{ 'game-article.js' | asset_url }}"></script>
