@@ -1,0 +1,172 @@
+{{ 'game-footer.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign cfg = section.settings
+  assign signup_id = 'FooterNewsletter-' | append: section.id
+  assign phone = cfg.phone | remove: ' ' | remove: '-' | remove: '(' | remove: ')' | remove: '/'
+%}
+<div class="g24-footer">
+  <div class="g24-footer__inside">
+    {% capture columns %}
+      {% if cfg.newsletter %}
+        <div class="g24-footer__signup">
+          <h2 id="{{ signup_id }}-title">Newsletter</h2>
+          <p class="g24-footer__headline">Bleib im Spiel<span>.</span></p>
+          {% form 'customer', id: signup_id, class: 'g24-footer__form' %}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            {% if form.posted_successfully? %}
+              <p class="g24-footer__success" role="status">Danke für deine Anmeldung!</p>
+            {% else %}
+              <div class="g24-footer__field">
+                <label class="visually-hidden" for="{{ signup_id }}-email">E-Mail-Adresse für den Newsletter</label>
+                <input
+                  id="{{ signup_id }}-email"
+                  type="email"
+                  name="contact[email]"
+                  value="{{ form.email | escape }}"
+                  placeholder="E-Mail-Adresse"
+                  autocomplete="email"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  required
+                  aria-describedby="{{ signup_id }}-info{% if form.errors %} {{ signup_id }}-error{% endif %}"
+                  {% if form.errors %}aria-invalid="true"{% endif %}
+                >
+                <button type="submit">
+                  <span class="g24-footer__action">Abonnieren</span>
+                  <span class="g24-footer__arrow">{% render 'game-footer-icon', icon: 'arrow-right' %}</span>
+                </button>
+              </div>
+              {% if form.errors %}
+                <div id="{{ signup_id }}-error" class="g24-footer__error" role="alert">
+                  {{ form.errors | default_errors }}
+                </div>
+              {% endif %}
+              <p id="{{ signup_id }}-info">Neue Spiele und Angebote per E&#8209;Mail. Jederzeit&nbsp;abbestellbar.</p>
+            {% endif %}
+          {% endform %}
+        </div>
+      {% endif %}
+
+      {% if cfg.menu.links.size > 0 or cfg.more_menu.links.size > 0 or shop.customer_accounts_enabled %}
+        <nav class="g24-footer__shop" aria-label="Shop im Seitenfuß">
+          <h2>Shop</h2>
+          <ul role="list">
+            {% assign menu_links = cfg.menu.links %}
+            {% if cfg.more_menu.links != blank %}
+              {% if menu_links == blank %}
+                {% assign menu_links = cfg.more_menu.links %}
+              {% elsif cfg.menu.handle != cfg.more_menu.handle %}
+                {% assign menu_links = menu_links | concat: cfg.more_menu.links %}
+              {% endif %}
+            {% endif %}
+            {% for item in menu_links %}
+              <li><a href="{{ item.url | escape }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.title | escape }}{% if item.data_sharing_opt_out_icon %}{{ item.data_sharing_opt_out_icon }}{% endif %}</a></li>
+            {% endfor %}
+            {% if shop.customer_accounts_enabled %}
+              <li><a href="{{ routes.account_url | escape }}">Mein Konto</a></li>
+            {% endif %}
+          </ul>
+        </nav>
+      {% endif %}
+
+      {% if phone != blank or cfg.whatsapp != blank or cfg.owner != blank or cfg.address != blank %}
+        <div class="g24-footer__service">
+          <h2>Service</h2>
+          {% if phone != blank %}
+            <a href="tel:{{ phone | escape }}">
+              {% render 'game-footer-icon', icon: 'phone-call' %}
+              <bdi>{{ cfg.phone | escape }}</bdi>
+            </a>
+          {% endif %}
+          {% if cfg.whatsapp != blank %}
+            <a href="{{ cfg.whatsapp | escape }}">
+              {% render 'game-footer-icon', icon: 'whatsapp-logo' %}
+              WhatsApp
+            </a>
+          {% endif %}
+          {% if cfg.owner != blank or cfg.address != blank %}
+            <address>
+              {% if cfg.owner != blank %}<strong>{{ cfg.owner | escape }}</strong>{% endif %}
+              {% if cfg.address != blank %}<div>{{ cfg.address | escape | newline_to_br }}</div>{% endif %}
+            </address>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endcapture %}
+    {% if columns != blank %}<div class="g24-footer__columns">{{ columns }}</div>{% endif %}
+
+    <div class="g24-footer__brand">
+      <a class="g24-footer__logo" href="{{ routes.root_url }}">
+        {%- if settings.logo -%}
+          {% assign logo = settings.logo_inverse | default: settings.logo %}
+          {{ logo | image_url: width: 720 | image_tag: loading: 'lazy', widths: '240, 360, 480, 720', sizes: '(max-width: 749px) 220px, 360px', alt: shop.name }}
+        {%- elsif shop.name == 'Games 24' -%}
+          <svg class="g24-footer__letters" aria-hidden="true" focusable="false" viewBox="0 0 1004 146" fill="currentColor">
+            <path d="M75 0C31 0 0 30 0 73s30 73 74 73c42 0 72-27 72-71V62H73v26h39c-5 18-19 29-38 29-24 0-41-18-41-44s17-44 42-44c16 0 29 7 36 20h34C137 19 111 0 75 0Z"/>
+            <path fill-rule="evenodd" d="M139 143 193 3h42l54 140h-35l-9-26h-62l-9 26Zm54-54h42l-21-58Z"/>
+            <path d="M297 143V3h43l37 86 37-86h43v140h-31V51l-35 81h-28l-35-81v92Z"/>
+            <path d="M468 3h116v28h-84v28h79l-10 27h-69v29h84v28H468Z"/>
+            <path d="M655 0c37 0 61 17 64 46h-33c-2-12-13-19-32-19-17 0-27 5-27 14 0 8 6 11 22 14l30 5c30 5 44 17 44 40 0 28-25 46-65 46-42 0-67-18-69-49h33c3 15 15 22 37 22 19 0 31-6 31-15 0-8-7-12-22-14l-32-6c-28-5-42-17-42-39 0-27 25-45 61-45Z"/>
+            <g class="g24-footer__digits">
+              <path d="M731 52c2-32 26-52 65-52 36 0 60 17 60 45 0 22-13 34-41 47l-47 23h89v28H730v-26c0-11 5-18 17-24l53-26c15-7 23-12 23-22 0-11-10-17-27-17-18 0-30 9-31 24Z"/>
+              <path fill-rule="evenodd" d="M862 91 938 3h44v85h22v27h-22v28h-32v-28h-88Zm39-3h49V32Z"/>
+            </g>
+          </svg>
+          <span class="visually-hidden">{{ shop.name | escape }}</span>
+        {%- else -%}
+          {{ shop.name | escape }}
+        {%- endif -%}
+        <span class="visually-hidden"> – Startseite</span>
+      </a>
+    </div>
+
+    <div class="g24-footer__base">
+      <div class="g24-footer__signature">
+        <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</span>
+        {% if cfg.tagline != blank %}<span>{{ cfg.tagline | escape }}</span>{% endif %}
+      </div>
+      {% if shop.policies.size > 0 %}
+        <nav aria-label="Rechtliches" class="g24-footer__legal">
+          {% for policy in shop.policies %}
+            {% if policy != blank and policy.url != blank %}
+              <a href="{{ policy.url | escape }}">{{ policy.title | escape }}</a>
+            {% endif %}
+          {% endfor %}
+        </nav>
+      {% endif %}
+      {% if cfg.payments and shop.enabled_payment_types.size > 0 %}
+        <ul class="g24-footer__payments" role="list" aria-label="Zahlungsarten">
+          {% for payment in shop.enabled_payment_types %}
+            <li>{{ payment | payment_type_svg_tag: class: 'g24-footer__payment' }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      <a class="g24-footer__top" href="#header-group">
+        <span class="g24-footer__top-text">Nach oben</span>
+        <span class="g24-footer__top-icon">{% render 'game-footer-icon', icon: 'arrow-up' %}</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Games 24 – Fußzeile",
+  "enabled_on": { "groups": ["footer"] },
+  "limit": 1,
+  "settings": [
+    { "type": "text", "id": "tagline", "label": "Text neben dem Copyright" },
+    { "type": "checkbox", "id": "newsletter", "label": "Newsletter-Anmeldung anzeigen", "default": true },
+    { "type": "link_list", "id": "menu", "label": "Shop-Menü", "default": "main-menu" },
+    { "type": "link_list", "id": "more_menu", "label": "Zusätzliche Links", "default": "footer" },
+    { "type": "checkbox", "id": "payments", "label": "Aktive Zahlungsarten anzeigen", "default": true },
+    { "type": "header", "content": "Kontakt" },
+    { "type": "text", "id": "phone", "label": "Telefon mit Landesvorwahl" },
+    { "type": "url", "id": "whatsapp", "label": "WhatsApp-Link" },
+    { "type": "text", "id": "owner", "label": "Vor- und Nachname" },
+    { "type": "textarea", "id": "address", "label": "Postanschrift" }
+  ],
+  "presets": [{ "name": "Games 24 – Fußzeile" }]
+}
+{% endschema %}

@@ -1,11 +1,11 @@
-/* Dwell's existing navigation, drawer and footer stay in the merchant's section groups. */
+/* Dwell's existing navigation and drawer stay in the merchant's section groups. */
 body:has(.game-product) {
   --frame-font: 'Manrope', system-ui, sans-serif;
-  --frame-ink: #181722;
-  --frame-accent: #5938d4;
-  --frame-line: #e5e4eb;
+  --frame-ink: #10261f;
+  --frame-accent: #006246;
+  --frame-line: #dde6e1;
 
-  :is(#header-group, footer, #cart-drawer, #search-modal) {
+  :is(#header-group, #cart-drawer, #search-modal) {
     --font-body--family: var(--frame-font);
     --font-heading--family: var(--frame-font);
     --font-subheading--family: var(--frame-font);
@@ -126,7 +126,7 @@ body:has(.game-product) {
   }
 
   #search-modal .search-input::placeholder {
-    color: #676574;
+    color: #556a60;
   }
 
   #search-modal .predictive-search-form__header:has(.search-input:focus) {
@@ -136,7 +136,7 @@ body:has(.game-product) {
 
   #cart-drawer .theme-drawer__dialog {
     --color-foreground: var(--frame-ink);
-    --color-foreground-rgb: 24 23 34;
+    --color-foreground-rgb: 16 38 31;
     --style-border-radius-inputs: 10px;
     color: var(--frame-ink);
   }
@@ -173,159 +173,12 @@ body:has(.game-product) {
     font-weight: 750;
   }
 
-  footer {
-    background: var(--frame-ink);
-    color: white;
-
-    .section-background {
-      background-color: var(--frame-ink);
-    }
-
-    .section,
-    .menu__details {
-      color: white;
-      --color-foreground: #fff;
-      --color-foreground-rgb: 255 255 255;
-    }
-
-    .email-signup-block {
-      display: grid;
-      grid-template-columns: 1fr minmax(0, 1fr);
-      align-items: center;
-      gap: 1rem;
-      padding-block: clamp(2rem, 4vw, 3.5rem);
-    }
-
-    .email-signup__heading {
-      padding: 0;
-      color: white;
-      font: 700 1.25rem/1.3 var(--frame-font);
-      letter-spacing: -0.02em;
-    }
-
-    .email-signup__input-group--underline {
-      box-shadow: none;
-      border-bottom: 1px solid #878591;
-    }
-
-    .email-signup__input-group--underline:focus-within {
-      border-color: white;
-    }
-
-    .email-signup__input-group .email-signup__input {
-      color: white;
-      font: 500 1rem/1.4 var(--frame-font);
-    }
-
-    .email-signup__input::placeholder {
-      color: #c4c3ce;
-    }
-
-    .email-signup__input-group .email-signup__button {
-      color: white;
-      font: 700 0.9375rem/1.4 var(--frame-font);
-      text-transform: none;
-      letter-spacing: 0;
-    }
-
-    .footer-content > .group-block {
-      padding-block: 0 2rem;
-    }
-
-    .game-footer-logo {
-      font: 800 clamp(2rem, 3.75vw, 2.75rem)/1.1 var(--frame-font);
-      color: white;
-      letter-spacing: -0.07em;
-      white-space: nowrap;
-      text-decoration: none;
-    }
-
-    .game-wordmark-number {
-      color: #b19dff;
-      margin-inline-start: -0.12em;
-    }
-
-    .logo-block:has(jumbo-text) {
-      width: min(100%, 12rem);
-    }
-
-    .logo-block jumbo-text {
-      color: white;
-      font-family: var(--frame-font);
-      font-weight: 800;
-      letter-spacing: -0.065em;
-    }
-
-    .footer-content .divider,
-    .footer-content .group-block:has(> .group-block-content > .menu):not(:has(.menu__item)) {
-      display: none;
-    }
-
-    .menu__heading,
-    .menu__heading__default {
-      color: #b6b4c6;
-      font: 700 0.8125rem/1.4 var(--frame-font);
-      letter-spacing: 0.035em;
-    }
-
-    .menu__item a {
-      color: #e1dfec;
-      font: 500 0.9375rem/1.5 var(--frame-font);
-    }
-
-    .utilities {
-      display: flex;
-      flex-direction: row;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem 1rem;
-      border-top: 1px solid #413f4d;
-      white-space: normal;
-      text-wrap: wrap;
-    }
-
-    .utilities .social-icons__wrapper:not(:has(a)) {
-      display: none;
-    }
-
-    .footer-utilities__group-copyright,
-    .footer-utilities__group-copyright a,
-    .utilities .policy-list-trigger {
-      color: #c4c3ce;
-      font: 500 0.8125rem/1.6 var(--frame-font);
-      letter-spacing: 0;
-    }
-
-    .policy-list-trigger {
-      min-height: 44px;
-    }
-
-    :is(button, a):hover {
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
-    }
-
-    :is(button, a, input):focus-visible {
-      outline: 2px solid currentColor;
-      outline-offset: 2px;
-    }
-
-    @media (max-width: 749px) {
-      .email-signup-block {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .utilities {
-        justify-content: center;
-      }
-    }
-  }
 }
 
 .game-product + .shopify-section .product-recommendations {
   --page-width: min(100%, calc(80rem + 2 * var(--page-margin)));
   --product-font: 'Manrope', system-ui, sans-serif;
-  --product-ink: #181722;
+  --product-ink: #10261f;
 
   .product-related-title {
     color: var(--product-ink);
@@ -335,7 +188,7 @@ body:has(.game-product) {
   }
 
   .product-card .card-gallery {
-    background-color: #f5f4f8;
+    background-color: #f0f5f2;
     border-radius: 16px;
     overflow: clip;
   }

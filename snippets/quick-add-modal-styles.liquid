@@ -13,22 +13,9 @@
     display: contents;
   }
 
-  /* The dialog clones the page grid without its story, FAQ or gallery scripts. */
-  .quick-add-modal :is(.game-service, .game-compare-link, .game-platform, .game-option-mark, .game-heading__facts),
-  .quick-add-modal game-gallery > :not(.game-gallery__stage),
-  .quick-add-modal .game-gallery__stage > button,
-  .quick-add-modal .game-gallery__slide:not(:first-child),
-  .quick-add-modal .game-gallery__signature {
+  /* Links to page sections do not belong in the quick-add dialog. */
+  .quick-add-modal :is(.game-service, .game-compare-link, .game-platform, .game-option-mark, .game-heading__facts) {
     display: none;
-  }
-
-  .quick-add-modal .game-gallery__slide {
-    margin: 0;
-  }
-
-  .quick-add-modal .game-gallery__slide img {
-    width: 100%;
-    height: auto;
   }
 
   .quick-add-modal .game-title {

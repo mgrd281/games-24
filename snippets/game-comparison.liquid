@@ -2,7 +2,6 @@
   Compares actual variants without duplicating the purchase form.
   @param {product} product - Product shown in the main section.
   @param {section} section - The section containing the purchase controls.
-  @param {string} [controllers] - Paired controller artwork, PlayStation on the left.
 {% enddoc %}
 
 {%- assign count = product.variants_count | default: product.variants.size -%}
@@ -16,7 +15,7 @@
     tabindex="-1"
   >
     <div class="game-comparison__intro">
-      <h2 id="ComparisonTitle-{{ section.id }}">Welche Version passt zu dir?</h2>
+      <h2 id="ComparisonTitle-{{ section.id }}">Versionen im Vergleich</h2>
       {% if count <= 50 %}
         <label class="game-comparison__filter" hidden>
           <input type="checkbox" aria-controls="ComparisonTable-{{ section.id }}">
@@ -36,9 +35,7 @@
         if count == 2
           assign titles = product.variants | map: 'title'
           if titles contains 'PS5' and titles contains 'Xbox Series X|S'
-            if controllers != blank or product.metafields.custom.code_in_box.value == true
-              assign platform_pair = true
-            endif
+            assign platform_pair = true
           endif
         endif
         assign fields = 'Preis,Verfügbarkeit'
@@ -73,11 +70,6 @@
               <td class="game-comparison__key"></td>
               {% for variant in product.variants %}
                 <th scope="col" data-version="{{ variant.id }}">
-                  {% if platform_pair and controllers != blank %}
-                    <span class="game-comparison__controller{% if variant.title == 'PS5' %} game-comparison__controller--ps{% endif %}">
-                      <img src="{{ controllers | escape }}" width="540" height="180" alt="" loading="lazy" decoding="async">
-                    </span>
-                  {% endif %}
                   {% if platform_pair and variant.title == 'PS5' %}PlayStation 5{% else %}{{ variant.title | escape }}{% endif %}
                 </th>
               {% endfor %}

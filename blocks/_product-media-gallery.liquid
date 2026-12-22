@@ -3,24 +3,15 @@
   @param {boolean} [show_zoom_button] - Display a visible zoom control on the product page.
 {% enddoc %}
 
-{% liquid
-  assign resource = closest.product
-  assign artwork = resource.metafields.custom.game_artwork.value
-  assign profile = resource.metafields.custom.game_profile.value
+{% render 'product-media-gallery-content',
+  media_presentation: block.settings.media_presentation,
+  block_settings: block.settings,
+  show_zoom_button: show_zoom_button,
+  block_id: block.id,
+  block_shopify_attributes: block.shopify_attributes,
+  block: block,
+  section: section
 %}
-{% if show_zoom_button and artwork != blank and profile != blank and resource.media.size == 1 and resource.featured_media.media_type == 'image' %}
-  {% render 'game-gallery', product: resource, artwork: artwork, profile: profile, block: block, section: section %}
-{% else %}
-  {% render 'product-media-gallery-content',
-    media_presentation: block.settings.media_presentation,
-    block_settings: block.settings,
-    show_zoom_button: show_zoom_button,
-    block_id: block.id,
-    block_shopify_attributes: block.shopify_attributes,
-    block: block,
-    section: section
-  %}
-{% endif %}
 
 {% schema %}
 {
