@@ -294,7 +294,7 @@
 .game-article :is(.game-article__faq, .game-article__chapter, .game-article__chapters) p {
   margin-block-end: 16px;
   line-height: 1.65;
-  color: #34493f;
+  color: var(--product-muted);
 }
 
 .game-article__chapters { padding-top: 22px; }

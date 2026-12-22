@@ -1,0 +1,34 @@
+# Games 24
+
+Games 24 richtet sich an Menschen, die Konsolenspiele auf Deutsch vergleichen und kaufen. Die Gestaltung wirkt ruhig, präzise und verlässlich. **Die Cover liefern die Farbe, Schwarz und Weiß lenken den Blick auf Spieltitel, Plattform, Preis und Kaufaktion.**
+
+## Farben
+
+Die Farbpalette im Shopify-Editor steuert das gesamte Theme. `snippets/color-palette.liquid` stellt dieselben Werte für die Games-24-Komponenten bereit. Bei Änderungen auch das Preset Dwell prüfen.
+
+| Farbe | Wert | CSS-Variable | Verwendung |
+| --- | --- | --- | --- |
+| Weiß | `#FFFFFF` | `--g24-paper` | Seitenfläche, inverse Schrift, zweite Aktion |
+| Schwarz | `#000000` | `--g24-ink` | Titel, Preis, Hauptaktion, Auswahl, Footerfläche |
+| Anthrazit | `#262626` | `--g24-strong` | Hauptaktion bei Hover, niedriger Bestand mit weißem Text |
+| Dunkelgrau | `#434343` | `--g24-secondary` | Zusatzinformationen auf Weiß, Trennlinien im Footer |
+| Hellgrau | `#D9D9D9` | `--g24-divider` | Feine Linien, gesperrte Aktionen, Zusatztext im Footer |
+| Mittelgrau | `#858585` | `--g24-control` | Rahmen von Feldern, Radiobuttons und Schaltern |
+| Lichtgrau | `#F5F5F5` | `--g24-surface` | Galerie, aktuelle Auswahl, dezente Hintergründe |
+
+Für normalen Text mindestens 4,5 zu 1 Kontrast einhalten, für Bedienelemente mindestens 3 zu 1. Mittelgrau auf Weiß nur für grafische Elemente verwenden. Die Ziffern im großen Footer-Schriftzug sind in `#ADADAD` abgesetzt.
+
+## Schrift und Aufbau
+
+- Produktseite und Footer verwenden Manrope mit system-ui und sans-serif als Ersatz. Spieltitel 31–50 px, Gewicht 800, Zeilenhöhe 1,08 und Laufweite −0,059 em. Preise 28–36 px, 700, 1,35 und −0,045 em mit Tabellenziffern.
+- Beschriftungen und Fließtext in Manrope 14–16 px, Gewicht 400–650, Zeilenhöhe 1,4–1,6 und normale Laufweite. Im übrigen Dwell-Layout bleiben Newsreader (serif, 400 für Fließtext und 300 für Überschriften) und Red Hat Display (sans-serif, 500 für Akzente) aus dem Editor erhalten.
+- Produktseite und Footer bis 80 rem Inhalt zentrieren. Außenabstand aus dem Theme übernehmen. Zusammengehörige Angaben mit 8–12 px Abstand gruppieren. Zwischen eigenständigen Abschnitten 36–66 px einplanen.
+- Auf schmalen Geräten folgen Kaufoptionen direkt auf die Galerie. Auf breiten Bildschirmen stehen beide nebeneinander. Die Artikelbeschreibung und der Versionsvergleich bleiben darunter.
+
+## Komponenten
+
+- Navigation und Symbole übernehmen die Textfarbe. Die Suche und der Warenkorb verwenden dieselben Feldrahmen wie das Kontaktformular.
+- Kaufaktion schwarz mit weißer Schrift, zweite Aktion weiß mit schwarzer Kontur. Auf der Produktseite 54 px Höhe und 13 px Eckenradius. Shopify-Zahlungsmarken in ihrer Originaldarstellung belassen.
+- Plattformen mit 11 px Eckenradius, klarer Kontur und Häkchen für die aktuelle Auswahl. Verfügbarkeit und Fehler immer in Worten ausdrücken. Tastaturfokus deutlich markieren.
+- Kollektionen und Produktkarten verwenden neutrale Flächen, vollständige Cover und gut lesbare Preise. Originalbilder, Markenlogos und echte Farbmuster behalten ihre Farben. Nur die SVG-Platzhalter von Shopify in Graustufen darstellen. Farbige Verläufe und großflächige Schatten vermeiden.
+- Im Footer trennen feine Linien Newsletter, Navigation, Service und Rechtliches. Links beim Überfahren und bei Fokus unterstreichen. Bewegung auf kurze Rückmeldungen an Bedienelementen beschränken und reduzierte Bewegung respektieren.
