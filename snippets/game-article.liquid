@@ -134,13 +134,13 @@
           </dl>
         </div>
 
-        <details class="game-article__more" hidden>
-          <summary class="game-article__toggle">
+        <div class="game-article__more" hidden>
+          <div class="game-article__extra" id="GameExtra-{{ uid }}" hidden></div>
+          <button type="button" class="game-article__toggle" aria-expanded="false" aria-controls="GameExtra-{{ uid }}">
             <span>Alle Details anzeigen</span><span>Weniger anzeigen</span>
             {{ 'icon-plus.svg' | inline_asset_content }}
-          </summary>
-          <div class="game-article__extra"></div>
-        </details>
+          </button>
+        </div>
       </section>
     {% endcapture %}
 

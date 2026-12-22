@@ -107,6 +107,7 @@ function arrangeEditorial(article, description, extra) {
   }
 
   const title = element('h3', facts.querySelector('h3').textContent.trim());
+  title.tabIndex = -1;
   const specs = gameFacts(entries);
 
   perspective.textContent = viewpoint.join(' ');
@@ -152,12 +153,13 @@ function arrangeEditorial(article, description, extra) {
   const chapters = element('div', '', 'game-article__chapters');
   chapters.append(story, chapter(world), chapter(radio), chapter(platforms));
   extra.append(title, specs, chapters);
-  extra.closest('details').hidden = false;
+  extra.closest('.game-article__more').hidden = false;
   description.replaceChildren(highlights, gallery);
 }
 
 class GameArticle extends HTMLElement {
   #picker;
+  #toggle;
 
   connectedCallback() {
     const extra = this.querySelector('.game-article__extra');
@@ -166,13 +168,28 @@ class GameArticle extends HTMLElement {
       this.setAttribute('data-ready', '');
       arrangeEditorial(this, this.querySelector('.product-guide__description'), extra);
     }
+    this.#toggle = this.querySelector('.game-article__toggle');
+    this.#toggle?.addEventListener('click', this.#toggleDetails);
     this.#picker = this.closest('.game-product')?.querySelector('.product-details variant-picker');
     this.#picker?.addEventListener(StandardEvents.productSelect, this.#updateVariant);
   }
 
   disconnectedCallback() {
+    this.#toggle?.removeEventListener('click', this.#toggleDetails);
     this.#picker?.removeEventListener(StandardEvents.productSelect, this.#updateVariant);
   }
+
+  #toggleDetails = () => {
+    const extra = this.querySelector('.game-article__extra');
+    const opening = extra.hidden;
+    extra.hidden = !opening;
+    this.#toggle.setAttribute('aria-expanded', String(opening));
+
+    // The control follows the content. Start reading at the heading and return to the button on collapse.
+    const target = opening ? extra.querySelector('h3') : this.#toggle;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: opening ? 'nearest' : 'center', behavior: 'instant' });
+  };
 
   // Reuse the theme's resolved selection and its server-rendered fields. No
   // second request, client-side variant list, or reset of opened questions.
