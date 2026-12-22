@@ -231,10 +231,16 @@
   row-gap: 4px;
 }
 
+.game-product .group-block-content:has(> product-inventory) > .text-block {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .game-product .group-block-content:has(> product-inventory) > .text-block p {
   display: flex;
   align-items: center;
   gap: 10px;
+  overflow-wrap: anywhere;
   color: var(--product-accent);
   font: 720 .9375rem/1.4 var(--product-font);
   letter-spacing: -.015em;

@@ -43,34 +43,63 @@
 .game-article__side:not(:has(> div)) { display: none; }
 
 .game-article__brand {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding-block: 21px;
+  padding-block: 18px;
   border-bottom: 1px solid var(--product-line);
 }
 
-.game-article__brand > span {
+.game-article__brand > a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+.game-article__logo {
   flex: none;
   display: grid;
   place-items: center;
-  width: 52px;
+  width: 64px;
   aspect-ratio: 1;
-  background: var(--product-soft);
-  color: var(--product-accent);
+  border: 1px solid var(--product-line);
+  background: #fff;
   border-radius: 50%;
-  font: 800 1.45rem/1 var(--product-font);
+  font: 800 1.4rem/1 var(--product-font);
 }
 
-.game-article__brand strong { display: block; font-weight: 780; }
-.game-article__brand a, .game-article__play {
+.game-article__logo img {
+  display: block;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.game-article__logo:not(:has(img)) {
+  background: var(--product-soft);
+}
+
+.game-article__brand-copy { min-width: 0; }
+.game-article__brand-copy strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--product-ink);
+  font: 780 1.125rem/1.35 var(--product-font);
+  letter-spacing: -.025em;
+}
+
+.game-article__brand-copy > span, .game-article__play {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 26px;
 }
 
-.game-article__brand svg { width: 18px; height: 18px; }
+.game-article .game-article__brand a:is(:hover, :focus-visible) { text-decoration: none; }
+.game-article__brand a:is(:hover, :focus-visible) .game-article__brand-copy > span {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.game-article__brand svg { flex: none; width: 18px; height: 18px; }
 .game-article__copy { padding-block-start: var(--article-space); }
 .game-article__copy > details:not([open]) { padding-bottom: var(--article-space); }
 .game-article .product-guide__heading { scroll-margin-block-start: calc(var(--header-group-height, 96px) + 1.5rem); }
@@ -295,7 +324,11 @@
 @media (max-width: 600px) {
   .game-article { font-size: .9375rem; }
   .game-article__brand { padding-block: 16px; }
-  .game-article__brand > span { width: 44px; font-size: 1.25rem; }
+  .game-article__brand > a { gap: 12px; }
+  .game-article__brand-copy strong { font-size: 1.0625rem; }
+  .game-article__brand-copy > span { font-size: .875rem; }
+  .game-article__logo { width: 54px; font-size: 1.25rem; }
+  .game-article__logo img { width: 36px; height: 36px; }
   .game-article__number { font-size: .875rem; margin-block-end: 16px; }
   .game-article .game-specs { font-size: .875rem; }
   .game-article .game-specs th[scope="row"] { width: max(44%, 142px); padding-inline-end: 10px; }

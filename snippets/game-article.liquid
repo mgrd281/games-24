@@ -35,14 +35,38 @@
 <game-article class="game-article" lang="de" id="Article-{{ uid }}">
   <div class="game-article__main">
     {% if product.vendor != blank %}
+      {% liquid
+        assign brand = product.vendor | strip | downcase
+        assign logo_vendor = block.settings.brand_name | strip | downcase
+        assign product_logo = product.metafields.custom.brand_logo.value
+        assign brand_logo = nil
+        if product_logo.media_type == 'image'
+          assign brand_logo = product_logo.preview_image
+        elsif brand == logo_vendor
+          assign brand_logo = block.settings.brand_logo
+        endif
+      %}
       <div class="game-article__brand">
-        <span aria-hidden="true">{{ product.vendor | slice: 0 | upcase | escape }}</span>
-        <div>
-          <strong>{{ product.vendor | escape }}</strong>
-          <a href="{{ product.vendor | url_for_vendor | escape }}">
-            Mehr von dieser Marke {{ 'icon-arrow.svg' | inline_asset_content }}
-          </a>
-        </div>
+        <a href="{{ product.vendor | url_for_vendor | escape }}">
+          <span class="game-article__logo" aria-hidden="true">
+            {% if brand_logo != blank %}
+              {{
+                brand_logo
+                | image_url: width: 192
+                | image_tag: widths: '48, 96, 144, 192', sizes: '(max-width: 600px) 36px, 42px', loading: 'lazy', alt: ''
+              }}
+            {% elsif brand == 'rockstar games' %}
+              {% comment %}Rockstar Games mark, WebP from commons.wikimedia.org/wiki/File:Rockstar_Games_Logo.svg{% endcomment %}
+              <img src="{{ 'brand-rockstar-games.webp' | asset_url }}" width="192" height="177" loading="lazy" decoding="async" alt="">
+            {% else %}
+              {{ product.vendor | strip | slice: 0 | upcase | escape }}
+            {% endif %}
+          </span>
+          <span class="game-article__brand-copy">
+            <strong>{{ product.vendor | escape }}</strong>
+            <span>Mehr von dieser Marke {{ 'icon-arrow.svg' | inline_asset_content }}</span>
+          </span>
+        </a>
       </div>
     {% endif %}
 
