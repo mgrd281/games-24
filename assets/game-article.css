@@ -529,13 +529,18 @@
 
 .game-article__related li + li { border-block-start: 1px solid var(--product-line); }
 
-.game-article__related a {
+.game-article__related a,
+.game-accessory__preview {
   display: grid;
   align-items: center;
-  grid-template-columns: clamp(62px, 17vw, 80px) minmax(0, 1fr) 22px;
+  grid-template-columns: clamp(62px, 17vw, 80px) minmax(0, 1fr);
   padding-block: 16px;
   gap: clamp(10px, 2.8vw, 16px);
   color: var(--product-ink);
+}
+
+.game-article__related a {
+  grid-template-columns: clamp(62px, 17vw, 80px) minmax(0, 1fr) 22px;
   scroll-margin-block: calc(var(--header-group-height, 96px) + 1rem);
 }
 
