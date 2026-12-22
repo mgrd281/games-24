@@ -212,11 +212,11 @@
   color: #ffc4b7;
 }
 
-/* Contact, navigation and company information */
+/* Contact details and store navigation */
 .g24-footer__columns {
   display: grid;
-  grid-template-columns: 1.25fr 0.9fr 1.2fr 0.72fr;
-  gap: 34px clamp(24px, 4vw, 64px);
+  grid-template-columns: 1fr 1.15fr min(40%, 32rem);
+  gap: 32px clamp(24px, 4vw, 48px);
   border-block-start: 1px solid var(--g24-line);
   padding-block: clamp(36px, 4vw, 58px);
 }
@@ -225,7 +225,13 @@
   min-width: 0;
 }
 
+.g24-footer__shop ul {
+  columns: 2;
+  column-gap: 24px;
+}
+
 .g24-footer__columns li {
+  break-inside: avoid;
   line-height: 1.45;
 }
 
@@ -233,11 +239,6 @@
   display: flex;
   gap: 12px;
   font-weight: 590;
-}
-
-.g24-footer__service p {
-  color: var(--g24-muted);
-  margin-block-end: 12px;
 }
 
 .g24-footer__service svg {
@@ -249,32 +250,14 @@
 }
 
 .g24-footer__provider address {
-  line-height: 1.84;
+  padding-block-start: 5px;
+  line-height: 1.95;
   font-style: normal;
 }
 
 .g24-footer__provider strong {
   color: white;
   font-weight: 700;
-}
-
-.g24-footer__vat {
-  margin-block-start: 9px;
-  color: var(--g24-muted);
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.g24-footer__social a {
-  gap: 6px;
-  padding-inline-end: 6px;
-}
-
-.g24-footer__social a svg {
-  width: 18px;
-  height: 18px;
-  rotate: -45deg;
-  color: var(--g24-green);
 }
 
 /* Legal links remain visible without opening a popover. */
@@ -338,7 +321,13 @@
 
 @media (width < 940px) {
   .g24-footer__columns {
-    grid-template-columns: 1.3fr 1fr;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .g24-footer__shop {
+    grid-column: 1 / -1;
+    border-block-start: 1px solid var(--g24-line);
+    padding-block-start: 26px;
   }
 
   .g24-footer__signup {
@@ -398,28 +387,17 @@
 
 @media (width < 580px) {
   .g24-footer__columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 26px 14px;
+    grid-template-columns: 1fr;
+    row-gap: 24px;
   }
 
-  .g24-footer__service,
-  .g24-footer__provider {
-    grid-column: 1 / -1;
+  .g24-footer__service a {
+    display: inline-flex;
+    gap: 8px;
   }
 
-  .g24-footer__provider {
-    order: 1;
-    border-block-start: 1px solid var(--g24-line);
-    padding-block-start: 26px;
-  }
-
-  .g24-footer__service {
-    border-block-end: 1px solid var(--g24-line);
-    padding-block-end: 20px;
-  }
-
-  .g24-footer__service p {
-    margin-block-end: 4px;
+  .g24-footer__service a + a {
+    margin-inline-start: clamp(12px, 5vw, 24px);
   }
 
   .g24-footer__field button {
@@ -463,12 +441,10 @@
     transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
   }
 
-  .g24-footer__social svg,
   .g24-footer__field button svg {
     transition: transform 160ms ease;
   }
 
-  .g24-footer__social a:hover svg,
   .g24-footer__field button:hover svg {
     transform: translateX(3px);
   }

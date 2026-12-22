@@ -4,7 +4,6 @@
   assign cfg = section.settings
   assign signup_id = 'FooterNewsletter-' | append: section.id
   assign phone = cfg.phone | remove: ' ' | remove: '-' | remove: '(' | remove: ')' | remove: '/'
-  assign networks = 'Instagram,YouTube,TikTok,X' | split: ','
 %}
 <div class="g24-footer">
   <div class="g24-footer__inside">
@@ -61,34 +60,14 @@
       {% endif %}
     </div>
 
-    {% capture social_links %}
-      {%- for network in networks -%}
-        {%- assign key = network | downcase | prepend: 'social_' -%}
-        {%- if cfg[key] != blank -%}
-          <li>
-            <a href="{{ cfg[key] | escape }}" aria-label="{{ network }} – {{ cfg.social_label | escape }}">
-              {{ network }} {{ 'icon-arrow.svg' | inline_asset_content }}
-            </a>
-          </li>
-        {%- endif -%}
-      {%- endfor -%}
-    {% endcapture %}
-
     {% capture columns %}
-      {% if cfg.email != blank or phone != blank or cfg.whatsapp != blank or cfg.hours != blank %}
+      {% if phone != blank or cfg.whatsapp != blank %}
         <div class="g24-footer__service">
-          <h2>Kundenservice</h2>
-          {% if cfg.hours != blank %}<p>{{ cfg.hours | escape }}</p>{% endif %}
+          <h2>Kontakt</h2>
           {% if phone != blank %}
             <a href="tel:{{ phone | escape }}">
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7.8 3H4.9A1.9 1.9 0 0 0 3 5.2 18.1 18.1 0 0 0 18.8 21a1.9 1.9 0 0 0 2.2-1.9v-2.9a1.6 1.6 0 0 0-1.2-1.6l-3.1-.8a1.6 1.6 0 0 0-1.6.4l-1.6 1.6a15.4 15.4 0 0 1-5.3-5.3l1.6-1.6a1.6 1.6 0 0 0 .4-1.6l-.8-3.1A1.6 1.6 0 0 0 7.8 3Z"/></svg>
               <bdi>{{ cfg.phone | escape }}</bdi>
-            </a>
-          {% endif %}
-          {% if cfg.email != blank %}
-            <a href="mailto:{{ cfg.email | strip | escape }}">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 7.2 5.6a2 2 0 0 0 2.6 0L20.5 6"/></svg>
-              <bdi>{{ cfg.email | escape }}</bdi>
             </a>
           {% endif %}
           {% if cfg.whatsapp != blank %}
@@ -97,6 +76,16 @@
               WhatsApp
             </a>
           {% endif %}
+        </div>
+      {% endif %}
+
+      {% if cfg.owner != blank or cfg.address != blank %}
+        <div class="g24-footer__provider">
+          <h2>Anschrift</h2>
+          <address>
+            {% if cfg.owner != blank %}<strong>{{ cfg.owner | escape }}</strong>{% endif %}
+            {% if cfg.address != blank %}<div>{{ cfg.address | escape | newline_to_br }}</div>{% endif %}
+          </address>
         </div>
       {% endif %}
 
@@ -119,25 +108,6 @@
               <li><a href="{{ routes.account_url | escape }}">Mein Konto</a></li>
             {% endif %}
           </ul>
-        </nav>
-      {% endif %}
-
-      {% if cfg.provider != blank or cfg.owner != blank or cfg.address != blank or cfg.vat != blank %}
-        <div class="g24-footer__provider">
-          <h2>Impressum</h2>
-          <address>
-            {% if cfg.provider != blank %}<strong>{{ cfg.provider | escape }}</strong>{% endif %}
-            {% if cfg.owner != blank %}<div>{{ cfg.owner | escape }}</div>{% endif %}
-            {% if cfg.address != blank %}<div>{{ cfg.address | escape | newline_to_br }}</div>{% endif %}
-            {% if cfg.vat != blank %}<div class="g24-footer__vat">USt-IdNr. <bdi>{{ cfg.vat | escape }}</bdi></div>{% endif %}
-          </address>
-        </div>
-      {% endif %}
-
-      {% if social_links != blank %}
-        <nav class="g24-footer__social" aria-label="{{ cfg.social_label | default: 'Social Media' | escape }}">
-          <h2>{{ cfg.social_label | default: 'Social Media' | escape }}</h2>
-          <ul role="list">{{ social_links }}</ul>
         </nav>
       {% endif %}
     {% endcapture %}
@@ -179,22 +149,11 @@
     { "type": "link_list", "id": "menu", "label": "Shop-Menü", "default": "main-menu" },
     { "type": "link_list", "id": "more_menu", "label": "Zusätzliche Links", "default": "footer" },
     { "type": "checkbox", "id": "payments", "label": "Aktive Zahlungsarten anzeigen", "default": true },
-    { "type": "header", "content": "Kundenservice" },
-    { "type": "text", "id": "hours", "label": "Servicezeiten" },
+    { "type": "header", "content": "Kontakt" },
     { "type": "text", "id": "phone", "label": "Telefon mit Landesvorwahl" },
-    { "type": "text", "id": "email", "label": "E-Mail-Adresse" },
     { "type": "url", "id": "whatsapp", "label": "WhatsApp-Link" },
-    { "type": "header", "content": "Impressum" },
-    { "type": "text", "id": "provider", "label": "Unternehmen" },
-    { "type": "text", "id": "owner", "label": "Inhaberin oder Inhaber" },
-    { "type": "textarea", "id": "address", "label": "Postanschrift" },
-    { "type": "text", "id": "vat", "label": "Umsatzsteuer-ID" },
-    { "type": "header", "content": "Social Media" },
-    { "type": "text", "id": "social_label", "label": "Überschrift", "default": "Social Media" },
-    { "type": "url", "id": "social_instagram", "label": "Instagram" },
-    { "type": "url", "id": "social_youtube", "label": "YouTube" },
-    { "type": "url", "id": "social_tiktok", "label": "TikTok" },
-    { "type": "url", "id": "social_x", "label": "X" }
+    { "type": "text", "id": "owner", "label": "Vor- und Nachname" },
+    { "type": "textarea", "id": "address", "label": "Postanschrift" }
   ],
   "presets": [{ "name": "Games 24 – Fußzeile" }]
 }
