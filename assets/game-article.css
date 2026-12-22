@@ -40,7 +40,7 @@
   min-width: 0;
 }
 
-.game-article__side:not(:has(> div)) { display: none; }
+.game-article__side:not(:has(> div:not([hidden]))) { display: none; }
 
 .game-article__brand {
   padding-block: 18px;
@@ -501,15 +501,105 @@
 }
 
 .game-article .product-guide__links { justify-content: start; margin: 0; }
-.game-article__related a {
+
+/* Each accessory has one link and one focus stop, including the price and the artwork. */
+.game-article .game-article__related h2 {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: baseline;
-  padding-block: 12px;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-end: 6px;
 }
 
-.game-article__related bdi { color: var(--product-ink); white-space: nowrap; }
+.game-article__related h2 span {
+  border-radius: 999px;
+  background: var(--product-soft);
+  padding: 5px 11px;
+  color: var(--product-muted);
+  font: 660 .8125rem/1.35 var(--product-font);
+  letter-spacing: 0;
+}
+
+.game-article__related ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.game-article__related li + li { border-block-start: 1px solid var(--product-line); }
+
+.game-article__related a {
+  display: grid;
+  align-items: center;
+  grid-template-columns: clamp(62px, 17vw, 80px) minmax(0, 1fr) 22px;
+  padding-block: 16px;
+  gap: clamp(10px, 2.8vw, 16px);
+  color: var(--product-ink);
+  scroll-margin-block: calc(var(--header-group-height, 96px) + 1rem);
+}
+
+.game-accessory__art {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  background: var(--product-soft);
+  border-radius: 14px;
+}
+
+.game-accessory__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  aspect-ratio: 1;
+  border-radius: inherit;
+}
+
+.game-accessory__art svg {
+  width: 62%;
+  height: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.game-accessory__title {
+  display: block;
+  font: 660 .9375rem/1.4 var(--product-font);
+  letter-spacing: -.012em;
+  text-wrap: balance;
+  hyphens: auto;
+}
+
+.game-accessory__title small {
+  display: block;
+  margin-block-start: 2px;
+  color: var(--product-muted);
+  font: 500 .875rem/1.4 var(--product-font);
+}
+
+.game-accessory__copy bdi {
+  display: block;
+  margin-block-start: 5px;
+  color: var(--product-ink);
+  font: 760 1rem/1.4 var(--product-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.game-article__related a > svg { width: 22px; height: 22px; }
+.game-article .game-article__related a:is(:hover, :focus-visible) { text-decoration: none; }
+.game-article__related a:is(:hover, :focus-visible) .game-accessory__title {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .game-article__related a > svg { transition: transform 160ms ease; }
+  .game-article__related a:is(:hover, :focus-visible) > svg { transform: translateX(3px); }
+}
+
 .game-article summary {
   display: flex;
   align-items: center;
@@ -559,10 +649,10 @@
 .game-article__chapter span[style] { float: right; width: 28%; }
 
 @media (min-width: 960px) {
-  .game-article:has(> .game-article__side > div) {
+  .game-article:has(> .game-article__side > div:not([hidden])) {
     grid-template-columns: minmax(0, 59fr) minmax(0, 41fr);
   }
-  .game-article:has(> .game-article__side > div) .game-article__main { padding-inline-end: var(--article-space); }
+  .game-article:has(> .game-article__side > div:not([hidden])) .game-article__main { padding-inline-end: var(--article-space); }
   .game-article__side {
     padding-inline-start: var(--article-space);
     border-inline-start: 1px solid var(--product-line);
