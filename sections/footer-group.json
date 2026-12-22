@@ -11,7 +11,31 @@
   "type": "footer",
   "name": "t:names.footer",
   "sections": {
+    "games_footer": {
+      "type": "game-footer",
+      "settings": {
+        "tagline": "Spiele für PlayStation und Xbox",
+        "newsletter": true,
+        "menu": "main-menu",
+        "more_menu": "footer",
+        "payments": true,
+        "hours": "Täglich von 8 bis 23 Uhr",
+        "phone": "+49 163 7072446",
+        "email": "shop@karinex.de",
+        "whatsapp": "https://api.whatsapp.com/send?phone=491637072446",
+        "provider": "KARINEX",
+        "owner": "Inhaberin Karina Khrystych",
+        "address": "Havighorster Redder 51\n22115 Hamburg, Deutschland",
+        "vat": "DE452578048",
+        "social_label": "KARINEX folgen",
+        "social_instagram": "https://www.instagram.com/karinexshop",
+        "social_youtube": "https://www.youtube.com/@kariinex",
+        "social_tiktok": "https://www.tiktok.com/@karinexshop",
+        "social_x": "https://x.com/Karinexshop"
+      }
+    },
     "section_bfa9EJ": {
+      "disabled": true,
       "type": "section",
       "blocks": {
         "email_signup_aMpHhb": {
@@ -75,6 +99,7 @@
       }
     },
     "footer": {
+      "disabled": true,
       "type": "footer",
       "blocks": {
         "group_WWji7T": {
@@ -461,6 +486,7 @@
       }
     },
     "utilities": {
+      "disabled": true,
       "type": "footer-utilities",
       "blocks": {
         "copyright": {
@@ -509,6 +535,7 @@
     }
   },
   "order": [
+    "games_footer",
     "section_bfa9EJ",
     "footer",
     "utilities"
