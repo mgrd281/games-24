@@ -90,12 +90,27 @@ export default class VariantPicker extends Component {
         : undefined;
 
     const { optionValueId = '', variantId = '', connectedProductUrl = '' } = selectedOption.dataset;
-    this.fetchUpdatedSection(this.buildRequestUrl(selectedOption), {
+    const url = new URL(window.location.href);
+    let requestUrl = this.buildRequestUrl(selectedOption);
+
+    // Draft products have no public product route. Keep the signed preview URL
+    // only for selections on this same product, never for cards or other products.
+    if (isOnProductPage && url.pathname.endsWith('/products_preview') && url.searchParams.has('preview_key')) {
+      url.searchParams.delete('option_values');
+      if (loadsNewProduct) {
+        url.searchParams.delete('preview_key');
+      } else {
+        const preview = new URL(url.href);
+        preview.searchParams.delete('variant');
+        preview.searchParams.set('option_values', this.selectedOptionsValues.join(','));
+        requestUrl = preview.pathname + preview.search;
+      }
+    }
+
+    this.fetchUpdatedSection(requestUrl, {
       morphElementSelector,
       detail: { optionValueId, variantId, connectedProductUrl },
     });
-
-    const url = new URL(window.location.href);
 
     if (isOnProductPage) {
       if (variantId) {
