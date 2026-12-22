@@ -263,10 +263,18 @@
 }
 
 .game-article__more > .game-article__toggle {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
   justify-content: center;
   gap: 10px;
   padding: 10px;
+  border: 0;
   border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  overflow-anchor: none;
   font: 680 .9375rem/1.5 var(--product-font);
 }
 
@@ -279,8 +287,8 @@
   padding: 2px;
 }
 
-.game-article__more[open] > summary span:first-child,
-.game-article__more:not([open]) > summary span + span,
+.game-article__toggle[aria-expanded="true"] :is(span:first-child, .horizontal),
+.game-article__toggle[aria-expanded="false"] span + span,
 .game-article__copy details[open] > summary .horizontal { display: none; }
 
 @media (hover: hover) {
@@ -288,8 +296,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .game-article__more > summary { transition: background-color 160ms ease; }
-  .game-article__more[open] > .game-article__extra { animation: game-facts-in 180ms ease-out; }
+  .game-article__toggle { transition: background-color 160ms ease; }
+  .game-article__extra:not([hidden]) { animation: game-facts-in 180ms ease-out; }
 }
 
 @keyframes game-facts-in {
@@ -300,8 +308,14 @@
 .game-article__extra { padding-block: 20px 8px; }
 .game-article__extra > h3 {
   margin-block-end: 18px;
+  scroll-margin-block: calc(var(--header-group-height, 96px) + 1rem) min(40svh, 15rem);
   font: 780 clamp(1.375rem, 3.5cqi, 1.65rem)/1.25 var(--product-font);
   letter-spacing: -.035em;
+}
+
+.game-article__extra > h3:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
 
 /* The publisher and release share one strip. The other facts follow the reading order. */
