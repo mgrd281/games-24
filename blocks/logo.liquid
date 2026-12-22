@@ -63,6 +63,8 @@
     <div class="logo-block__image-wrapper">
       {{ logo_image }}
     </div>
+  {% elsif request.page_type == 'product' and section.location == 'footer' and shop.name == 'Games 24' %}
+    <a class="game-footer-logo" href="{{ routes.root_url }}">Games <span class="game-wordmark-number">24</span></a>
   {% else %}
     {% render 'jumbo-text', text: shop.name %}
   {% endif %}

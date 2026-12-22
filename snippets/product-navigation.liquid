@@ -2,19 +2,52 @@
   @param {product} product - Product displayed on the current page.
 {% enddoc %}
 
+{%- liquid
+  assign home_label = 'accessibility.link_to_home' | t
+  assign catalog_label = 'accessibility.link_to_catalog' | t
+  assign catalog_label = collection.title | default: catalog_label
+  assign catalog_url = collection.url | default: routes.all_products_collection_url
+-%}
+
+{%- if request.page_type == 'product' and product != blank -%}
+  {%- capture escaped_lt -%}\u003c{%- endcapture -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": {{ home_label | json | replace: '<', escaped_lt }},
+          "item": {{ request.origin | append: routes.root_url | json }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ catalog_label | json | replace: '<', escaped_lt }},
+          "item": {{ request.origin | append: catalog_url | json }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": {{ product.title | json | replace: '<', escaped_lt }},
+          "item": {{ canonical_url | json }}
+        }
+      ]
+    }
+  </script>
+{%- endif -%}
+
 <script src="{{ 'product-share.js' | asset_url }}" type="module"></script>
 <div class="section section--page-width">
   <div class="product-navigation">
     <nav aria-label="{{ 'product_page.breadcrumbs' | t | escape }}">
-      <a href="{{ routes.root_url }}">{{ 'accessibility.link_to_home' | t }}</a>
+      <a href="{{ routes.root_url | escape }}">{{ home_label | escape }}</a>
       {{ 'icon-chevron-right.svg' | inline_asset_content }}
-      {% if collection != blank %}
-        <a href="{{ collection.url }}">{{ collection.title | escape }}</a>
-      {% else %}
-        <a href="{{ routes.all_products_collection_url }}">{{ 'accessibility.link_to_catalog' | t }}</a>
-      {% endif %}
+      <a href="{{ catalog_url | escape }}">{{ catalog_label | escape }}</a>
       {{ 'icon-chevron-right.svg' | inline_asset_content }}
-      <span aria-current="page">{{ product.title | escape }}</span>
+      <span aria-current="page">{{ product.metafields.custom.game_profile.value.title | default: product.title | escape }}</span>
     </nav>
     <product-share
       hidden

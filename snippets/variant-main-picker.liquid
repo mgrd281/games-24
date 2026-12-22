@@ -22,6 +22,8 @@
     assign has_custom_variant_buttons = true
   endif
   assign fieldset_index = 0
+  assign guide_block = section.blocks | find: 'type', '_product-guide'
+  assign option_count = product_resource.variants_count | default: product_resource.variants.size
 %}
 
 {% unless product_resource.has_only_default_variant %}
@@ -52,6 +54,18 @@
       data-shopify-visual-preview
     {% endif %}
   >
+    {% if request.page_type == 'product' and option_count <= 50 %}
+      <noscript>
+        <div class="game-version-links">
+          {% for item in product_resource.variants %}
+            <a href="{{ item.url | escape }}#ProductInformation-{{ section.id }}"
+              {% if item.id == product_resource.selected_or_first_available_variant.id %}aria-current="true"{% endif %}>
+              {{ item.title | escape }}{% unless item.available %} ({{ 'products.product.sold_out' | t }}){% endunless %}
+            </a>
+          {% endfor %}
+        </div>
+      </noscript>
+    {% endif %}
     <form class="variant-picker__form">
       {%- for product_option in product_resource.options_with_values -%}
         {%- liquid
@@ -98,6 +112,12 @@
               {%- if variant_style == 'swatch' -%}
                 <span class="variant-option__swatch-value">{{ product_option.selected_value }}</span>
               {%- endif %}
+              {% if forloop.first and guide_block and option_count > 1 and option_count <= 50 %}
+                <a class="game-compare-link" href="#GameComparison-{{ section.id }}">
+                  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></svg>
+                  Versionen vergleichen
+                </a>
+              {% endif %}
             </legend>
             {%- for product_option_value in product_option.values -%}
               {% if product_option_value.size > longest_value and option_id_attribute %}
@@ -128,9 +148,7 @@
                   name="{{ product_option.name | escape }}-{{ block.id }}-{{ product_resource.id }}"
                   value="{{ product_option_value | escape }}"
                   aria-label="{{ product_option_value.name | escape }}{% if option_value_sold_out %} - {{ 'products.product.sold_out' | t }}{% elsif option_value_available == false %} - {{ 'products.product.unavailable' | t }}{% endif %}"
-                  {% if option_value_available == false %}
-                    aria-disabled="true"
-                  {% endif %}
+                  {% if guide_block == blank and option_value_available == false %}aria-disabled="true"{% endif %}
                   data-previous-checked="false"
                   data-fieldset-index="{{ fieldset_index }}"
                   data-input-index="{{ forloop.index0 }}"
@@ -172,12 +190,27 @@
                       data-key="variant-option-pill"
                     ></span>
                   {% endif %}
+                  {% if guide_block %}
+                    {% if product_option_value.name == 'PS5' or product_option_value.name == 'Xbox Series X|S' %}
+                    <span class="game-platform" aria-hidden="true">
+                      {% if product_option_value.name == 'PS5' %}
+                        <svg viewBox="0 0 24 24"><path d="M8.8 2.4v16.8l3.8 1.2V6.2c0-.7.3-1.1.8-.9.6.1.7.7.7 1.4v5.6c2.4 1.1 4.2-.1 4.2-3.1 0-3.1-1.1-4.4-4.4-5.5-1.4-.5-3.6-1-5.1-1.3ZM7.6 12 2 14c-2 .8-2.4 2 .3 2.8 1.6.5 3.4.8 5.3.6v-2l-1.9.6c-1.2.4-2.4-.2-.9-.7l2.8-1Zm6.2 2.6v-1.5c2.7-.7 5.3-.6 8.1.4 2 .7 2 1.9 0 2.7l-8.1 3v-2l5.8-2.1c1-.4.6-.9-.8-.8-1.3 0-2.8.5-5 .3Z"/></svg>
+                      {% else %}
+                        <svg viewBox="0 0 24 24"><path d="M4.6 3.9a11 11 0 0 0-1.1 15c-1.5-3.2 4.4-9.6 6.3-11.6C7 4.5 5.6 3.4 4.6 3.9Zm14.8 0c-1-.5-2.4.6-5.2 3.4 1.9 2 7.8 8.4 6.3 11.6a11 11 0 0 0-1.1-15ZM5.8 2.9c1.6-.4 3.8.5 6.2 1.8 2.4-1.3 4.6-2.2 6.2-1.8a11 11 0 0 0-12.4 0ZM12 10c-4.9 3.7-8.9 8-7.5 10a11 11 0 0 0 15 0c1.4-2-2.6-6.3-7.5-10Z"/></svg>
+                      {% endif %}
+                    </span>
+                    {% endif %}
+                  {% endif %}
                   <span
                     class="variant-option__button-label__text"
                     data-key="variant-option-text"
                   >
                     {{- product_option_value | escape -}}
+                    {% if guide_block and option_value_available == false and product_resource.available %}
+                      <small>{% if option_value_sold_out %}{{ 'products.product.sold_out' | t }}{% else %}{{ 'products.product.unavailable' | t }}{% endif %}</small>
+                    {% endif %}
                   </span>
+                  {% if guide_block %}<span class="game-option-mark" aria-hidden="true"></span>{% endif %}
                 {% endif %}
                 {% render 'strikethrough-variant',
                   product_option: product_option_value,

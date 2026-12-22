@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "product_page": {
     "breadcrumbs": "Шлях навігації",
@@ -6,6 +15,9 @@
     "copied": "Посилання скопійовано",
     "copy_error": "Не вдалося скопіювати посилання",
     "discount": "Знижка {{ percent }} %",
+    "description": "Опис товару",
+    "jump_to_description": "Перейти до опису товару",
+    "code_in_box": "Код для завантаження в коробці · Без диска",
     "related": "Вам також може сподобатися"
   },
   "accessibility": {

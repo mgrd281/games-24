@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "product_page": {
     "breadcrumbs": "Навигационна пътека",
@@ -6,6 +15,9 @@
     "copied": "Връзката е копирана",
     "copy_error": "Връзката не може да се копира",
     "discount": "Спестете {{ percent }}%",
+    "description": "Описание на продукта",
+    "jump_to_description": "Към описанието на продукта",
+    "code_in_box": "Код за изтегляне в кутията · Без диск",
     "related": "Може да харесате и"
   },
   "blocks": {

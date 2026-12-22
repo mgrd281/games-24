@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "product_page": {
     "breadcrumbs": "탐색 경로",
@@ -6,6 +15,9 @@
     "copied": "링크가 복사되었습니다",
     "copy_error": "링크를 복사할 수 없습니다",
     "discount": "{{ percent }}% 할인",
+    "description": "제품 설명",
+    "jump_to_description": "제품 설명으로 이동",
+    "code_in_box": "패키지에 다운로드 코드 포함 · 디스크 없음",
     "related": "추천 상품"
   },
   "blocks": {

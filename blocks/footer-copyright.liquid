@@ -16,7 +16,12 @@
     &copy; {{ 'now' | date: '%Y' }}
     {{ shop.name | link_to: routes.root_url -}}
     {%- if block_settings.show_powered_by -%}
-      , {{ powered_by_link }}
+      {%- if request.page_type == 'product' and request.locale.iso_code == 'de' -%}
+        {%- assign attribution = 'content.powered_by' | t | append: ' Shopify' -%}
+        , {{ powered_by_link | replace: 'Powered by Shopify', attribution }}
+      {%- else -%}
+        , {{ powered_by_link }}
+      {%- endif -%}
     {%- endif -%}
   </span>
 </div>

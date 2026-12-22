@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "product_page": {
     "breadcrumbs": "Navigacijska pot",
@@ -6,6 +15,9 @@
     "copied": "Povezava je kopirana",
     "copy_error": "Povezave ni bilo mogoče kopirati",
     "discount": "Prihranite {{ percent }} %",
+    "description": "Opis izdelka",
+    "jump_to_description": "Pojdi na opis izdelka",
+    "code_in_box": "Koda za prenos v škatli · Brez diska",
     "related": "Morda vam bo všeč tudi"
   },
   "blocks": {

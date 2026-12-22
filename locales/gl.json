@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "product_page": {
     "breadcrumbs": "Ruta de navegación",
@@ -6,6 +15,9 @@
     "copied": "Ligazón copiada",
     "copy_error": "Non se puido copiar a ligazón",
     "discount": "Aforra un {{ percent }} %",
+    "description": "Descrición do produto",
+    "jump_to_description": "Ir á descrición do produto",
+    "code_in_box": "Código de descarga na caixa · Sen disco",
     "related": "Tamén che pode gustar"
   },
   "accessibility": {

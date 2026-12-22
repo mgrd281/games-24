@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "product_page": {
     "breadcrumbs": "Nabigazio-bidea",
@@ -6,6 +15,9 @@
     "copied": "Esteka kopiatu da",
     "copy_error": "Ezin izan da esteka kopiatu",
     "discount": "Aurreztu % {{ percent }}",
+    "description": "Produktuaren deskribapena",
+    "jump_to_description": "Joan produktuaren deskribapenera",
+    "code_in_box": "Deskarga-kodea kutxan · Diskorik gabe",
     "related": "Hauek ere gustatuko zaizkizu agian"
   },
   "accessibility": {

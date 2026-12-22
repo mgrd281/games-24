@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Carica il video: {{ description }}",
@@ -26,6 +35,9 @@
     "copied": "Link copiato",
     "copy_error": "Impossibile copiare il link",
     "discount": "Risparmia il {{ percent }}%",
+    "description": "Descrizione del prodotto",
+    "jump_to_description": "Vai alla descrizione del prodotto",
+    "code_in_box": "Codice per il download nella confezione · Senza disco",
     "related": "Potrebbe piacerti anche"
   },
   "accessibility": {

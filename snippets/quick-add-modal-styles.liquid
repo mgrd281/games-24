@@ -13,6 +13,28 @@
     display: contents;
   }
 
+  /* The dialog clones the page grid without its story, FAQ or gallery scripts. */
+  .quick-add-modal :is(.game-service, .game-compare-link, .game-platform, .game-option-mark, .game-heading__facts),
+  .quick-add-modal game-gallery > :not(.game-gallery__stage),
+  .quick-add-modal .game-gallery__stage > button,
+  .quick-add-modal .game-gallery__slide:not(:first-child),
+  .quick-add-modal .game-gallery__signature {
+    display: none;
+  }
+
+  .quick-add-modal .game-gallery__slide {
+    margin: 0;
+  }
+
+  .quick-add-modal .game-gallery__slide img {
+    width: 100%;
+    height: auto;
+  }
+
+  .quick-add-modal .game-title {
+    font: var(--font-h4--style) var(--font-h4--weight) var(--font-h4--size) / var(--font-h4--line-height) var(--font-h4--family);
+  }
+
   /* Inputs inside the quick-add modal use the global Input Fields settings,
      not any per-block overrides set on the product page. */
   .quick-add-modal .quantity-selector-wrapper {

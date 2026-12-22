@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "product_page": {
     "breadcrumbs": "เส้นทางการนำทาง",
@@ -6,6 +15,9 @@
     "copied": "คัดลอกลิงก์แล้ว",
     "copy_error": "ไม่สามารถคัดลอกลิงก์ได้",
     "discount": "ประหยัด {{ percent }}%",
+    "description": "คำอธิบายสินค้า",
+    "jump_to_description": "ไปที่คำอธิบายสินค้า",
+    "code_in_box": "รหัสดาวน์โหลดอยู่ในกล่อง · ไม่มีแผ่น",
     "related": "คุณอาจชอบสินค้าต่อไปนี้"
   },
   "blocks": {

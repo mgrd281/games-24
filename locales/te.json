@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "product_page": {
     "breadcrumbs": "నావిగేషన్ మార్గం",
@@ -6,6 +15,9 @@
     "copied": "లింక్ కాపీ చేయబడింది",
     "copy_error": "లింక్‌ను కాపీ చేయలేకపోయాము",
     "discount": "{{ percent }}% తగ్గింపు",
+    "description": "ఉత్పత్తి వివరణ",
+    "jump_to_description": "ఉత్పత్తి వివరణకు వెళ్లండి",
+    "code_in_box": "బాక్స్‌లో డౌన్‌లోడ్ కోడ్ ఉంది · డిస్క్ లేదు",
     "related": "మీకు ఇవి కూడా నచ్చవచ్చు"
   },
   "accessibility": {

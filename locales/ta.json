@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "product_page": {
     "breadcrumbs": "வழிசெலுத்தல் பாதை",
@@ -6,6 +15,9 @@
     "copied": "இணைப்பு நகலெடுக்கப்பட்டது",
     "copy_error": "இணைப்பை நகலெடுக்க முடியவில்லை",
     "discount": "{{ percent }}% தள்ளுபடி",
+    "description": "தயாரிப்பு விளக்கம்",
+    "jump_to_description": "தயாரிப்பு விளக்கத்திற்குச் செல்",
+    "code_in_box": "பெட்டியில் பதிவிறக்கக் குறியீடு உள்ளது · வட்டு இல்லை",
     "related": "இவற்றையும் நீங்கள் விரும்பலாம்"
   },
   "accessibility": {

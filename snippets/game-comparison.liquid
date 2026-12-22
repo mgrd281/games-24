@@ -1,0 +1,157 @@
+{% doc %}
+  Compares actual variants without duplicating the purchase form.
+  @param {product} product - Product shown in the main section.
+  @param {section} section - The section containing the purchase controls.
+  @param {string} [controllers] - Paired controller artwork, PlayStation on the left.
+{% enddoc %}
+
+{%- assign count = product.variants_count | default: product.variants.size -%}
+{% if count > 1 %}
+  {{ 'game-comparison.css' | asset_url | stylesheet_tag }}
+  <game-comparison
+    id="GameComparison-{{ section.id }}"
+    class="game-comparison"
+    role="region"
+    aria-labelledby="ComparisonTitle-{{ section.id }}"
+    tabindex="-1"
+  >
+    <div class="game-comparison__intro">
+      <h2 id="ComparisonTitle-{{ section.id }}">Welche Version passt zu dir?</h2>
+      {% if count <= 50 %}
+        <label class="game-comparison__filter" hidden>
+          <input type="checkbox" aria-controls="ComparisonTable-{{ section.id }}">
+          Nur Unterschiede
+        </label>
+      {% endif %}
+    </div>
+    {% if count > 50 %}
+      {% comment %} Avoid suggesting a partial comparison when Liquid would truncate the variants. {% endcomment %}
+      <a class="game-comparison__link" href="#ProductInformation-{{ section.id }}">Alle {{ count }} Varianten ansehen</a>
+    {% else %}
+      {% liquid
+        assign selected_id = product.selected_or_first_available_variant.id
+        assign product_path = product.url | split: '?' | first
+        assign currency = cart.currency.iso_code | default: localization.country.currency.iso_code
+        assign platform_pair = false
+        if count == 2
+          assign titles = product.variants | map: 'title'
+          if titles contains 'PS5' and titles contains 'Xbox Series X|S'
+            if controllers != blank or product.metafields.custom.code_in_box.value == true
+              assign platform_pair = true
+            endif
+          endif
+        endif
+        assign fields = 'Preis,Verfügbarkeit'
+        if platform_pair
+          assign fields = 'Kompatibel mit,Konto,Preis,Verfügbarkeit'
+          if product.metafields.custom.code_in_box.value == true
+            assign fields = 'Kompatibel mit,Konto,Code einlösen,Preis,Verfügbarkeit'
+          endif
+        endif
+        assign fields = fields | split: ','
+      %}
+      <div class="game-comparison__scroll">
+        <table id="ComparisonTable-{{ section.id }}" aria-labelledby="ComparisonTitle-{{ section.id }}">
+          <thead>
+            {% if count > 2 %}
+              <tr class="game-comparison__pair" data-selected="{{ selected_id }}" hidden>
+                <td class="game-comparison__key"><span>Vergleichen</span></td>
+                {% for slot in (1..2) %}
+                  <td>
+                    <select aria-label="{% if slot == 1 %}Erste{% else %}Zweite{% endif %} Version" autocomplete="off">
+                      {% for variant in product.variants %}
+                        <option value="{{ variant.id }}" {% if forloop.index == slot %}selected{% endif %}>
+                          {{ variant.title | escape }}
+                        </option>
+                      {% endfor %}
+                    </select>
+                  </td>
+                {% endfor %}
+              </tr>
+            {% endif %}
+            <tr>
+              <td class="game-comparison__key"></td>
+              {% for variant in product.variants %}
+                <th scope="col" data-version="{{ variant.id }}">
+                  {% if platform_pair and controllers != blank %}
+                    <span class="game-comparison__controller{% if variant.title == 'PS5' %} game-comparison__controller--ps{% endif %}">
+                      <img src="{{ controllers | escape }}" width="540" height="180" alt="" loading="lazy" decoding="async">
+                    </span>
+                  {% endif %}
+                  {% if platform_pair and variant.title == 'PS5' %}PlayStation 5{% else %}{{ variant.title | escape }}{% endif %}
+                </th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% if product.options.size > 1 %}
+              {% for option in product.options %}
+                {% assign index = forloop.index0 %}
+                <tr>
+                  <th scope="row" class="game-comparison__key"><span>{{ option | escape }}</span></th>
+                  {% for variant in product.variants %}
+                    <td data-version="{{ variant.id }}">{{ variant.options[index] | escape }}</td>
+                  {% endfor %}
+                </tr>
+              {% endfor %}
+            {% endif %}
+            {% for field in fields %}
+              <tr>
+                <th scope="row" class="game-comparison__key"><span>{{ field }}</span></th>
+                {% for variant in product.variants %}
+                  <td data-version="{{ variant.id }}">
+                    {% case field %}
+                      {% when 'Kompatibel mit' %}
+                        {% if variant.title == 'PS5' %}PS5, PS5 Digital Edition und PS5&nbsp;Pro{% else %}Xbox Series&nbsp;X und Xbox Series&nbsp;S{% endif %}
+                      {% when 'Konto' %}
+                        {% if variant.title == 'PS5' %}PlayStation-Konto{% else %}Microsoft-Konto{% endif %}
+                      {% when 'Code einlösen' %}
+                        {% if variant.title == 'PS5' %}Im PlayStation Store{% else %}Im Microsoft Store{% endif %}
+                      {% when 'Preis' %}
+                        <bdi>
+                          {% if currency == 'EUR' %}
+                            {{ variant.price | money_without_currency | remove: '€' | strip }}&nbsp;€
+                          {% elsif settings.currency_code_enabled_product_pages %}
+                            {{ variant.price | money_with_currency }}
+                          {% else %}
+                            {{ variant.price | money }}
+                          {% endif %}
+                        </bdi>
+                      {% when 'Verfügbarkeit' %}
+                        {% if variant.available %}Verfügbar{% else %}Ausverkauft{% endif %}
+                    {% endcase %}
+                  </td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+          <tfoot>
+            <tr>
+              <td class="game-comparison__key"></td>
+              {% for variant in product.variants %}
+                <td data-version="{{ variant.id }}">
+                  <a
+                    class="game-comparison__link"
+                    href="{{ product_path | escape }}?variant={{ variant.id }}#ProductInformation-{{ section.id }}"
+                    {% if variant.id == selected_id %}aria-current="true"{% endif %}
+                  >
+                    <span class="game-comparison__current">
+                      {{- 'icon-checkmark.svg' | inline_asset_content -}}
+                      Ausgewählt
+                    </span>
+                    <span class="game-comparison__choice">
+                      {% if variant.available %}Auswählen{% else %}Ansehen{% endif %}
+                      {{- 'icon-arrow.svg' | inline_asset_content -}}
+                    </span>
+                    <span class="visually-hidden"> – {{ variant.title | escape }}</span>
+                  </a>
+                </td>
+              {% endfor %}
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <script type="module" src="{{ 'game-comparison.js' | asset_url }}"></script>
+    {% endif %}
+  </game-comparison>
+{% endif %}

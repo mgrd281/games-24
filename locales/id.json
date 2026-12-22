@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "product_page": {
     "breadcrumbs": "Jejak navigasi",
@@ -6,6 +15,9 @@
     "copied": "Tautan disalin",
     "copy_error": "Tautan tidak dapat disalin",
     "discount": "Hemat {{ percent }}%",
+    "description": "Deskripsi produk",
+    "jump_to_description": "Lihat deskripsi produk",
+    "code_in_box": "Kode unduhan dalam kotak · Tanpa cakram",
     "related": "Anda mungkin juga menyukai"
   },
   "blocks": {

@@ -15,6 +15,9 @@
     "copied": "Link copied",
     "copy_error": "Unable to copy link",
     "discount": "Save {{ percent }}%",
+    "description": "Product description",
+    "jump_to_description": "Go to product description",
+    "code_in_box": "Download code in the box · No disc",
     "related": "You may also like"
   },
   "accessibility": {

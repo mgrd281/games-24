@@ -1,0 +1,22 @@
+{% liquid
+  assign product_resource = closest.product
+  assign profile = product_resource.metafields.custom.game_profile.value
+%}
+<div class="game-heading" {{ block.shopify_attributes }}>
+  <h1 class="game-title">{{ profile.title | default: product_resource.title | escape }}</h1>
+  {% if profile.edition != blank or profile.rating != blank or profile.genre != blank %}
+    <ul class="game-heading__facts" role="list">
+      {% if profile.edition != blank %}<li>{{ profile.edition | escape }}</li>{% endif %}
+      {% if profile.genre != blank %}<li>{{ profile.genre | escape }}</li>{% endif %}
+      {% if profile.rating != blank %}<li>{{ profile.rating | escape }}</li>{% endif %}
+    </ul>
+  {% endif %}
+</div>
+{% schema %}
+{
+  "name": "t:names.title",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "t:names.title", "category": "t:categories.product" }]
+}
+{% endschema %}

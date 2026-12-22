@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "product_page": {
     "breadcrumbs": "導覽路徑",
@@ -6,6 +15,9 @@
     "copied": "已複製連結",
     "copy_error": "無法複製連結",
     "discount": "省下 {{ percent }}%",
+    "description": "商品說明",
+    "jump_to_description": "前往商品說明",
+    "code_in_box": "盒內附下載序號 · 無光碟",
     "related": "您可能也會喜歡"
   },
   "blocks": {

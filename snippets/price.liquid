@@ -62,7 +62,12 @@
   endif
 
   # Format all prices
-  if use_currency
+  if template.name == 'product' and cart.currency.iso_code == 'EUR' and request.locale.iso_code == 'de' and use_currency == false
+    assign price = price | money_without_currency | strip | append: ' €'
+    assign compare_at_price = compare_at_price | money_without_currency | strip | append: ' €'
+    assign price_min = price_min | money_without_currency | strip | append: ' €'
+    assign price_max = price_max | money_without_currency | strip | append: ' €'
+  elsif use_currency
     assign price = price | money_with_currency
     assign compare_at_price = compare_at_price | money_with_currency
     assign price_min = price_min | money_with_currency

@@ -1,0 +1,44 @@
+{% doc %}
+  @param {product} product - Selected product.
+  @param {object} profile - Merchandised facts and German copy.
+  @param {object} block - Product guide, supplies the navigation target.
+  @param {object} [scene] - Landscape image for the second chapter.
+  @param {section} section - The main product section.
+{% enddoc %}
+
+<nav class="game-index" aria-label="Auf dieser Seite">
+  <a href="#ProductDescription-{{ section.id }}-{{ block.id }}">Über das Spiel</a>
+  {% if product.variants.size > 1 %}
+    <a href="#GameComparison-{{ section.id }}">Versionen vergleichen</a>
+  {% endif %}
+  <a href="#GameFacts-{{ section.id }}">Spieldetails</a>
+  {% if profile.questions != blank %}<a href="#GameFAQ-{{ section.id }}">Häufige Fragen</a>{% endif %}
+</nav>
+<section id="ProductDescription-{{ section.id }}-{{ block.id }}" class="game-story" tabindex="-1">
+  <div class="game-story__hero">
+    {% if scene %}
+      {{ scene | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '480, 720, 912', sizes: '(max-width: 750px) 100vw, 88vw', alt: '' }}
+    {% endif %}
+    <div class="game-story__copy">
+      <h2>{{ profile.story_title | default: profile.title | escape }}</h2>
+      <p>{{ profile.story | escape }}</p>
+      {% assign link_prefix = profile.more_url | slice: 0, 8 %}
+      {% if link_prefix == 'https://' and profile.more_label != blank %}
+        <a href="{{ profile.more_url | escape }}" class="game-story__source">
+          <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>
+          {{ profile.more_label | escape }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+  {% if profile.features != blank %}
+    <div class="game-story__features">
+      {% for feature in profile.features %}
+        <div>
+          <h3>{{ feature.title | escape }}</h3>
+          <p>{{ feature.text | escape }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>

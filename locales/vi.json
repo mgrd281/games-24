@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "product_page": {
     "breadcrumbs": "Đường dẫn điều hướng",
@@ -6,6 +15,9 @@
     "copied": "Đã sao chép liên kết",
     "copy_error": "Không thể sao chép liên kết",
     "discount": "Tiết kiệm {{ percent }}%",
+    "description": "Mô tả sản phẩm",
+    "jump_to_description": "Chuyển đến mô tả sản phẩm",
+    "code_in_box": "Mã tải xuống trong hộp · Không có đĩa",
     "related": "Có thể bạn cũng thích"
   },
   "blocks": {

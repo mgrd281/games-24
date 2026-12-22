@@ -1,0 +1,284 @@
+.game-comparison {
+  display: block;
+  min-width: 0;
+  padding-block: clamp(36px, 5vw, 66px);
+  color: var(--product-ink);
+  font: 550 1rem/1.5 var(--product-font);
+  scroll-margin-block-start: var(--header-group-height, 100px);
+}
+
+.game-comparison__intro {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-block-end: clamp(16px, 3vw, 38px);
+}
+
+.game-comparison__intro h2 {
+  margin: 0;
+  color: inherit;
+  font: 750 clamp(1.75rem, 3.5vw, 3rem)/1.12 var(--product-font);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.game-comparison__filter:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.game-comparison__filter input[type='checkbox'] {
+  flex: none;
+  width: 40px;
+  height: 24px;
+  margin: 0;
+  border: 0;
+  border-radius: 20px;
+  background: var(--product-muted);
+}
+
+.game-comparison__filter input[type='checkbox']:checked {
+  background: var(--product-accent);
+}
+
+.game-comparison__filter input[type='checkbox']::after {
+  content: '';
+  position: absolute;
+  inset: 3px auto auto 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  mask: none;
+  transform: none;
+}
+
+.game-comparison__filter input[type='checkbox']:checked::after {
+  transform: translateX(16px);
+}
+
+.game-comparison__scroll {
+  position: relative;
+  overflow-x: auto;
+  padding-block-end: 4px;
+}
+
+.game-comparison table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  color: inherit;
+  font: inherit;
+}
+
+/* Preserve access to every column when JavaScript isn't available. */
+.game-comparison table:has(.game-comparison__pair[hidden]) {
+  table-layout: auto;
+}
+
+.game-comparison table:has(.game-comparison__pair[hidden]) th[scope='col'] {
+  min-width: 12rem;
+}
+
+.game-comparison :is(th, td) {
+  padding: clamp(14px, 1.65vw, 22px) 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.game-comparison tbody :is(th, td) {
+  border-block-start: 1px solid var(--product-line);
+  text-wrap: balance;
+}
+
+.game-comparison .game-comparison__key {
+  width: 24%;
+  padding-inline-start: 0;
+  color: var(--product-muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-align: start;
+}
+
+.game-comparison th[scope='col'] {
+  vertical-align: bottom;
+  padding-block: 0 clamp(20px, 2.75vw, 36px);
+  font-size: clamp(1.0625rem, 2.15vw, 1.875rem);
+  font-weight: 740;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.game-comparison__controller {
+  display: block;
+  width: min(100%, 256px);
+  aspect-ratio: 1.5;
+  margin: 0 auto clamp(12px, 2vw, 24px);
+  overflow: hidden;
+}
+
+.game-comparison__controller img {
+  display: block;
+  width: 200%;
+  max-width: none;
+  height: auto;
+  transform: translateX(-52%);
+}
+
+.game-comparison__controller--ps img {
+  transform: translateX(2%);
+}
+
+.game-comparison bdi {
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-comparison tfoot td {
+  padding-block-end: 0;
+}
+
+.game-comparison .game-comparison__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 8px clamp(8px, 2vw, 26px);
+  border-radius: 30px;
+  color: var(--product-accent);
+  background: var(--product-soft);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.game-comparison .game-comparison__link:is(:hover, :focus-visible) {
+  color: white;
+  background: var(--product-accent);
+}
+
+.game-comparison .game-comparison__link[aria-current='true'] {
+  color: white;
+  background: var(--product-accent);
+}
+
+.game-comparison__link[aria-current='true']:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.game-comparison__current,
+.game-comparison__choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.game-comparison__link[aria-current] .game-comparison__choice,
+.game-comparison__link:not([aria-current]) .game-comparison__current {
+  display: none;
+}
+
+.game-comparison__link svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.game-comparison__choice svg {
+  rotate: -90deg;
+}
+
+.game-comparison__pair select {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin-block-end: 12px;
+  padding: 8px;
+  border: 1px solid var(--product-muted);
+  border-radius: 8px;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+
+.game-comparison :is(input, select):focus-visible {
+  outline: 3px solid var(--product-accent);
+  outline-offset: 3px;
+}
+
+@media (width < 700px) {
+  .game-comparison {
+    font-size: 0.875rem;
+  }
+
+  .game-comparison .game-comparison__key {
+    width: 0;
+    padding: 0;
+  }
+
+  .game-comparison__pair .game-comparison__key span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+
+  .game-comparison tbody tr {
+    position: relative;
+  }
+
+  .game-comparison tbody .game-comparison__key span {
+    position: absolute;
+    inset: 12px 0 auto;
+    text-align: center;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .game-comparison :is(td, th) {
+    padding-inline: 8px;
+    hyphens: auto;
+  }
+
+  .game-comparison tbody td {
+    padding-block-start: 2.375rem;
+    vertical-align: top;
+  }
+
+  .game-comparison .game-comparison__link {
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .game-comparison__filter input::after {
+    transition: transform 160ms ease;
+  }
+
+  .game-comparison__link:hover .game-comparison__choice svg {
+    transform: translateX(2px);
+    transition: transform 160ms ease;
+  }
+}
+
+@media (forced-colors: active) {
+  .game-comparison__filter input[type='checkbox'] {
+    appearance: auto;
+  }
+
+  .game-comparison__filter input[type='checkbox']::after {
+    content: none;
+  }
+}

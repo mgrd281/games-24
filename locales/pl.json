@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "product_page": {
     "breadcrumbs": "Ścieżka nawigacji",
@@ -6,6 +15,9 @@
     "copied": "Link skopiowany",
     "copy_error": "Nie udało się skopiować linku",
     "discount": "Oszczędzasz {{ percent }}%",
+    "description": "Opis produktu",
+    "jump_to_description": "Przejdź do opisu produktu",
+    "code_in_box": "Kod do pobrania gry w pudełku · Bez płyty",
     "related": "Może Ci się też spodobać"
   },
   "blocks": {

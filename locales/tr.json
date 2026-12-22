@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "product_page": {
     "breadcrumbs": "Gezinti yolu",
@@ -6,6 +15,9 @@
     "copied": "Bağlantı kopyalandı",
     "copy_error": "Bağlantı kopyalanamadı",
     "discount": "%{{ percent }} indirim",
+    "description": "Ürün açıklaması",
+    "jump_to_description": "Ürün açıklamasına git",
+    "code_in_box": "Kutuda indirme kodu var · Disk yok",
     "related": "Bunlar da hoşunuza gidebilir"
   },
   "blocks": {

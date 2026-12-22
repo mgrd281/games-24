@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "product_page": {
     "breadcrumbs": "नेव्हिगेशन मार्ग",
@@ -6,6 +15,9 @@
     "copied": "लिंक कॉपी केली",
     "copy_error": "लिंक कॉपी करता आली नाही",
     "discount": "{{ percent }}% सूट",
+    "description": "उत्पादनाचे वर्णन",
+    "jump_to_description": "उत्पादनाच्या वर्णनावर जा",
+    "code_in_box": "बॉक्समध्ये डाउनलोड कोड आहे · डिस्क नाही",
     "related": "तुम्हाला हे देखील आवडू शकते"
   },
   "accessibility": {

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "blocks": {
     "load_video": "Indlæs video: {{ description }}",
@@ -26,6 +35,9 @@
     "copied": "Link kopieret",
     "copy_error": "Linket kunne ikke kopieres",
     "discount": "Spar {{ percent }} %",
+    "description": "Produktbeskrivelse",
+    "jump_to_description": "Gå til produktbeskrivelsen",
+    "code_in_box": "Downloadkode i æsken · Ingen disk",
     "related": "Du vil måske også synes om"
   },
   "accessibility": {
