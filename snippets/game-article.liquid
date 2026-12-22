@@ -78,56 +78,70 @@
       </div>
       <div class="product-guide__description rte">{{ product.description }}</div>
 
-      <div class="game-article__details">
+      <section class="game-article__details" aria-labelledby="GameDetails-{{ uid }}">
         <h2 id="GameDetails-{{ uid }}">Details</h2>
-        <table class="game-specs" aria-labelledby="GameDetails-{{ uid }}">
-          <caption>Allgemein</caption>
-          <tbody>
+        <div class="game-specs" data-article-specs>
+          {% if download %}
+            <div class="game-specs__platform">
+              <div>
+                <span class="visually-hidden">Plattform</span>
+                <strong>{{ platform | escape }}</strong>
+                <span class="game-specs__edition">
+                  {{ profile.title | default: product.title | escape }}
+                  {% if profile.edition != blank %}<span>{{ profile.edition | escape }}</span>{% endif %}
+                </span>
+              </div>
+              {% render 'game-platform-icon', platform: variant.title %}
+            </div>
+          {% endif %}
+
+          <dl class="game-specs__facts">
             {% if boxed_code == true or product.type != blank %}
-              <tr>
-                <th scope="row">Produktart</th>
-                <td>{% if boxed_code == true %}Code in a Box{% else %}{{ product.type | escape }}{% endif %}</td>
-              </tr>
+              <div>
+                <dt>
+                  {% if download %}
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v4"/></svg>
+                  {% endif %}
+                  {% if boxed_code == true %}Lieferform{% else %}Produktart{% endif %}
+                </dt>
+                <dd>{% if boxed_code == true %}Code in der Box{% else %}{{ product.type | escape }}{% endif %}</dd>
+              </div>
             {% endif %}
             {% if download %}
-              <tr><th scope="row">Downloadplattform</th><td>{{ download }}</td></tr>
+              <div>
+                <dt>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+                  Download über
+                </dt>
+                <dd>{{ download | escape }}</dd>
+              </div>
+            {% else %}
+              {% unless product.has_only_default_variant %}
+                {% for option in product.options_with_values %}
+                  {% if option.selected_value != blank %}
+                    <div><dt>{{ option.name | escape }}</dt><dd>{{ option.selected_value | escape }}</dd></div>
+                  {% endif %}
+                {% endfor %}
+              {% endunless %}
+              <div><dt>Produktname</dt><dd>{{ profile.title | default: product.title | escape }}</dd></div>
+              {% if profile.edition != blank %}
+                <div><dt>Edition</dt><dd>{{ profile.edition | escape }}</dd></div>
+              {% endif %}
+              {% if product.vendor != blank and profile == blank %}
+                <div><dt>Marke</dt><dd>{{ product.vendor | escape }}</dd></div>
+              {% endif %}
             {% endif %}
-            {% unless product.has_only_default_variant %}
-              {% for option in product.options_with_values %}
-                <tr>
-                  <th scope="row">{{ option.name | escape }}</th>
-                  <td>
-                    {% if download %}
-                      {{ platform | escape }}
-                    {% else %}
-                      {{ option.selected_value | escape }}
-                    {% endif %}
-                  </td>
-                </tr>
-              {% endfor %}
-            {% endunless %}
-            <tr><th scope="row">Produktname</th><td>{{ profile.title | default: product.title | escape }}</td></tr>
-            {% if profile.edition != blank %}
-              <tr><th scope="row">Edition</th><td>{{ profile.edition | escape }}</td></tr>
-            {% endif %}
-            {% if product.vendor != blank and profile == blank %}
-              <tr><th scope="row">Marke</th><td>{{ product.vendor | escape }}</td></tr>
-            {% endif %}
-          </tbody>
-        </table>
-        <div
-          class="game-article__extra"
-          id="GameExtra-{{ uid }}"
-          role="group"
-          tabindex="-1"
-          aria-labelledby="GameDetails-{{ uid }}"
-          hidden
-        ></div>
-        <button type="button" class="game-article__toggle" aria-controls="GameExtra-{{ uid }}" aria-expanded="false" hidden>
-          {{ 'icon-caret.svg' | inline_asset_content }}
-          <span>Mehr anzeigen</span><span>Weniger anzeigen</span>
-        </button>
-      </div>
+          </dl>
+        </div>
+
+        <details class="game-article__more" hidden>
+          <summary class="game-article__toggle">
+            <span>Alle Details anzeigen</span><span>Weniger anzeigen</span>
+            {{ 'icon-plus.svg' | inline_asset_content }}
+          </summary>
+          <div class="game-article__extra"></div>
+        </details>
+      </section>
     {% endcapture %}
 
     <div class="game-article__copy">

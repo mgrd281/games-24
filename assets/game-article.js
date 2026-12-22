@@ -56,14 +56,15 @@ function arrangeEditorial(article, description, extra) {
     gallery.append(tile);
   }
 
-  const table = element('table', '', 'game-specs');
-  table.append(element('caption', facts.querySelector('h3').textContent));
-  const rows = table.createTBody();
+  const title = element('h3', facts.querySelector('h3').textContent.trim());
+  const specs = element('dl', '', 'game-specs__list');
   for (const entry of entries) {
-    const row = rows.insertRow();
-    const key = element('th', entry.firstElementChild.textContent.trim());
-    key.scope = 'row';
-    row.append(key, element('td', entry.lastElementChild.textContent.trim()));
+    const row = element('div');
+    row.append(
+      element('dt', entry.firstElementChild.textContent.trim()),
+      element('dd', entry.lastElementChild.textContent.trim())
+    );
+    specs.append(row);
   }
 
   perspective.textContent = viewpoint.join(' ');
@@ -108,60 +109,28 @@ function arrangeEditorial(article, description, extra) {
   side.append(questionsBlock);
   const chapters = element('div', '', 'game-article__chapters');
   chapters.append(story, chapter(world), chapter(radio), chapter(platforms));
-  extra.append(table, chapters);
+  extra.append(title, specs, chapters);
+  extra.closest('details').hidden = false;
   description.replaceChildren(highlights, gallery);
 }
 
 class GameArticle extends HTMLElement {
   #picker;
-  #toggle;
-  #extra;
 
   connectedCallback() {
-    this.#toggle = this.querySelector('.game-article__toggle');
-    this.#extra = this.querySelector('.game-article__extra');
-    if (!this.#toggle || !this.#extra) return;
+    const extra = this.querySelector('.game-article__extra');
+    if (!extra) return;
     if (!this.hasAttribute('data-ready')) {
       this.setAttribute('data-ready', '');
-      arrangeEditorial(this, this.querySelector('.product-guide__description'), this.#extra);
-      this.#prepareRows();
+      arrangeEditorial(this, this.querySelector('.product-guide__description'), extra);
     }
-    this.#toggle.addEventListener('click', this.#toggleDetails);
     this.#picker = this.closest('.game-product')?.querySelector('.product-details variant-picker');
     this.#picker?.addEventListener(StandardEvents.productSelect, this.#updateVariant);
   }
 
   disconnectedCallback() {
-    this.#toggle?.removeEventListener('click', this.#toggleDetails);
     this.#picker?.removeEventListener(StandardEvents.productSelect, this.#updateVariant);
   }
-
-  #prepareRows() {
-    const table = this.querySelector('.game-article__details > table');
-    const remaining = Array.from(table.rows).slice(3);
-    this.#extra.querySelector('[data-continuation]')?.remove();
-    if (remaining.length) {
-      const continuation = table.cloneNode(false);
-      continuation.setAttribute('data-continuation', '');
-      continuation.createTBody().append(...remaining);
-      this.#extra.prepend(continuation);
-    }
-    this.#toggle.hidden = !this.#extra.childElementCount;
-    this.#extra.hidden = this.#toggle.getAttribute('aria-expanded') !== 'true';
-  }
-
-  #toggleDetails = (event) => {
-    const collapsing = !this.#extra.hidden;
-    this.#extra.hidden = collapsing;
-    this.#toggle.setAttribute('aria-expanded', String(!collapsing));
-    // Keyboard users should tab through the revealed text before the collapse button.
-    if (!collapsing && event.detail === 0) {
-      this.#extra.focus({ preventScroll: true });
-      this.#extra.scrollIntoView({ block: 'start' });
-    } else if (collapsing && this.#toggle.getBoundingClientRect().top < 0) {
-      this.#toggle.scrollIntoView({ block: 'center' });
-    }
-  };
 
   // Reuse the theme's resolved selection and its server-rendered fields. No
   // second request, client-side variant list, or reset of opened questions.
@@ -171,11 +140,10 @@ class GameArticle extends HTMLElement {
       if (!this.isConnected) return;
       const next = detail?.html?.getElementById(this.id);
       if (!next) return;
-      for (const selector of ['[data-article-number]', '.game-article__details > table']) {
+      for (const selector of ['[data-article-number]', '[data-article-specs]']) {
         const updated = next.querySelector(selector);
         if (updated) this.querySelector(selector).replaceWith(updated.cloneNode(true));
       }
-      this.#prepareRows();
     } catch (error) {
       if (error.name !== 'AbortError') console.warn(error);
     }
