@@ -679,22 +679,6 @@
   color: var(--product-ink);
 }
 
-.product-guide > .product-guide__heading,
-.product-guide > details > summary {
-  scroll-margin-block-start: calc(var(--header-group-height, 100px) + 1rem);
-}
-
-.product-guide > .product-guide__heading {
-  margin: 0;
-  border-block-start: 1px solid var(--product-line);
-  padding-block: 25px 22px;
-  color: var(--product-ink);
-  font: 700 clamp(1.375rem, 2.1vw, 1.8125rem)/1.26 var(--product-font);
-  letter-spacing: -0.03em;
-  text-transform: none;
-  overflow-wrap: anywhere;
-}
-
 .product-guide__links {
   display: flex;
   justify-content: center;
@@ -720,43 +704,6 @@
   stroke-width: 1.6;
   stroke-linejoin: round;
   stroke-linecap: round;
-}
-
-.product-guide > details {
-  border-block: 1px solid var(--product-line);
-}
-
-.product-guide > details > summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  cursor: pointer;
-  min-height: 60px;
-  font: 600 1.125rem/1.5 var(--product-font);
-}
-
-.product-guide > details > summary svg {
-  width: 22px;
-  height: 22px;
-}
-
-.product-guide > details[open] > summary .horizontal {
-  display: none;
-}
-
-.product-guide__description {
-  padding-block-end: 20px;
-  overflow-x: auto;
-  overflow-wrap: anywhere;
-}
-
-.product-guide__description > :is(p, ul, ol) {
-  max-width: 75ch;
-}
-
-.product-guide__description :is(p, li) {
-  font: 400 1rem/1.8 var(--product-font);
-  color: #34493f;
 }
 
 .game-product + .shopify-section .product-related-title {
@@ -845,10 +792,6 @@
   .game-product .product-format {
     font-size: 0.875rem;
     margin-block-start: 6px;
-  }
-
-  .product-guide > .product-guide__heading {
-    padding-block: 19px 15px;
   }
 
   .game-product .product-details > .group-block > .group-block-content {

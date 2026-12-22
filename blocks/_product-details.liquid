@@ -37,7 +37,7 @@
           <span>Versand per Post</span>
         </div>
         {% if closest.product.description != blank %}
-          <a href="#ProductDescription-{{ section.id }}-{{ guide.id }}">Beschreibung {{ 'icon-arrow.svg' | inline_asset_content }}</a>
+          <a href="#ProductDescription-{{ section.id }}-{{ guide.id }}">Artikelbeschreibung {{ 'icon-arrow.svg' | inline_asset_content }}</a>
         {% endif %}
       </div>
     {% elsif guide and closest.product.description != blank %}

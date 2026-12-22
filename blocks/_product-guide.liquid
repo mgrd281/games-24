@@ -29,29 +29,11 @@
 {% if description != blank or policy_links != blank or closest.product.variants.size > 1 %}
   <div class="product-guide" {{ block.shopify_attributes }}>
     {% if description != blank %}
-      {% capture body %}
-        <div class="product-guide__description rte">{{ description }}</div>
-      {% endcapture %}
-      {% assign heading = 'product_page.description' | t | escape %}
-      {% if block.settings.accordion %}
-        <details {% if block.settings.open_by_default %}open{% endif %}>
-          <summary id="ProductDescription-{{ section.id }}-{{ block.id }}">
-            {{ heading }}
-            {{ 'icon-plus.svg' | inline_asset_content }}
-          </summary>
-          {{ body }}
-        </details>
-      {% else %}
-        <h2 class="product-guide__heading" id="ProductDescription-{{ section.id }}-{{ block.id }}" tabindex="-1">
-          {{ heading }}
-        </h2>
-        {{ body }}
-      {% endif %}
-    {% endif %}
-    {% render 'game-comparison', product: closest.product, section: section %}
-    {% if policy_links != blank %}
+      {% render 'game-article', product: closest.product, block: block, section_id: section.id, policy_links: policy_links %}
+    {% elsif policy_links != blank %}
       <div class="product-guide__links">{{ policy_links }}</div>
     {% endif %}
+    {% render 'game-comparison', product: closest.product, section: section %}
   </div>
 {% endif %}
 

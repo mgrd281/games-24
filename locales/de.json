@@ -35,8 +35,8 @@
     "copied": "Link kopiert",
     "copy_error": "Link konnte nicht kopiert werden",
     "discount": "{{ percent }} % sparen",
-    "description": "Produktbeschreibung",
-    "jump_to_description": "Zur Produktbeschreibung",
+    "description": "Artikelbeschreibung",
+    "jump_to_description": "Zur Artikelbeschreibung",
     "code_in_box": "Downloadcode in der Box · Keine Disc",
     "related": "Das könnte dir auch gefallen"
   },
