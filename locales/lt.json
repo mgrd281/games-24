@@ -6,6 +6,9 @@
     "copied": "Nuoroda nukopijuota",
     "copy_error": "Nepavyko nukopijuoti nuorodos",
     "discount": "Sutaupykite {{ percent }} %",
+    "description": "Produkto aprašymas",
+    "jump_to_description": "Pereiti prie produkto aprašymo",
+    "code_in_box": "Atsisiuntimo kodas dėžutėje · Be disko",
     "related": "Jums taip pat gali patikti"
   },
   "blocks": {

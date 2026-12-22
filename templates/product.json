@@ -247,14 +247,6 @@
                 }
               },
               "block_order": []
-            },
-            "product_info": {
-              "type": "_product-guide",
-              "settings": {
-                "open_by_default": true,
-                "show_policies": true
-              },
-              "blocks": {}
             }
           },
           "block_order": [
@@ -263,12 +255,21 @@
             "reviews",
             "price_a7krng",
             "variant_picker_R3rGDr",
-            "buy_buttons_eYQEYi",
-            "product_info"
+            "buy_buttons_eYQEYi"
           ]
+        },
+        "product_info": {
+          "type": "_product-guide",
+          "settings": {
+            "accordion": false,
+            "show_policies": true
+          },
+          "blocks": {}
         }
       },
-      "block_order": [],
+      "block_order": [
+        "product_info"
+      ],
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",

@@ -26,6 +26,9 @@
     "copied": "Länken har kopierats",
     "copy_error": "Det gick inte att kopiera länken",
     "discount": "Spara {{ percent }} %",
+    "description": "Produktbeskrivning",
+    "jump_to_description": "Gå till produktbeskrivningen",
+    "code_in_box": "Nedladdningskod i förpackningen · Ingen skiva",
     "related": "Du kanske också gillar"
   },
   "accessibility": {

@@ -6,6 +6,9 @@
     "copied": "S’ha copiat l’enllaç",
     "copy_error": "No s’ha pogut copiar l’enllaç",
     "discount": "Estalvia un {{ percent }} %",
+    "description": "Descripció del producte",
+    "jump_to_description": "Ves a la descripció del producte",
+    "code_in_box": "Codi de descàrrega dins la caixa · Sense disc",
     "related": "També et pot agradar"
   },
   "accessibility": {

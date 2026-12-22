@@ -303,6 +303,20 @@
   color: var(--product-muted);
 }
 
+.game-product .product-format {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-block-start: 10px;
+  font: 500 0.9375rem/1.45 var(--product-font);
+  color: var(--product-ink);
+}
+
+.game-product .product-format svg {
+  flex: none;
+  color: var(--product-accent);
+}
+
 /* Keep Dwell's variant selection, availability and focus states. */
 .game-product .variant-picker {
   --variant-picker-button-radius: 11px;
@@ -417,9 +431,58 @@
   visibility: hidden;
 }
 
-/* Product details and genuine shop policies */
+/* Keep the guide below both columns and the jump out of quick-add dialogs. */
+.game-product .product-information:has(> .product-guide) {
+  row-gap: min(var(--gap), clamp(16px, 3vw, 44px));
+}
+
+.product-guide__jump {
+  display: none;
+}
+
+.game-product .product-information:has(> .product-guide) .product-guide__jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  min-height: 44px;
+  color: var(--product-accent);
+  font: 600 0.9375rem/1.45 var(--product-font);
+  text-decoration: none;
+}
+
+.product-guide__jump:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.product-guide__jump svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  rotate: 90deg;
+}
+
 .game-product .product-guide {
   width: 100%;
+  min-width: 0;
+  color: var(--product-ink);
+}
+
+.product-guide > .product-guide__heading,
+.product-guide > details > summary {
+  scroll-margin-block-start: calc(var(--header-group-height, 100px) + 1rem);
+}
+
+.product-guide > .product-guide__heading {
+  margin: 0;
+  border-block-start: 1px solid var(--product-line);
+  padding-block: 25px 22px;
+  color: var(--product-ink);
+  font: 700 clamp(1.375rem, 2.1vw, 1.8125rem)/1.26 var(--product-font);
+  letter-spacing: -0.03em;
+  text-transform: none;
+  overflow-wrap: anywhere;
 }
 
 .product-guide__links {
@@ -449,11 +512,11 @@
   stroke-linecap: round;
 }
 
-.product-guide details {
+.product-guide > details {
   border-block: 1px solid var(--product-line);
 }
 
-.product-guide summary {
+.product-guide > details > summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -462,12 +525,12 @@
   font: 600 1.125rem/1.5 var(--product-font);
 }
 
-.product-guide summary svg {
+.product-guide > details > summary svg {
   width: 22px;
   height: 22px;
 }
 
-.product-guide details[open] summary .horizontal {
+.product-guide > details[open] > summary .horizontal {
   display: none;
 }
 
@@ -475,6 +538,10 @@
   padding-block-end: 20px;
   overflow-x: auto;
   overflow-wrap: anywhere;
+}
+
+.product-guide__description > :is(p, ul, ol) {
+  max-width: 75ch;
 }
 
 .product-guide__description :is(p, li) {
@@ -563,6 +630,15 @@
 
   .game-product .product-details .text-block h1 {
     font-size: 1.5625rem;
+  }
+
+  .game-product .product-format {
+    font-size: 0.875rem;
+    margin-block-start: 6px;
+  }
+
+  .product-guide > .product-guide__heading {
+    padding-block: 19px 15px;
   }
 
   .game-product .product-details > .group-block > .group-block-content {

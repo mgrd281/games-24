@@ -6,6 +6,9 @@
     "copied": "Hivatkozás kimásolva",
     "copy_error": "Nem sikerült másolni a hivatkozást",
     "discount": "{{ percent }}% kedvezmény",
+    "description": "Termékleírás",
+    "jump_to_description": "Ugrás a termékleíráshoz",
+    "code_in_box": "Letöltőkód a dobozban · Lemez nélkül",
     "related": "Ezek is tetszhetnek"
   },
   "blocks": {

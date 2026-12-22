@@ -6,6 +6,9 @@
     "copied": "הקישור הועתק",
     "copy_error": "לא ניתן להעתיק את הקישור",
     "discount": "{{ percent }}% הנחה",
+    "description": "תיאור המוצר",
+    "jump_to_description": "מעבר לתיאור המוצר",
+    "code_in_box": "קוד להורדה במארז · ללא דיסק",
     "related": "אולי יעניין אותך גם"
   },
   "accessibility": {

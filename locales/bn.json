@@ -6,6 +6,9 @@
     "copied": "লিঙ্ক কপি করা হয়েছে",
     "copy_error": "লিঙ্ক কপি করা যায়নি",
     "discount": "{{ percent }}% ছাড়",
+    "description": "পণ্যের বিবরণ",
+    "jump_to_description": "পণ্যের বিবরণে যান",
+    "code_in_box": "বক্সে ডাউনলোড কোড আছে · ডিস্ক নেই",
     "related": "আপনার এগুলোও পছন্দ হতে পারে"
   },
   "accessibility": {

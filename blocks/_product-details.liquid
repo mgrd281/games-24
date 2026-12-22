@@ -27,6 +27,13 @@
       </a>
     </div>
     {% content_for 'blocks' %}
+    {% assign guide = section.blocks | find: 'type', '_product-guide' %}
+    {% if guide and closest.product.description != blank %}
+      <a class="product-guide__jump hidden--mobile" href="#ProductDescription-{{ section.id }}-{{ guide.id }}">
+        {{ 'product_page.jump_to_description' | t | escape }}
+        {{- 'icon-arrow.svg' | inline_asset_content -}}
+      </a>
+    {% endif %}
   {% endcapture %}
 
   {% render 'group',

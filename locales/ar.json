@@ -6,6 +6,9 @@
     "copied": "تم نسخ الرابط",
     "copy_error": "تعذّر نسخ الرابط",
     "discount": "خصم {{ percent }}٪",
+    "description": "وصف المنتج",
+    "jump_to_description": "الانتقال إلى وصف المنتج",
+    "code_in_box": "رمز التحميل داخل العلبة · بدون قرص",
     "related": "قد يعجبك أيضًا"
   },
   "accessibility": {

@@ -6,6 +6,9 @@
     "copied": "Esteka kopiatu da",
     "copy_error": "Ezin izan da esteka kopiatu",
     "discount": "Aurreztu % {{ percent }}",
+    "description": "Produktuaren deskribapena",
+    "jump_to_description": "Joan produktuaren deskribapenera",
+    "code_in_box": "Deskarga-kodea kutxan · Diskorik gabe",
     "related": "Hauek ere gustatuko zaizkizu agian"
   },
   "accessibility": {

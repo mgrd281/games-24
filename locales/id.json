@@ -6,6 +6,9 @@
     "copied": "Tautan disalin",
     "copy_error": "Tautan tidak dapat disalin",
     "discount": "Hemat {{ percent }}%",
+    "description": "Deskripsi produk",
+    "jump_to_description": "Lihat deskripsi produk",
+    "code_in_box": "Kode unduhan dalam kotak · Tanpa cakram",
     "related": "Anda mungkin juga menyukai"
   },
   "blocks": {

@@ -6,6 +6,9 @@
     "copied": "链接已复制",
     "copy_error": "无法复制链接",
     "discount": "节省 {{ percent }}%",
+    "description": "产品描述",
+    "jump_to_description": "跳至产品描述",
+    "code_in_box": "盒内含下载码 · 无光盘",
     "related": "您可能还喜欢"
   },
   "blocks": {

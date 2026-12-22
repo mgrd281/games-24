@@ -6,6 +6,9 @@
     "copied": "લિંક કૉપિ થઈ",
     "copy_error": "લિંક કૉપિ કરી શકાઈ નથી",
     "discount": "{{ percent }}% છૂટ",
+    "description": "પ્રોડક્ટનું વર્ણન",
+    "jump_to_description": "પ્રોડક્ટના વર્ણન પર જાઓ",
+    "code_in_box": "બૉક્સમાં ડાઉનલોડ કોડ છે · ડિસ્ક નથી",
     "related": "તમને આ પણ ગમી શકે છે"
   },
   "accessibility": {

@@ -6,6 +6,9 @@
     "copied": "Odkaz bol skopírovaný",
     "copy_error": "Odkaz sa nepodarilo skopírovať",
     "discount": "Ušetríte {{ percent }} %",
+    "description": "Popis produktu",
+    "jump_to_description": "Prejsť na popis produktu",
+    "code_in_box": "Kód na stiahnutie v balení · Bez disku",
     "related": "Mohlo by sa vám páčiť aj"
   },
   "blocks": {

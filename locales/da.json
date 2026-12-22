@@ -26,6 +26,9 @@
     "copied": "Link kopieret",
     "copy_error": "Linket kunne ikke kopieres",
     "discount": "Spar {{ percent }} %",
+    "description": "Produktbeskrivelse",
+    "jump_to_description": "Gå til produktbeskrivelsen",
+    "code_in_box": "Downloadkode i æsken · Ingen disk",
     "related": "Du vil måske også synes om"
   },
   "accessibility": {

@@ -6,6 +6,9 @@
     "copied": "لنک کاپی ہو گیا",
     "copy_error": "لنک کاپی نہیں ہو سکا",
     "discount": "{{ percent }}٪ رعایت",
+    "description": "پروڈکٹ کی تفصیل",
+    "jump_to_description": "پروڈکٹ کی تفصیل پر جائیں",
+    "code_in_box": "ڈبے میں ڈاؤن لوڈ کوڈ ہے · ڈسک نہیں ہے",
     "related": "آپ کو یہ بھی پسند آ سکتے ہیں"
   },
   "accessibility": {

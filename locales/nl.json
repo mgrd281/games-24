@@ -26,6 +26,9 @@
     "copied": "Link gekopieerd",
     "copy_error": "Kopiëren van de link is mislukt",
     "discount": "Bespaar {{ percent }}%",
+    "description": "Productbeschrijving",
+    "jump_to_description": "Ga naar de productbeschrijving",
+    "code_in_box": "Downloadcode in het doosje · Geen disc",
     "related": "Misschien vind je dit ook leuk"
   },
   "accessibility": {

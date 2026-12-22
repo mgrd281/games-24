@@ -6,6 +6,9 @@
     "copied": "Link skopiowany",
     "copy_error": "Nie udało się skopiować linku",
     "discount": "Oszczędzasz {{ percent }}%",
+    "description": "Opis produktu",
+    "jump_to_description": "Przejdź do opisu produktu",
+    "code_in_box": "Kod do pobrania gry w pudełku · Bez płyty",
     "related": "Może Ci się też spodobać"
   },
   "blocks": {

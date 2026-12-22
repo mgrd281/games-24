@@ -6,6 +6,9 @@
     "copied": "Đã sao chép liên kết",
     "copy_error": "Không thể sao chép liên kết",
     "discount": "Tiết kiệm {{ percent }}%",
+    "description": "Mô tả sản phẩm",
+    "jump_to_description": "Chuyển đến mô tả sản phẩm",
+    "code_in_box": "Mã tải xuống trong hộp · Không có đĩa",
     "related": "Có thể bạn cũng thích"
   },
   "blocks": {

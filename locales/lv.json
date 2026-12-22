@@ -6,6 +6,9 @@
     "copied": "Saite nokopēta",
     "copy_error": "Neizdevās nokopēt saiti",
     "discount": "Ietaupiet {{ percent }} %",
+    "description": "Produkta apraksts",
+    "jump_to_description": "Pāriet uz produkta aprakstu",
+    "code_in_box": "Lejupielādes kods iepakojumā · Bez diska",
     "related": "Jums varētu patikt arī"
   },
   "accessibility": {

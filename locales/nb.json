@@ -26,6 +26,9 @@
     "copied": "Lenken er kopiert",
     "copy_error": "Kunne ikke kopiere lenken",
     "discount": "Spar {{ percent }} %",
+    "description": "Produktbeskrivelse",
+    "jump_to_description": "Gå til produktbeskrivelsen",
+    "code_in_box": "Nedlastingskode i esken · Ingen plate",
     "related": "Du vil kanskje også like"
   },
   "accessibility": {

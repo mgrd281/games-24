@@ -6,6 +6,9 @@
     "copied": "Bağlantı kopyalandı",
     "copy_error": "Bağlantı kopyalanamadı",
     "discount": "%{{ percent }} indirim",
+    "description": "Ürün açıklaması",
+    "jump_to_description": "Ürün açıklamasına git",
+    "code_in_box": "Kutuda indirme kodu var · Disk yok",
     "related": "Bunlar da hoşunuza gidebilir"
   },
   "blocks": {

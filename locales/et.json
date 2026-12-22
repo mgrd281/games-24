@@ -6,6 +6,9 @@
     "copied": "Link kopeeritud",
     "copy_error": "Linki ei õnnestunud kopeerida",
     "discount": "Säästa {{ percent }}%",
+    "description": "Tootekirjeldus",
+    "jump_to_description": "Liigu tootekirjelduse juurde",
+    "code_in_box": "Allalaadimiskood karbis · Ilma plaadita",
     "related": "Sulle võivad meeldida ka"
   },
   "accessibility": {

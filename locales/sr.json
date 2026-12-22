@@ -6,6 +6,9 @@
     "copied": "Veza je kopirana",
     "copy_error": "Kopiranje veze nije uspelo",
     "discount": "Uštedite {{ percent }}%",
+    "description": "Opis proizvoda",
+    "jump_to_description": "Idi na opis proizvoda",
+    "code_in_box": "Kôd za preuzimanje u kutiji · Bez diska",
     "related": "Možda će vam se svideti i"
   },
   "accessibility": {

@@ -6,6 +6,9 @@
     "copied": "已複製連結",
     "copy_error": "無法複製連結",
     "discount": "省下 {{ percent }}%",
+    "description": "商品說明",
+    "jump_to_description": "前往商品說明",
+    "code_in_box": "盒內附下載序號 · 無光碟",
     "related": "您可能也會喜歡"
   },
   "blocks": {

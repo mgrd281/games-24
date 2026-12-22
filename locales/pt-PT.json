@@ -26,6 +26,9 @@
     "copied": "Ligação copiada",
     "copy_error": "Não foi possível copiar a ligação",
     "discount": "Poupe {{ percent }}%",
+    "description": "Descrição do produto",
+    "jump_to_description": "Ir para a descrição do produto",
+    "code_in_box": "Código de transferência na caixa · Sem disco",
     "related": "Também poderá gostar de"
   },
   "accessibility": {

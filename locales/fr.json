@@ -26,6 +26,9 @@
     "copied": "Lien copié",
     "copy_error": "Impossible de copier le lien",
     "discount": "Économisez {{ percent }} %",
+    "description": "Description du produit",
+    "jump_to_description": "Accéder à la description du produit",
+    "code_in_box": "Code de téléchargement dans le boîtier · Sans disque",
     "related": "Vous aimerez aussi"
   },
   "accessibility": {

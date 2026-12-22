@@ -26,6 +26,9 @@
     "copied": "Linkki kopioitu",
     "copy_error": "Linkin kopiointi epäonnistui",
     "discount": "Säästä {{ percent }} %",
+    "description": "Tuotekuvaus",
+    "jump_to_description": "Siirry tuotekuvaukseen",
+    "code_in_box": "Latauskoodi kotelossa · Ei levyä",
     "related": "Saatat pitää myös näistä"
   },
   "accessibility": {

@@ -6,6 +6,9 @@
     "copied": "Ligazón copiada",
     "copy_error": "Non se puido copiar a ligazón",
     "discount": "Aforra un {{ percent }} %",
+    "description": "Descrición do produto",
+    "jump_to_description": "Ir á descrición do produto",
+    "code_in_box": "Código de descarga na caixa · Sen disco",
     "related": "Tamén che pode gustar"
   },
   "accessibility": {

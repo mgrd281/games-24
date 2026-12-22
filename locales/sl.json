@@ -6,6 +6,9 @@
     "copied": "Povezava je kopirana",
     "copy_error": "Povezave ni bilo mogoče kopirati",
     "discount": "Prihranite {{ percent }} %",
+    "description": "Opis izdelka",
+    "jump_to_description": "Pojdi na opis izdelka",
+    "code_in_box": "Koda za prenos v škatli · Brez diska",
     "related": "Morda vam bo všeč tudi"
   },
   "blocks": {

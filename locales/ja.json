@@ -6,6 +6,9 @@
     "copied": "リンクをコピーしました",
     "copy_error": "リンクをコピーできませんでした",
     "discount": "{{ percent }}%オフ",
+    "description": "商品説明",
+    "jump_to_description": "商品説明へ移動",
+    "code_in_box": "ダウンロードコード封入・ディスクなし",
     "related": "こちらもおすすめ"
   },
   "blocks": {

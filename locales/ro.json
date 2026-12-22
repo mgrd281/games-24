@@ -6,6 +6,9 @@
     "copied": "Link copiat",
     "copy_error": "Nu s-a putut copia linkul",
     "discount": "Economisești {{ percent }}%",
+    "description": "Descrierea produsului",
+    "jump_to_description": "Mergi la descrierea produsului",
+    "code_in_box": "Cod de descărcare în cutie · Fără disc",
     "related": "S-ar putea să-ți placă și"
   },
   "blocks": {
