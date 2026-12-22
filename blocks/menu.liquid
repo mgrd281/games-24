@@ -79,6 +79,17 @@
                 </a>
               </li>
             {% endfor %}
+            {% if request.page_type == 'product' and section.location == 'footer' and menu.handle == 'footer' and menu.links.size == 1 %}
+              {% for item in linklists['main-menu'].links %}
+                {% if item.type == 'catalog_link' or item.type == 'page_link' or item.url == routes.all_products_collection_url %}
+                  {% unless item.url == menu.links.first.url %}
+                    <li class="menu__item {{ block_settings.link_preset }}">
+                      <a href="{{ item.url | escape }}">{{ item.title | escape }}</a>
+                    </li>
+                  {% endunless %}
+                {% endif %}
+              {% endfor %}
+            {% endif %}
           </ul>
         {% endif %}
       </nav>

@@ -28,7 +28,21 @@
     </div>
     {% content_for 'blocks' %}
     {% assign guide = section.blocks | find: 'type', '_product-guide' %}
-    {% if guide and closest.product.description != blank %}
+    {% if guide and closest.product.metafields.custom.game_profile.value.story != blank %}
+      <div class="game-service">
+        {% if closest.product.metafields.custom.code_in_box.value == true %}
+          <div class="game-service__delivery">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 16H2V5h13v11H8m7-8h4l3 4v4h-1m-5 0h-1m1-4h6"/><circle cx="5.6" cy="16.8" r="2.3"/><circle cx="18.6" cy="16.8" r="2.3"/>
+            </svg>
+            <span>Versand per Post</span>
+          </div>
+        {% endif %}
+        {% if closest.product.metafields.custom.game_profile.value.questions != blank %}
+          <a href="#GameFAQ-{{ section.id }}">Fragen zum Spiel {{ 'icon-arrow.svg' | inline_asset_content }}</a>
+        {% endif %}
+      </div>
+    {% elsif guide and closest.product.description != blank %}
       <a class="product-guide__jump hidden--mobile" href="#ProductDescription-{{ section.id }}-{{ guide.id }}">
         {{ 'product_page.jump_to_description' | t | escape }}
         {{- 'icon-arrow.svg' | inline_asset_content -}}
@@ -129,6 +143,9 @@
     },
     {
       "type": "buy-buttons"
+    },
+    {
+      "type": "_game-title"
     },
     {
       "type": "_product-guide"

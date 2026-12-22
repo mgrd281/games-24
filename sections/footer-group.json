@@ -32,7 +32,7 @@
             "input_type_preset": "h3",
             "style_class": "button-unstyled",
             "display_type": "text",
-            "label": "Subscribe",
+            "label": "Abonnieren",
             "integrated_button": false,
             "button_type_preset": "h4",
             "padding-block-start": 60,
@@ -338,7 +338,7 @@
                       "name": "t:names.menu",
                       "settings": {
                         "menu": "",
-                        "heading": "CUSTOMER CARE",
+                        "heading": "KUNDENSERVICE",
                         "menu_spacing": 12,
                         "show_as_accordion": false,
                         "accordion_icon": "caret",
@@ -412,7 +412,7 @@
                       "name": "t:names.menu",
                       "settings": {
                         "menu": "",
-                        "heading": "INFORMATION",
+                        "heading": "INFORMATIONEN",
                         "menu_spacing": 12,
                         "show_as_accordion": false,
                         "accordion_icon": "caret",

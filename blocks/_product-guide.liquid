@@ -1,5 +1,20 @@
 {% liquid
   assign description = closest.product.description
+  assign profile = closest.product.metafields.custom.game_profile.value
+  assign artwork = closest.product.metafields.custom.game_artwork.value
+  for media in artwork limit: 3
+    case forloop.index
+      when 2
+        assign scene = media.preview_image | default: media
+      when 3
+        assign controller_image = media.preview_image | default: media
+        assign controllers = controller_image | image_url: width: 540
+    endcase
+  endfor
+  assign has_story = false
+  if profile.story != blank
+    assign has_story = true
+  endif
   assign shipping = shop.shipping_policy
   assign returns = shop.refund_policy
 %}
@@ -26,12 +41,11 @@
   {%- endif -%}
 {% endcapture %}
 
-{% if description != blank or policy_links != blank %}
+{% if has_story or description != blank or policy_links != blank or closest.product.variants.size > 1 %}
   <div class="product-guide" {{ block.shopify_attributes }}>
-    {% if policy_links != blank %}
-      <div class="product-guide__links">{{ policy_links }}</div>
-    {% endif %}
-    {% if description != blank %}
+    {% if has_story %}
+      {% render 'game-story', product: closest.product, profile: profile, block: block, scene: scene, section: section %}
+    {% elsif description != blank %}
       {% capture body %}
         <div class="product-guide__description rte">{{ description }}</div>
       {% endcapture %}
@@ -50,6 +64,13 @@
         </h2>
         {{ body }}
       {% endif %}
+    {% endif %}
+    {% render 'game-comparison', product: closest.product, controllers: controllers, section: section %}
+    {% if has_story %}
+      {% render 'game-facts', product: closest.product, profile: profile, section: section %}
+    {% endif %}
+    {% if policy_links != blank %}
+      <div class="product-guide__links">{{ policy_links }}</div>
     {% endif %}
   </div>
 {% endif %}

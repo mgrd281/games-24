@@ -1,2 +1,15 @@
 {{ 'overflow-list.css' | asset_url | preload_tag: as: 'style' }}
 {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
+{% if request.page_type == 'product' %}
+  {{ 'game-manrope.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+  {% style %}
+    @font-face {
+      font-family: 'Manrope';
+      src: url("{{ 'game-manrope.woff2' | asset_url }}") format('woff2');
+      font-style: normal;
+      font-weight: 200 800;
+      font-display: swap;
+    }
+  {% endstyle %}
+  {{ 'game-frame.css' | asset_url | stylesheet_tag }}
+{% endif %}

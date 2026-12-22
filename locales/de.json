@@ -72,7 +72,7 @@
     "decrease_quantity": "Menge verringern",
     "increase_quantity": "Menge erhöhen",
     "quantity": "Anzahl",
-    "rating": "Die Bewertung für dieses Produkts lautet {{ rating }} von 5 Sternen",
+    "rating": "{{ rating }} von 5 Sternen",
     "nested_product": "{{ product_title }} für {{ parent_title }}",
     "remove": "Entfernen",
     "view_pricing_info": "Preisinformationen anzeigen",
@@ -99,7 +99,7 @@
     "link_to_collection": "Kollektion: {{ title }}"
   },
   "actions": {
-    "add_to_cart": "In den Warenkorb legen",
+    "add_to_cart": "In den Warenkorb",
     "clear_all": "Alle löschen",
     "remove": "Entfernen",
     "view_in_your_space": "In deinem Raum ansehen",
@@ -142,7 +142,7 @@
     "back_to_main_menu": "Zurück zum Hauptmenü"
   },
   "content": {
-    "reviews": "Reviews",
+    "reviews": "Bewertungen",
     "language": "Sprache",
     "localization_region_and_language": "Region und Sprache",
     "no_results_found": "Keine Ergebnisse gefunden",
@@ -165,7 +165,7 @@
     "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "Inkl. Zollgebühren. Steuern, Rabatte und Versand werden beim Checkout berechnet.",
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Steuern, Rabatte und <a href=\"{{ link }}\">Versand</a> werden beim Checkout berechnet.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Steuern, Rabatte und Versand werden beim Checkout berechnet.",
-    "checkout": "Auschecken",
+    "checkout": "Zur Kasse",
     "cart_title": "Warenkorb",
     "price": "Preis",
     "price_regular": "Normaler Preis",
@@ -176,7 +176,7 @@
     "shipping_policy_html": "<a href=\"{{ link }}\">Versand</a> wird beim Checkout berechnet.",
     "taxes_included": "Inkl. Steuern.",
     "product_badge_sold_out": "Ausverkauft",
-    "product_badge_sale": "Sale",
+    "product_badge_sale": "Angebot",
     "search_input_label": "Suchen",
     "search_input_placeholder": "Suchen",
     "search_results": "Suchergebnisse",
@@ -249,7 +249,7 @@
       "one": "{{ count }} übrig",
       "other": "{{ count }} übrig"
     },
-    "powered_by": "Dieser Shop wird unterstützt werden von",
+    "powered_by": "Unterstützt von",
     "store_owner_link_html": "Bist du der Shop-Inhaber? <a href=\"{{ link }}\">Hier einloggen</a>",
     "shipping_discount_error": "Versandrabatte werden beim Checkout angezeigt, nachdem die Adresse hinzugefügt wurde",
     "discount_code_error": "Rabattcode kann nicht auf den Warenkorb angewendet werden",
@@ -345,13 +345,13 @@
   },
   "products": {
     "product": {
-      "add_to_cart": "In den Warenkorb legen",
+      "add_to_cart": "In den Warenkorb",
       "added_to_cart": "Zum Warenkorb hinzugefügt",
-      "adding_to_cart": "Wird hinzugefügt...",
-      "add_to_cart_error": "Fehler beim Hinzufügen zum Warenkorb",
+      "adding_to_cart": "Wird hinzugefügt…",
+      "add_to_cart_error": "Der Artikel konnte nicht in den Warenkorb gelegt werden.",
       "sold_out": "Ausverkauft",
       "unavailable": "Nicht verfügbar",
-      "quantity_error_max": "Dieser Artikel hat ein Maximum von {{ maximum }}",
+      "quantity_error_max": "Du kannst höchstens {{ maximum }} Stück dieses Artikels bestellen.",
       "quantity": "Menge",
       "quantity_increments": "In {{ increment }}er Schritten",
       "quantity_minimum": "Mindestens {{ minimum }}",
