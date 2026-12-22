@@ -7,6 +7,56 @@ function element(tag, text, className) {
   return node;
 }
 
+// Look up symbols by label so edited or reordered rows never inherit another fact's icon.
+const factIcons = new Map([
+  ['entwickler & publisher', 'M3 21h18M5 21V5l10-2v18M15 9l4 1v11M8.5 8h.1m3-.6h.1m-3.2 4.1h.1m3-.6h.1M9 21v-5h2v5'],
+  ['erscheinungsdatum', 'M7 3v4m10-4v4M3 10h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm2 9h.1m4.9 0h.1m4.9 0h.1M7 17.5h.1m4.9 0h.1'],
+  ['genre & spielmodus', 'M7 5.5h10c2 0 3.1 1.7 3.6 4l1.2 6.3c.6 3.5-2.4 4.7-4.4 2.4L15 15.5H9l-2.4 2.7c-2 2.3-5 1.1-4.4-2.4l1.2-6.3c.5-2.3 1.6-4 3.6-4ZM6 10.5h4m-2-2v4m7-1h.2m2.3-2.3h.2'],
+  ['sprache', 'M3 6h12M9 3v3m3.5 0c-.5 5-4.5 9.5-9 12m2-9c1.2 2.6 3 4.6 5.5 6m1 6 4.5-11h.5l4.5 11m-8-3.5H20'],
+  ['freier speicherplatz', 'M2.5 14.5 5 5.8A2 2 0 0 1 7 4.5h10a2 2 0 0 1 2 1.3l2.5 8.7m-17-2h15a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2ZM6 16h.1m3.4 0h.1'],
+  ['altersfreigabe', 'm12 2 8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5zM8.5 11.5l2.5 2.5 4.5-5'],
+  ['zusatzkäufe', 'M5 8h14l1.2 11a2 2 0 0 1-2 2H5.8a2 2 0 0 1-2-2L5 8Zm3.5 0V6a3.5 3.5 0 0 1 7 0v2M12 12v5m-2.5-2.5h5'],
+]);
+
+function factIcon(key) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  const path = document.createElementNS(svg.namespaceURI, 'path');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  path.setAttribute('d', factIcons.get(key) || 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5m0-9v.2');
+  svg.append(path);
+  return svg;
+}
+
+function gameFacts(entries) {
+  const list = element('div', '', 'game-specs__list');
+  const credits = element('dl', '', 'game-specs__credits');
+  const fields = element('dl', '', 'game-specs__fields');
+  for (const entry of entries) {
+    const label = entry.firstElementChild.textContent.trim();
+    const key = label.toLowerCase().replace(/\s+/g, ' ');
+    const term = element('dt', label);
+    term.prepend(factIcon(key));
+    const value = element('dd');
+    // Keep the merchant's emphasis and line breaks without importing inline styles.
+    for (const part of entry.lastElementChild.childNodes) {
+      if (part.nodeName === 'STRONG') value.append(element('strong', part.textContent));
+      else if (part.nodeName === 'BR') value.append(element('br'));
+      else if (part.nodeType !== Node.COMMENT_NODE) value.append(part.textContent);
+    }
+    const row = element('div');
+    row.append(term, value);
+    if (key === 'entwickler & publisher' || key === 'erscheinungsdatum') {
+      credits.append(row);
+    } else {
+      fields.append(row);
+    }
+  }
+  if (credits.childElementCount) list.append(credits);
+  if (fields.childElementCount) list.append(fields);
+  return list;
+}
+
 // The existing editorial description is one inline-styled HTML document. Reflow
 // only its known structure. Ordinary Shopify rich text stays exactly as rendered.
 function arrangeEditorial(article, description, extra) {
@@ -57,15 +107,7 @@ function arrangeEditorial(article, description, extra) {
   }
 
   const title = element('h3', facts.querySelector('h3').textContent.trim());
-  const specs = element('dl', '', 'game-specs__list');
-  for (const entry of entries) {
-    const row = element('div');
-    row.append(
-      element('dt', entry.firstElementChild.textContent.trim()),
-      element('dd', entry.lastElementChild.textContent.trim())
-    );
-    specs.append(row);
-  }
+  const specs = gameFacts(entries);
 
   perspective.textContent = viewpoint.join(' ');
   locations.textContent = landscape.join(' ');
