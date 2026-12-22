@@ -5,7 +5,6 @@
   --g24-mint: #8bf1c1;
   --g24-muted: #b1c6bd;
   --g24-line: #38524a;
-  --icon-stroke-width: 1.65;
   color: var(--g24-paper);
   background: radial-gradient(ellipse 75% 100% at 95% 85%, #0b382c, transparent 83%), var(--g24-ink);
   font: 520 1rem/1.5 'Manrope', system-ui, sans-serif;
@@ -161,14 +160,14 @@
   color: var(--g24-ink);
 }
 
-.g24-footer__field button:hover .g24-footer__arrow {
+.g24-footer__field button:is(:hover, :focus-visible) .g24-footer__arrow {
   background: var(--g24-paper);
 }
 
-.g24-footer__arrow svg,
-.g24-footer__top svg {
-  width: 22px;
-  height: 22px;
+.g24-footer__icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
 }
 
 .g24-footer__form > p {
@@ -197,15 +196,8 @@
   font-weight: 600;
 }
 
-.g24-footer__service svg {
-  width: 19px;
-  height: 19px;
-  flex: none;
-  fill: none;
-  stroke: var(--g24-mint);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.g24-footer__service .g24-footer__icon {
+  color: var(--g24-mint);
 }
 
 .g24-footer__service address {
@@ -299,10 +291,6 @@
 .g24-footer__top-icon {
   color: var(--g24-mint);
   border: 1px solid #638478;
-}
-
-.g24-footer__top svg {
-  rotate: -90deg;
 }
 
 .g24-footer__top:is(:hover, :focus-visible) .g24-footer__top-icon {
@@ -439,13 +427,19 @@
     transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
   }
 
-  .g24-footer__arrow svg,
-  .g24-footer__top svg {
-    transition: transform 200ms ease;
+  .g24-footer__icon {
+    transition: transform 180ms ease-out;
   }
 
-  .g24-footer__field button:hover svg,
-  .g24-footer__top:hover svg {
-    transform: translateX(3px);
+  .g24-footer__service a:is(:hover, :focus-visible) .g24-footer__icon {
+    transform: translateY(-1px) scale(1.08);
+  }
+
+  .g24-footer__field button:is(:hover, :focus-visible) .g24-footer__icon {
+    transform: translateX(2px);
+  }
+
+  .g24-footer__top:is(:hover, :focus-visible) .g24-footer__icon {
+    transform: translateY(-2px);
   }
 }
