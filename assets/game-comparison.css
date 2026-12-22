@@ -115,26 +115,6 @@
   letter-spacing: -0.035em;
 }
 
-.game-comparison__controller {
-  display: block;
-  width: min(100%, 256px);
-  aspect-ratio: 1.5;
-  margin: 0 auto clamp(12px, 2vw, 24px);
-  overflow: hidden;
-}
-
-.game-comparison__controller img {
-  display: block;
-  width: 200%;
-  max-width: none;
-  height: auto;
-  transform: translateX(-52%);
-}
-
-.game-comparison__controller--ps img {
-  transform: translateX(2%);
-}
-
 .game-comparison bdi {
   font-weight: 750;
   font-variant-numeric: tabular-nums;

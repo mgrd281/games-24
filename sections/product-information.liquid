@@ -1,8 +1,4 @@
 {{ 'product-page.css' | asset_url | stylesheet_tag }}
-{% if closest.product.metafields.custom.game_profile.value != blank %}
-  {{ 'game-gallery.css' | asset_url | stylesheet_tag }}
-  {{ 'game-story.css' | asset_url | stylesheet_tag }}
-{% endif %}
 {% render 'product-navigation', product: closest.product %}
 
 <script type="application/ld+json">
@@ -58,12 +54,10 @@
       aria-label="{{ 'products.product.sticky_add_to_cart' | t }}"
     >
       {% liquid
-        assign image_to_show = current_variant.featured_image | default: product.featured_image
-        # The product cover can show a different platform. Prefer neutral art for variants without their own cover.
-        if current_variant.featured_image == blank and product.metafields.custom.game_profile.value != blank
-          for artwork in product.metafields.custom.game_artwork.value limit: 1
-            assign image_to_show = artwork.preview_image | default: artwork
-          endfor
+        assign image_to_show = current_variant.featured_image
+        # A shared cover can show a different platform. Prefer the selected variant's own media.
+        if product.has_only_default_variant or product.metafields.custom.game_profile.value == blank
+          assign image_to_show = image_to_show | default: product.featured_image
         endif
       %}
       {% if image_to_show %}
