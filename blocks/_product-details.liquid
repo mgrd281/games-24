@@ -37,12 +37,12 @@
           <span>Versand per Post</span>
         </div>
         {% if closest.product.description != blank %}
-          <a href="#ProductDescription-{{ section.id }}-{{ guide.id }}">Beschreibung {{ 'icon-arrow.svg' | inline_asset_content }}</a>
+          <a lang="de" href="#ProductDescription-{{ section.id }}-{{ guide.id }}">Artikelbeschreibung {{ 'icon-arrow.svg' | inline_asset_content }}</a>
         {% endif %}
       </div>
     {% elsif guide and closest.product.description != blank %}
-      <a class="product-guide__jump hidden--mobile" href="#ProductDescription-{{ section.id }}-{{ guide.id }}">
-        {{ 'product_page.jump_to_description' | t | escape }}
+      <a class="product-guide__jump hidden--mobile" lang="de" href="#ProductDescription-{{ section.id }}-{{ guide.id }}">
+        {% if request.locale.iso_code == 'de' %}{{ 'product_page.jump_to_description' | t | escape }}{% else %}Zur Artikelbeschreibung{% endif %}
         {{- 'icon-arrow.svg' | inline_asset_content -}}
       </a>
     {% endif %}

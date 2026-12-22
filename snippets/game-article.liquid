@@ -1,0 +1,160 @@
+{% doc %}
+  Product description, technical data and supporting information for the product guide.
+  @param {product} product - Current product.
+  @param {block} block - Product guide settings.
+  @param {string} section_id - Parent product section.
+  @param {string} policy_links - Published shipping and return policies.
+{% enddoc %}
+
+{% liquid
+  assign uid = section_id | append: '-' | append: block.id
+  assign variant = product.selected_or_first_available_variant
+  assign profile = product.metafields.custom.game_profile.value
+  assign boxed_code = product.metafields.custom.code_in_box.value
+  assign complementary = product.metafields['shopify--discovery--product_recommendation'].complementary_products.value
+  # The article is German even on the shop's default English storefront route.
+  assign heading = 'Artikelbeschreibung'
+  assign format_note = 'Downloadcode in der Box · Keine Disc'
+  if request.locale.iso_code == 'de'
+    assign heading = 'product_page.description' | t | escape
+    assign format_note = 'product_page.code_in_box' | t | escape
+  endif
+  assign platform = variant.title
+  if boxed_code == true
+    case platform
+      when 'PS5'
+        assign platform = 'PlayStation 5'
+        assign download = 'PlayStation Network'
+      when 'Xbox Series X|S'
+        assign download = 'Microsoft Store'
+    endcase
+  endif
+%}
+
+{{ 'game-article.css' | asset_url | stylesheet_tag }}
+<game-article class="game-article" lang="de" id="Article-{{ uid }}">
+  <div class="game-article__main">
+    {% if product.vendor != blank %}
+      <div class="game-article__brand">
+        <span aria-hidden="true">{{ product.vendor | slice: 0 | upcase | escape }}</span>
+        <div>
+          <strong>{{ product.vendor | escape }}</strong>
+          <a href="{{ product.vendor | url_for_vendor | escape }}">
+            Mehr von dieser Marke {{ 'icon-arrow.svg' | inline_asset_content }}
+          </a>
+        </div>
+      </div>
+    {% endif %}
+
+    {% capture body %}
+      <div class="game-article__number" data-article-number>
+        {% if variant %}
+          Artikel-Nr. <bdi>{{ variant.sku | default: variant.id | escape }}</bdi>
+        {% endif %}
+      </div>
+      <div class="product-guide__description rte">{{ product.description }}</div>
+
+      <div class="game-article__details">
+        <h2 id="GameDetails-{{ uid }}">Details</h2>
+        <table class="game-specs" aria-labelledby="GameDetails-{{ uid }}">
+          <caption>Allgemein</caption>
+          <tbody>
+            {% if boxed_code == true or product.type != blank %}
+              <tr>
+                <th scope="row">Produktart</th>
+                <td>{% if boxed_code == true %}Code in a Box{% else %}{{ product.type | escape }}{% endif %}</td>
+              </tr>
+            {% endif %}
+            {% if download %}
+              <tr><th scope="row">Downloadplattform</th><td>{{ download }}</td></tr>
+            {% endif %}
+            {% unless product.has_only_default_variant %}
+              {% for option in product.options_with_values %}
+                <tr>
+                  <th scope="row">{{ option.name | escape }}</th>
+                  <td>
+                    {% if download %}
+                      {{ platform | escape }}
+                    {% else %}
+                      {{ option.selected_value | escape }}
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            {% endunless %}
+            <tr><th scope="row">Produktname</th><td>{{ profile.title | default: product.title | escape }}</td></tr>
+            {% if profile.edition != blank %}
+              <tr><th scope="row">Edition</th><td>{{ profile.edition | escape }}</td></tr>
+            {% endif %}
+            {% if product.vendor != blank and profile == blank %}
+              <tr><th scope="row">Marke</th><td>{{ product.vendor | escape }}</td></tr>
+            {% endif %}
+          </tbody>
+        </table>
+        <div
+          class="game-article__extra"
+          id="GameExtra-{{ uid }}"
+          role="group"
+          tabindex="-1"
+          aria-labelledby="GameDetails-{{ uid }}"
+          hidden
+        ></div>
+        <button type="button" class="game-article__toggle" aria-controls="GameExtra-{{ uid }}" aria-expanded="false" hidden>
+          {{ 'icon-caret.svg' | inline_asset_content }}
+          <span>Mehr anzeigen</span><span>Weniger anzeigen</span>
+        </button>
+      </div>
+    {% endcapture %}
+
+    <div class="game-article__copy">
+      {% if block.settings.accordion %}
+        <details {% if block.settings.open_by_default %}open{% endif %}>
+          <summary class="product-guide__heading" id="ProductDescription-{{ uid }}">
+            {{ heading }} {{ 'icon-plus.svg' | inline_asset_content }}
+          </summary>
+          {{ body }}
+        </details>
+      {% else %}
+        <h2 class="product-guide__heading" id="ProductDescription-{{ uid }}" tabindex="-1">{{ heading }}</h2>
+        {{ body }}
+      {% endif %}
+    </div>
+  </div>
+
+  {% capture information %}
+    {% if boxed_code == true %}
+      <div class="game-article__line">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>
+        <span>{{ format_note }}</span>
+      </div>
+    {% endif %}
+    {% if profile.rating != blank %}
+      <div class="game-article__line">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8.5 11.5l2.5 2.5 4.5-5"/></svg>
+        <span>{{ profile.rating | escape }}</span>
+      </div>
+    {% endif %}
+    {% if policy_links != blank %}<div class="product-guide__links">{{ policy_links }}</div>{% endif %}
+  {% endcapture %}
+
+  <div class="game-article__side">
+    {% if information != blank %}
+      <div class="game-article__info">
+        <h2>Wichtige Informationen</h2>
+        {{ information }}
+      </div>
+    {% endif %}
+    {% if complementary != blank %}
+      <div class="game-article__related">
+        <h2>Passend dazu</h2>
+        {% for item in complementary limit: 3 %}
+          <a href="{{ item.url | escape }}">
+            {{ item.title | escape }}
+            <bdi>{% if item.price_varies %}ab {% endif %}{{ item.price | money }}</bdi>
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</game-article>
+<script type="module" src="{{ 'game-article.js' | asset_url }}"></script>
