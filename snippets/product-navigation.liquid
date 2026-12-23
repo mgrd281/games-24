@@ -40,12 +40,15 @@
 {%- endif -%}
 
 <script src="{{ 'product-share.js' | asset_url }}" type="module"></script>
-<div class="section section--page-width">
+<div class="section section--page-width product-navigation-section">
   <div class="product-navigation">
     <nav aria-label="{{ 'product_page.breadcrumbs' | t | escape }}">
       <a href="{{ routes.root_url | escape }}">{{ home_label | escape }}</a>
       {{ 'icon-chevron-right.svg' | inline_asset_content }}
-      <a href="{{ catalog_url | escape }}">{{ catalog_label | escape }}</a>
+      <a class="product-navigation__collection" href="{{ catalog_url | escape }}">
+        {{ 'icon-chevron-left.svg' | inline_asset_content }}
+        <span>{{ catalog_label | escape }}</span>
+      </a>
       {{ 'icon-chevron-right.svg' | inline_asset_content }}
       <span aria-current="page">{{ product.metafields.custom.game_profile.value.title | default: product.title | escape }}</span>
     </nav>

@@ -55,7 +55,9 @@
   min-height: 44px;
 }
 
-.product-navigation nav svg {
+.product-navigation__collection svg { display: none; }
+
+.product-navigation nav > svg {
   flex: none;
   width: 6px;
   opacity: 0.7;
@@ -758,7 +760,7 @@
   .game-product .game-service { font-size: .8125rem; }
   .game-product .product-information:has(> .product-guide .game-comparison) .game-compare-link { font-size: .8125rem; }
 }
-@media (width < 375px), (750px <= width < 830px) {
+@media (width < 390px), (750px <= width < 830px) {
   .game-product .game-option-mark { width: 15px; height: 15px; }
   .game-product .variant-option__button-label .game-platform svg { width: 16px; height: 16px; }
   .game-product .variant-option--buttons .variant-option__button-label:not(.variant-option__button-label--has-swatch) {
@@ -913,9 +915,46 @@
     font-size: 0.8125rem;
   }
 
-  .product-navigation nav svg:last-of-type,
+  .product-navigation nav > svg:last-of-type,
   .product-navigation [aria-current] {
     display: none;
+  }
+
+  /* Only overlay the image gallery. Keep breadcrumbs in flow for videos
+     and for products without media. The space between controls accepts swipes. */
+  .game-product:has(.product-information__media > .game-media) {
+    & > .product-navigation-section {
+      position: absolute;
+      inset: 12px 0 auto;
+      z-index: var(--layer-raised);
+      pointer-events: none;
+    }
+
+    .product-information { padding-block-start: 0; }
+    .product-details > .group-block > .group-block-content { gap: 9px; }
+    .product-details product-price:has(.game-delivery) { padding-block: 0; }
+    .product-details .variant-picker { padding-block: 0; }
+    .product-navigation nav > :not(.product-navigation__collection) { display: none; }
+    .product-navigation :is(.product-navigation__collection, button) {
+      pointer-events: auto;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      color: var(--product-ink);
+      background: var(--g24-paper);
+    }
+    .product-navigation__collection svg { display: block; width: 11px; height: 17px; }
+    .product-navigation button svg { width: 20px; height: 20px; }
+    .product-navigation :is(a, button) span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   }
 
   .game-product .product-details .text-block h1 {
@@ -955,6 +994,7 @@
 }
 
 @media (max-width: 340px) {
+  .game-product .variant-option--buttons .variant-option__button-label:has(.game-platform) { flex-basis: auto; }
   .game-product .product-details > .group-block > .group-block-content { gap: 9px; }
   .game-product .product-details .buy-buttons-block { --buy-button-preferred-width: 136px; }
   .game-product .product-details .add-to-cart-button .add-to-cart-icon { display: none; }
