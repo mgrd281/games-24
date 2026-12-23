@@ -135,6 +135,49 @@
 
 .game-article .product-guide__description li + li { margin-block-start: .6em; }
 .game-article__highlights li::marker { color: var(--product-accent); }
+
+.game-article__story {
+  margin-block-start: var(--article-space);
+  max-width: 70ch;
+}
+
+.game-article__label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--product-muted);
+  font: 700 .75rem/1.5 var(--product-font);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.game-article__label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--product-line);
+}
+
+.game-article .game-article__story h3 {
+  margin-block: 12px;
+  font: 760 clamp(1.25rem, 1.65vw, 1.5rem)/1.28 var(--product-font);
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+
+.game-article .game-article__story h4 {
+  margin-block: 20px 6px;
+  font-weight: 750;
+  letter-spacing: -.015em;
+}
+
+.game-article .game-article__story p {
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.game-article .game-article__story p + p { margin-block-start: 14px; }
+
 .game-article__gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -251,44 +294,64 @@
 }
 
 .game-article__details > .game-article__more {
-  margin-block: 10px -8px;
+  margin-block-start: 16px;
 }
 
 .game-article__more > .game-article__toggle {
   display: flex;
   width: 100%;
-  min-height: 48px;
+  min-height: 56px;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 10px;
-  border: 0;
-  border-radius: 12px;
-  background: transparent;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px clamp(16px, 4cqi, 30px);
+  border: 1px solid var(--g24-control);
+  border-radius: var(--product-radius);
+  background: var(--g24-paper);
+  color: var(--product-ink);
   cursor: pointer;
   overflow-anchor: none;
-  font: 680 .9375rem/1.5 var(--product-font);
+  font: 720 1rem/1.45 var(--product-font);
+  letter-spacing: -.015em;
+  text-align: start;
+}
+
+.game-article__topics:not(:empty) {
+  display: block;
+  margin-block-start: 3px;
+  color: var(--product-muted);
+  font: 520 .8125rem/1.5 var(--product-font);
+  letter-spacing: normal;
+  text-wrap: balance;
 }
 
 .game-article__toggle svg {
-  width: 22px;
-  height: 22px;
-  color: var(--g24-paper);
-  background: var(--product-ink);
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
   border-radius: 50%;
-  padding: 2px;
+  background: var(--product-ink);
+  color: var(--g24-paper);
 }
 
-.game-article__toggle[aria-expanded="true"] :is(span:first-child, .horizontal),
+.game-article__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.game-article__toggle[aria-expanded="true"] span:first-child,
 .game-article__toggle[aria-expanded="false"] span + span,
 .game-article__copy details[open] > summary .horizontal { display: none; }
 
+.game-article .game-article__toggle:is(:hover, :focus-visible) { text-decoration: none; }
+
 @media (hover: hover) {
-  .game-article__more > .game-article__toggle:hover { background: var(--product-soft); }
+  .game-article__more > .game-article__toggle:hover {
+    border-color: var(--product-ink);
+    background-color: var(--product-soft);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .game-article__toggle { transition: background-color 160ms ease; }
+  .game-article__toggle { transition: border-color 160ms ease, background-color 160ms ease; }
+  .game-article__toggle svg { transition: transform 200ms ease; }
   .game-article__extra:not([hidden]) { animation: game-facts-in 180ms ease-out; }
 }
 
@@ -375,7 +438,6 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: calc(var(--fact-gap) * 1.5);
-  border-block-end: 1px solid var(--product-line);
 }
 
 .game-specs__fields > div {
@@ -430,15 +492,6 @@
     padding-block-start: 14px;
   }
   .game-specs__credits svg { position: absolute; inset-inline-start: 0; }
-}
-
-.game-article__label {
-  padding-block: 6px 11px;
-  color: var(--product-muted);
-  font-size: .8125rem;
-  font-weight: 650;
-  letter-spacing: .07em;
-  text-transform: uppercase;
 }
 
 @container game-details (max-width: 30rem) {
@@ -654,7 +707,6 @@
   color: var(--product-muted);
 }
 
-.game-article__chapters { padding-top: 22px; }
 .game-article :is(.game-article__chapters, .game-article__steps) h3 {
   font-weight: 750;
   font-size: 1.125rem;

@@ -105,6 +105,12 @@ function arrangeEditorial(article, description, extra) {
   const title = element('h3', facts.querySelector('h3').textContent.trim());
   title.tabIndex = -1;
   const specs = gameFacts(entries);
+  const topics = article.querySelector('.game-article__topics');
+  if (topics) {
+    // Only preview topics that are present in this product's specification list.
+    const labels = new Set(Array.from(specs.querySelectorAll('dt'), (term) => term.textContent.split(' & ')[0]));
+    topics.textContent = ['Genre', 'Sprache', 'Altersfreigabe'].filter((label) => labels.has(label)).join(' · ');
+  }
 
   perspective.textContent = viewpoint.join(' ');
   locations.textContent = landscape.join(' ');
@@ -141,16 +147,19 @@ function arrangeEditorial(article, description, extra) {
       if (!el.matches('span[style*="url("]')) el.removeAttribute('style');
     });
   }
-  story.firstElementChild?.classList.add('game-article__label');
+  story.classList.add('game-article__story');
+  const storyLabel = story.querySelector(':scope > h3')?.previousElementSibling;
+  if (storyLabel && !storyLabel.childElementCount) storyLabel.classList.add('game-article__label');
   const instructions = chapter(activation);
   instructions.classList.add('game-article__steps');
   info.append(instructions);
   side.append(questionsBlock);
   const chapters = element('div', '', 'game-article__chapters');
-  chapters.append(story, chapter(world), chapter(radio), chapter(platforms));
+  chapters.append(chapter(world), chapter(radio), chapter(platforms));
   extra.append(title, specs, chapters);
   extra.closest('.game-article__more').hidden = false;
-  description.replaceChildren(highlights, gallery.querySelector('.game-article__gallery'));
+  // Keep the original story and gameplay paragraphs readable before the technical details.
+  description.replaceChildren(highlights, story, gallery.querySelector('.game-article__gallery'));
 }
 
 class GameArticle extends HTMLElement {
