@@ -17,7 +17,7 @@
   margin: 0;
 }
 
-.game-article :is(.game-article__side h2, .product-guide__heading) {
+.game-article :is(.game-article__side h2, .game-article__details > h2, .product-guide__heading) {
   font-weight: 760;
   font-size: clamp(1.375rem, 1.85vw, 1.65rem);
   line-height: 1.25;
@@ -194,7 +194,7 @@
   container: game-details / inline-size;
 }
 
-.game-article__details > h2 { margin-block-end: 18px; }
+.game-article .game-article__details > h2 { margin-block-end: 18px; }
 
 .game-specs {
   --specs-inset: clamp(18px, 4cqi, 30px);
