@@ -37,6 +37,12 @@ body:has(.game-product, .brand-collection) {
       color: var(--frame-ink);
     }
 
+    .menu-drawer-container .header__icon--menu {
+      inline-size: var(--header-mobile-bookend, 44px);
+      block-size: var(--header-mobile-bookend, 44px);
+      padding: 0;
+    }
+
     .game-wordmark-number {
       color: var(--frame-accent);
       margin-inline-start: -0.12em;
@@ -101,6 +107,16 @@ body:has(.game-product, .brand-collection) {
 
       .header__row--top .header__column--left {
         grid-column: 3;
+      }
+
+      /* Search sits beside the market picker in the single-row header. */
+      .header__row--top .header__column--left .search-action {
+        margin-inline: 0;
+      }
+
+      .dropdown-localization__button {
+        margin-inline: 0;
+        min-height: 44px;
       }
 
       .header__column--right {
