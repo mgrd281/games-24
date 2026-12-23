@@ -67,7 +67,7 @@
     if country.iso_code == 'DE'
       assign fee = 390
     endif
-    assign fee = fee | money
+    assign fee = fee | money_without_currency | strip | append: ' €'
   endif
 -%}
 
