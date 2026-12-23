@@ -61,8 +61,25 @@ class FacetsFormComponent extends Component {
 
     const searchQuery = this.#getSearchQuery();
     if (searchQuery) newParameters.set(SEARCH_QUERY, searchQuery);
+    this.#preserveVendorView(newParameters);
 
     return newParameters;
+  }
+
+  /**
+   * Shopify's vendor collection uses q for membership and view for the
+   * template. Both must survive sorting, removing a facet and clearing all.
+   * @param {URLSearchParams} params
+   */
+  #preserveVendorView(params) {
+    const current = new URL(window.location.href);
+    if (!current.pathname.endsWith('/collections/vendors') || current.searchParams.get('view') !== 'brand') return;
+
+    const vendor = current.searchParams.get(SEARCH_QUERY);
+    if (vendor) {
+      params.set(SEARCH_QUERY, vendor);
+      params.set('view', 'brand');
+    }
   }
 
   /**
@@ -162,7 +179,9 @@ class FacetsFormComponent extends Component {
    * @param {string} url - The URL to update filters with
    */
   updateFiltersByURL(url) {
-    history.pushState('', '', url);
+    const destination = new URL(url, window.location.href);
+    this.#preserveVendorView(destination.searchParams);
+    history.pushState('', '', destination.href);
     const renderPromise = this.#updateSection();
     if (this.dataset.pageType === 'search') {
       this.#dispatchSearchUpdateEvent(renderPromise);

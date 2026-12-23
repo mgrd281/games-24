@@ -112,7 +112,14 @@
           {{ 'content.no_products_found' | t }}
         </h2>
         <p>
-          {{ 'content.use_fewer_filters_html' | t: link: collection.url, class: 'main-collection-grid__empty-link' }}
+          {% liquid
+            assign reset_url = collection.url
+            if template.suffix == 'brand' and collection.current_vendor != blank
+              assign reset_url = collection.current_vendor | url_for_vendor | append: '&view=brand'
+            endif
+            assign reset_url = reset_url | escape
+          %}
+          {{ 'content.use_fewer_filters_html' | t: link: reset_url, class: 'main-collection-grid__empty-link' }}
         </p>
       </div>
     {% else %}
