@@ -639,6 +639,13 @@
   visibility: hidden;
 }
 
+/* The sticky bar already displays the error and the form announces it.
+   Expanding the offscreen form can push it back into view and hide the bar. */
+.game-product:has(.sticky-add-to-cart__bar[data-stuck='true'] .sticky-add-to-cart__feedback:not(:empty))
+  .product-details .product-form-text__error {
+  display: none;
+}
+
 .game-product .product-details:has(.product-inventory__icon-out_of_stock) .product-form-buttons:not(:has(.quantity-rules)) :is(.quantity-selector, .quantity-selector-wrapper) {
   display: none;
 }

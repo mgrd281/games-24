@@ -7,11 +7,11 @@ import { isClickedOutside, normalizeString, onAnimationEnd } from '@theme/utilit
  * @typedef {object} FormRefs
  * @property {HTMLDivElement} countryList - The country list element.
  * @property {HTMLInputElement} countryInput - The country input element.
- * @property {HTMLUListElement[]} countryListItems - The country list items element.
+ * @property {HTMLLIElement[]} countryListItems - The country list items.
  * @property {HTMLFormElement} form - The form element.
  * @property {HTMLDivElement} liveRegion - The live region element.
  * @property {HTMLSelectElement} languageInput - The language input element.
- * @property {HTMLSpanElement} noResultsMessage - The no results message element.
+ * @property {HTMLLIElement} noResultsMessage - The no results message element.
  * @property {HTMLUListElement} popularCountries - The popular countries element.
  * @property {HTMLInputElement} search - The search input element.
  * @property {HTMLButtonElement} resetButton - The reset button element.
@@ -60,7 +60,7 @@ class LocalizationFormComponent extends Component {
       case 'Enter': {
         event.preventDefault();
         event.stopPropagation();
-        const focusedItem = countryListItems.find((item) => item.getAttribute('aria-selected') === 'true');
+        const focusedItem = countryListItems.find((item) => item === document.activeElement && !item.hidden);
 
         if (focusedItem) {
           countryInput.value = focusedItem.dataset.value ?? '';
@@ -69,20 +69,6 @@ class LocalizationFormComponent extends Component {
         break;
       }
     }
-
-    if (!this.refs.search) return;
-
-    setTimeout(() => {
-      const focusableItems = this.refs.countryListItems.filter((item) => !item.hasAttribute('hidden'));
-      const focusedItemIndex = focusableItems.findIndex((item) => item === document.activeElement);
-      const focusedItem = focusableItems[focusedItemIndex];
-
-      if (focusedItem) {
-        this.refs.search.setAttribute('aria-activedescendant', focusedItem.id);
-      } else {
-        this.refs.search.setAttribute('aria-activedescendant', '');
-      }
-    });
   };
 
   /**
@@ -270,6 +256,7 @@ class LocalizationFormComponent extends Component {
     }
 
     for (const countryEl of countryListItems) {
+      countryEl.removeAttribute('aria-selected');
       if (searchValue === '') {
         countryEl.removeAttribute('hidden');
         const countrySpan = countryEl.querySelector('.country');
@@ -321,7 +308,6 @@ class LocalizationFormComponent extends Component {
     const { countryListItems } = this.refs;
     const focusableItems = countryListItems.filter((item) => !item.hasAttribute('hidden'));
     const focusedItemIndex = focusableItems.findIndex((item) => item === document.activeElement);
-    const focusedItem = focusableItems[focusedItemIndex];
     let itemToFocus;
 
     if (direction === 'UP') {
@@ -332,9 +318,8 @@ class LocalizationFormComponent extends Component {
         focusedItemIndex < focusableItems.length - 1 ? focusableItems[focusedItemIndex + 1] : focusableItems[0];
     }
 
-    if (focusedItem) {
-      focusedItem.setAttribute('aria-selected', 'false');
-    }
+    // Focus moves to the option itself, including when returning from the search field.
+    countryListItems.find((item) => item.getAttribute('aria-selected') === 'true')?.removeAttribute('aria-selected');
     itemToFocus?.setAttribute('aria-selected', 'true');
     itemToFocus?.focus();
   }
@@ -350,7 +335,6 @@ class LocalizationFormComponent extends Component {
     event.stopPropagation();
     search.value = '';
     this.filterCountries();
-    search.setAttribute('aria-activedescendant', '');
     search.focus();
   }
 
@@ -379,7 +363,6 @@ class LocalizationFormComponent extends Component {
     if (search.value != '') {
       search.value = '';
       this.filterCountries();
-      search.setAttribute('aria-activedescendant', '');
     }
   }
 
