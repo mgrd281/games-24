@@ -122,28 +122,6 @@ class GameGallery extends HTMLElement {
     this.#zoom = new ImageZoom(this.querySelector('.gg-canvas'), (step) => this.#select(this.#index + step), signal);
     this.#setupSlides();
 
-    // The theme replaces media-gallery on variant changes. Reuse only the two
-    // validated editorial stills, scoped to this product, even after a replacement.
-    const article = this.closest('.game-product')?.querySelector('game-article');
-    if (article && !this.hasAttribute('data-scenes')) {
-      customElements.whenDefined('game-article').then(() => {
-        if (signal.aborted) return;
-        const scenes = article.querySelectorAll('.game-article__gallery img');
-        if (!scenes.length) return;
-        for (const scene of scenes) {
-          const slide = document.createElement('a');
-          slide.className = 'gg-slide';
-          slide.href = scene.src;
-          slide.setAttribute('aria-haspopup', 'dialog');
-          slide.setAttribute('aria-label', scene.alt + ' – ' + this.dataset.open);
-          slide.append(scene.cloneNode());
-          this.#track.append(slide);
-        }
-        this.setAttribute('data-scenes', '');
-        this.#setupSlides();
-      });
-    }
-
     this.addEventListener('click', this.#click, { signal });
     this.addEventListener('keydown', this.#keydown, { signal });
     this.#track.addEventListener('scroll', () => {
@@ -203,7 +181,6 @@ class GameGallery extends HTMLElement {
       const thumbnail = new Image();
       thumbnail.loading = 'lazy';
       thumbnail.alt = '';
-      if (!slide.dataset.thumb) thumbnail.className = 'gg-scene';
       thumbnail.src = slide.dataset.thumb || source.src;
       button.append(thumbnail);
       return button;

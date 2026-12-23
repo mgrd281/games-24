@@ -9,7 +9,7 @@
   overflow-wrap: anywhere;
 }
 
-.game-article :is(h2, h3, h4, p, a, summary) {
+.game-article :is(h2, a, summary):not(.product-guide__description *) {
   font: inherit;
   color: inherit;
   letter-spacing: normal;
@@ -17,21 +17,20 @@
   margin: 0;
 }
 
-.game-article :is(h2, .product-guide__heading) {
+.game-article :is(.game-article__side h2, .product-guide__heading) {
   font-weight: 760;
   font-size: clamp(1.375rem, 1.85vw, 1.65rem);
   line-height: 1.25;
   letter-spacing: -.035em;
 }
 
-.game-article :is(a, button) {
+.game-article a:not(.product-guide__description *) {
   color: var(--product-accent);
   font: 650 .9375rem/1.5 var(--product-font);
   text-decoration: none;
 }
 
-.game-article a:hover,
-.game-service .game-article__play:hover {
+.game-article a:not(.product-guide__description *):hover {
   color: var(--product-muted);
 }
 
@@ -39,8 +38,6 @@
 .game-article__side {
   min-width: 0;
 }
-
-.game-article__side:not(:has(> div:not([hidden]))) { display: none; }
 
 .game-article__brand {
   padding-block: 18px;
@@ -87,7 +84,7 @@
   letter-spacing: -.025em;
 }
 
-.game-article__brand-copy > span, .game-article__play {
+.game-article__brand-copy > span {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -129,58 +126,9 @@
 }
 
 .game-article .product-guide__description li + li { margin-block-start: .6em; }
-.game-article__highlights li::marker { color: var(--product-accent); }
-
-.game-article__story {
-  margin-block-start: var(--article-space);
-  max-width: 70ch;
-}
-
-.game-article__label {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  color: var(--product-muted);
-  font: 700 .75rem/1.5 var(--product-font);
-  letter-spacing: .09em;
-  text-transform: uppercase;
-}
-
-.game-article__label::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--product-line);
-}
-
-.game-article .game-article__story h3 {
-  margin-block: 12px;
-  font: 760 clamp(1.25rem, 1.65vw, 1.5rem)/1.28 var(--product-font);
-  letter-spacing: -.03em;
-  text-wrap: balance;
-}
-
-.game-article .game-article__story h4 {
-  margin-block: 20px 6px;
-  font-weight: 750;
-  letter-spacing: -.015em;
-}
-
-.game-article .game-article__story p {
-  line-height: 1.7;
-  text-wrap: pretty;
-}
-
-.game-article .game-article__story p + p { margin-block-start: 14px; }
-
-.game-article__gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-block-start: var(--article-space);
-  gap: 8px;
-}
-
-.game-article__gallery img { width: 100%; height: auto; }
+.product-guide__description :is(img, video, iframe, svg) { max-width: 100%; }
+.product-guide__description :is(img, video) { height: auto; }
+.product-guide__description details > summary { cursor: pointer; }
 
 .game-article__details, .game-article__side > div {
   padding-block: var(--article-space);
@@ -288,213 +236,6 @@
   letter-spacing: -.02em;
 }
 
-.game-article__details > .game-article__more {
-  margin-block-start: 16px;
-}
-
-.game-article__more > .game-article__toggle {
-  display: flex;
-  width: 100%;
-  min-height: 56px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 13px clamp(16px, 4cqi, 30px);
-  border: 1px solid var(--g24-control);
-  border-radius: var(--product-radius);
-  background: var(--g24-paper);
-  color: var(--product-ink);
-  cursor: pointer;
-  overflow-anchor: none;
-  font: 720 1rem/1.45 var(--product-font);
-  letter-spacing: -.015em;
-  text-align: start;
-}
-
-.game-article__topics:not(:empty) {
-  display: block;
-  margin-block-start: 3px;
-  color: var(--product-muted);
-  font: 520 .8125rem/1.5 var(--product-font);
-  letter-spacing: normal;
-  text-wrap: balance;
-}
-
-.game-article__toggle svg {
-  flex: none;
-  width: 32px;
-  height: 32px;
-  padding: 6px;
-  border-radius: 50%;
-  background: var(--product-ink);
-  color: var(--g24-paper);
-}
-
-.game-article__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
-.game-article__toggle[aria-expanded="true"] span:first-child,
-.game-article__toggle[aria-expanded="false"] span + span,
-.game-article__copy details[open] > summary .horizontal { display: none; }
-
-@media (hover: hover) {
-  .game-article__more > .game-article__toggle:hover {
-    border-color: var(--product-ink);
-    background-color: var(--product-soft);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .game-article__toggle { transition: border-color 160ms ease, background-color 160ms ease; }
-  .game-article__toggle svg { transition: transform 200ms ease; }
-  .game-article__extra:not([hidden]) { animation: game-facts-in 180ms ease-out; }
-}
-
-@keyframes game-facts-in {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.game-article__extra { padding-block: 20px 8px; }
-.game-article__extra > h3 {
-  margin-block-end: 18px;
-  scroll-margin-block: calc(var(--header-group-height, 96px) + 1rem) min(40svh, 15rem);
-  font: 780 clamp(1.375rem, 3.5cqi, 1.65rem)/1.25 var(--product-font);
-  letter-spacing: -.035em;
-}
-
-.game-article__extra > h3:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
-}
-
-/* The publisher and release share one strip. The other facts follow the reading order. */
-.game-specs__list {
-  --fact-gap: clamp(18px, 3.5cqi, 28px);
-  --fact-icon: 23px;
-  --fact-indent: calc(var(--fact-icon) + 14px);
-}
-
-.game-specs__list dl { margin: 0; }
-.game-specs__list dt {
-  display: flex;
-  align-items: center;
-  font: 740 1rem/1.4 var(--product-font);
-  letter-spacing: -.015em;
-  hyphens: auto;
-}
-
-.game-specs__list svg {
-  flex: none;
-  width: var(--fact-icon);
-  height: var(--fact-icon);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.game-specs__credits {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
-  padding-block: var(--fact-gap);
-  background: var(--product-ink);
-  color: var(--g24-paper);
-  border-radius: var(--product-radius);
-}
-
-.game-specs__credits > div {
-  padding-inline: var(--fact-gap);
-}
-
-.game-specs__credits > div + div {
-  border-inline-start: 1px solid var(--g24-secondary);
-}
-
-.game-specs__credits dt {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-  color: var(--g24-divider);
-  font-size: clamp(.78125rem, 2cqi, .875rem);
-  font-weight: 530;
-}
-
-.game-specs__credits svg { color: var(--g24-paper); }
-.game-specs__credits dd {
-  margin-block-start: 4px;
-  font: 710 clamp(.9375rem, 3cqi, 1.375rem)/1.35 var(--product-font);
-  letter-spacing: -.03em;
-  font-variant-numeric: tabular-nums;
-}
-
-.game-article .game-specs__credits dd a {
-  color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
-}
-.game-article .game-specs__credits dd a:hover { color: var(--g24-divider); }
-.game-article .game-specs__credits dd a:focus-visible { outline-color: var(--g24-paper); }
-
-.game-specs__fields {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: calc(var(--fact-gap) * 1.5);
-}
-
-.game-specs__fields > div {
-  position: relative;
-  padding-block: var(--fact-gap);
-  padding-inline-start: var(--fact-indent);
-}
-
-.game-specs__fields > div:nth-child(n+3) { border-block-start: 1px solid var(--product-line); }
-.game-specs__fields > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.game-specs__fields svg {
-  position: absolute;
-  inset-inline-start: 0;
-  top: var(--fact-gap);
-}
-
-.game-specs__fields dd {
-  margin-block-start: 5px;
-  color: var(--product-muted);
-  font: 500 .9375rem/1.55 var(--product-font);
-  text-wrap: balance;
-}
-
-.game-specs__fields strong {
-  display: inline-block;
-  max-width: 100%;
-  color: var(--product-ink);
-  font-weight: 760;
-}
-
-@container game-details (max-width: 37rem) {
-  .game-specs__list { --fact-icon: 21px; }
-  .game-specs__fields { grid-template-columns: minmax(0, 1fr); }
-  .game-specs__fields > div + div { border-block-start: 1px solid var(--product-line); }
-  .game-specs__fields dt { font-size: .9375rem; }
-  .game-specs__fields dd { margin-block-start: 3px; }
-}
-
-@container game-details (min-width: 21rem) and (max-width: 22rem) {
-  .game-specs__credits > div { padding-inline: 14px; }
-}
-
-@container game-details (max-width: 21rem) {
-  .game-specs__credits { grid-template-columns: 1fr; gap: 14px; padding: var(--fact-gap); }
-  .game-specs__credits > div {
-    position: relative;
-    padding-inline: var(--fact-indent) 0;
-  }
-  .game-specs__credits > div + div {
-    border-inline-start: 0;
-    border-block-start: 1px solid var(--g24-secondary);
-    padding-block-start: 14px;
-  }
-  .game-specs__credits svg { position: absolute; inset-inline-start: 0; }
-}
-
 @container game-details (max-width: 30rem) {
   .game-specs__edition {
     display: block;
@@ -519,7 +260,7 @@
   letter-spacing: -.025em;
 }
 
-.game-article__line, .game-article .game-article__play {
+.game-article__line {
   display: flex;
   align-items: center;
   min-height: 40px;
@@ -537,35 +278,6 @@
   fill: none;
 }
 
-.game-article__play::before {
-  content: '';
-  flex: none;
-  width: 20px;
-  height: 20px;
-  background: currentColor;
-  clip-path: polygon(20% 12%, 86% 50%, 20% 88%);
-}
-
-.game-service .game-article__play {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 55px;
-  color: var(--product-ink);
-  text-decoration: none;
-  border-block: 1px solid var(--product-line);
-}
-
-.game-service .game-article__play::before { width: 20px; height: 14px; }
-.game-service .game-article__play::after {
-  content: '';
-  margin-inline: auto 4px;
-  width: 14px;
-  height: 14px;
-  background: currentColor;
-  clip-path: polygon(16% 9%, 91% 9%, 91% 84%, 80% 84%, 80% 28%, 14% 94%, 6% 86%, 72% 20%, 16% 20%);
-}
 .game-article .product-guide__links { justify-content: start; margin: 0; }
 
 /* Each accessory has one link and one focus stop, including the price and the artwork. */
@@ -599,15 +311,19 @@
 .game-accessory__preview {
   display: grid;
   align-items: center;
-  grid-template-columns: clamp(62px, 17vw, 80px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   padding-block: 16px;
   gap: clamp(10px, 2.8vw, 16px);
   color: var(--product-ink);
 }
 
 .game-article__related a {
-  grid-template-columns: clamp(62px, 17vw, 80px) minmax(0, 1fr) 22px;
+  grid-template-columns: minmax(0, 1fr) 22px;
   scroll-margin-block: calc(var(--header-group-height, 96px) + 1rem);
+}
+
+.game-article__related a:has(.game-accessory__art) {
+  grid-template-columns: clamp(62px, 17vw, 80px) minmax(0, 1fr) 22px;
 }
 
 .game-accessory__art {
@@ -624,16 +340,6 @@
   object-fit: contain;
   aspect-ratio: 1;
   border-radius: inherit;
-}
-
-.game-accessory__art svg {
-  width: 62%;
-  height: auto;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linejoin: round;
-  stroke-linecap: round;
 }
 
 .game-accessory__title {
@@ -662,13 +368,11 @@
 .game-article__related a > svg { width: 22px; height: 22px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .game-service .game-article__play::after { transition: transform 160ms ease; }
-  .game-service .game-article__play:hover::after { transform: translate(2px, -2px); }
   .game-article__related a > svg { transition: transform 160ms ease; }
   .game-article__related a:is(:hover, :focus-visible) > svg { transform: translateX(3px); }
 }
 
-.game-article summary {
+.game-article__copy > details > summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -677,51 +381,23 @@
   min-height: 48px;
   padding-block: 13px;
   cursor: pointer;
-  font-weight: 660;
 }
 
-.game-article summary::-webkit-details-marker { display: none; }
-.game-article summary:hover { color: var(--product-accent); }
+.game-article__copy > details > summary::-webkit-details-marker { display: none; }
 .game-article__copy > details > summary svg { width: 22px; height: 22px; }
-.game-article :is(.game-article__faq, .game-article__chapters) details { border-top: 1px solid var(--product-line); }
-.game-article__steps { margin-top: 6px; }
-.game-article__steps > summary { color: var(--product-accent); }
-.game-article :is(.game-article__chapter, .game-article__faq details) > summary::after {
-  content: '';
-  width: 9px;
-  height: 9px;
-  margin-inline: 5px;
-  flex: none;
-  border: solid var(--product-accent);
-  border-width: 0 1.75px 1.75px 0;
-  rotate: 45deg;
-}
-
-.game-article :is(.game-article__chapter, .game-article__faq details)[open] > summary::after { rotate: 225deg; }
-.game-article :is(.game-article__faq, .game-article__chapter, .game-article__chapters) p {
-  margin-block-end: 16px;
-  line-height: 1.65;
-  color: var(--product-muted);
-}
-
-.game-article :is(.game-article__chapters, .game-article__steps) h3 {
-  font-weight: 750;
-  font-size: 1.125rem;
-  margin-bottom: 8px;
-}
-.game-article :is(.game-article__chapters, .game-article__steps) h4 { font-weight: 725; }
-.game-article__chapter > div { padding-bottom: 8px; }
-.game-article__chapter span[dir="ltr"] { display: none; }
-.game-article__steps h3 { line-height: 1.35; }
-.game-article__chapter span[style] { float: right; width: 28%; }
+.game-article__copy > details[open] > summary .horizontal { display: none; }
 
 @media (min-width: 960px) {
-  .game-article:has(> .game-article__side > div:not([hidden])) {
-    grid-template-columns: minmax(0, 53fr) minmax(0, 47fr);
+  .game-article {
+    grid-template-columns: minmax(0, 2fr) minmax(20rem, 1fr);
+    gap: clamp(32px, 4vw, 64px);
   }
-  .game-article:has(> .game-article__side > div:not([hidden])) .game-article__main { padding-inline-end: var(--article-space); }
-  .game-article__side { padding-inline-start: var(--article-space); }
-  .game-article__side > div:first-child { border-top: 0; }
+  .game-article__side {
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-group-height, 96px) + 1rem);
+  }
+  .game-article__side > :first-child { border-top: 0; }
 }
 
 @media (max-width: 600px) {

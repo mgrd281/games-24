@@ -12,7 +12,6 @@
   role="region"
   aria-label="{{ 'product_page.gallery_title' | t | escape }}"
   data-position="{{ 'product_page.gallery_position' | t: index: '[i]', total: '[n]' | escape }}"
-  data-open="{{ 'actions.open_image_in_full_screen' | t | escape }}"
 >
   <div class="gg-track">
     {% for media in images %}

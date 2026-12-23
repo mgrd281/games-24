@@ -33,11 +33,17 @@ Für normalen Text mindestens 4,5 zu 1 Kontrast einhalten, für Bedienelemente m
 - Kollektionen und Produktkarten verwenden neutrale Flächen, vollständige Cover und gut lesbare Preise. Originalbilder, Markenlogos und echte Farbmuster behalten ihre Farben. Nur die SVG-Platzhalter von Shopify in Graustufen darstellen. Farbige Verläufe und großflächige Schatten vermeiden.
 - Im Footer trennen feine Linien Newsletter, Navigation, Service und Rechtliches. Bewegung auf kurze Rückmeldungen an Bedienelementen beschränken und reduzierte Bewegung respektieren.
 
+## Produktbilder und Artikelbeschreibung
+
+- Die Galerie zeigt ausschließlich die unter „Medien“ gespeicherten Shopify-Produktmedien. Bei einer zugeordneten Variantenansicht hat diese Vorrang. Keine Bilder aus dem Beschreibungstext in die Galerie kopieren.
+- „Artikelbeschreibung“ gibt `product.description` direkt aus. Reihenfolge, Bilder, Formatierung, Links und aufklappbare Inhalte im Shopify-Editor pflegen. Beim Variantenwechsel nur die zugehörigen Angaben und Empfehlungen aktualisieren. Produkttexte und Produktfotos gehören nicht in die Theme-Dateien.
+- „Passend dazu“ nutzt das jeweilige Produktbild. Ohne Foto bleibt die Zeile textbasiert. Für das Markenlogo auf der Produktseite dient das Produktmetafeld `custom.brand_logo` (Bilddatei). Ohne Logo erscheint der Anfangsbuchstabe.
+
 ## Links und Tastaturfokus
 
 - Links und als Links gestaltete Schaltflächen im gesamten Shop ohne Unterstreichung darstellen. Das gilt auch bei `:hover` und `:focus-visible`, für verschachtelte Beschriftungen und für neue Komponenten. Keine Unterstreichungen mit Rahmen oder Pseudoelementen nachbilden.
 - Links im Fließtext durch höhere Schriftstärke hervorheben. Beim Überfahren die Textfarbe oder den Hintergrund dezent ändern. Den sichtbaren Fokusrahmen für die Tastatur beibehalten.
-- Bei Änderungen die Links „Offizielle Spielszenen ansehen“, „Artikelbeschreibung“ und „Versionen vergleichen“ sowie die Navigation und den Footer mit Maus und Tabulatortaste prüfen.
+- Bei Änderungen die Links in der Beschreibung, „Artikelbeschreibung“ und „Versionen vergleichen“ sowie die Navigation und den Footer mit Maus und Tabulatortaste prüfen.
 
 ## Lieferzeit auf der Produktseite
 
