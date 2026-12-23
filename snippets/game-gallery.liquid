@@ -3,11 +3,23 @@
   @param {media[]} images - Product images, selected variant first
   @param {string} title - Product title
   @param {string} sizes - Responsive image sizes
+  @param {string} [platform] - Selected console
+  @param {object} [profile] - Game profile fields
 {% enddoc %}
 
 {{ 'game-gallery.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'game-gallery.js' | asset_url }}" type="module"></script>
 
+{% if images.size == 0 %}
+  <game-gallery>
+    <div class="gg-platform">
+      {% render 'game-platform-icon', platform: platform %}
+      <strong>{{ platform | escape }}</strong>
+      <span>{{ profile.title | default: title | escape }}</span>
+      {% if profile.edition != blank %}<small>{{ profile.edition | escape }}</small>{% endif %}
+    </div>
+  </game-gallery>
+{% else %}
 <game-gallery
   role="region"
   aria-label="{{ 'product_page.gallery_title' | t | escape }}"
@@ -68,3 +80,4 @@
     <span class="visually-hidden" role="status"></span>
   </dialog>
 </game-gallery>
+{% endif %}

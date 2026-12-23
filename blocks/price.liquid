@@ -6,8 +6,9 @@
   assign block_settings = block.settings
   assign product_resource = closest.product
   assign selected_variant = product_resource.selected_or_first_available_variant
-  if request.page_type == 'product' and product_resource.id == product.id and block_settings.show_delivery_estimate
-    assign show_delivery = true
+  if request.page_type == 'product' and product_resource.id == product.id
+    assign main_offer = true
+    assign show_delivery = block_settings.show_delivery_estimate
   endif
 -%}
 
@@ -57,6 +58,7 @@
   {{ block.shopify_attributes }}
 >
   {% render 'price',
+    main_offer: main_offer,
     show_delivery: show_delivery,
     confirmed_rates: block_settings.confirmed_shipping_rates,
     show_unit_price: true,

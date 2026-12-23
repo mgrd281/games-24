@@ -4,10 +4,16 @@
   @param {product} [item] - Purchasable storefront product.
 {% enddoc %}
 
-{% if item.featured_image != blank %}
+{% liquid
+  assign artwork = item.featured_image
+  if item.has_only_default_variant and item.selected_or_first_available_variant.featured_image != blank
+    assign artwork = item.selected_or_first_available_variant.featured_image
+  endif
+%}
+{% if artwork != blank %}
   <span class="game-accessory__art" aria-hidden="true">
     {{
-      item.featured_image
+      artwork
       | image_url: width: 240
       | image_tag: widths: '80, 160, 240', sizes: '80px', loading: 'lazy', decoding: 'async', alt: ''
     }}

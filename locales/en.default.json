@@ -15,6 +15,7 @@
     "browse_catalog": "View all products",
     "direct_checkout": "Buy it now",
     "compare": "Compare versions",
+    "compare_platforms": "Compare platforms",
     "inquire": "Ask about availability",
     "inquiry_subject": "Availability of {{ item }}",
     "inquiry_message": "Hello, when will “{{ item }}” be available again? Thank you!",

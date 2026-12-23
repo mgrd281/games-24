@@ -209,7 +209,7 @@
   color: var(--product-muted);
   font: 530 .9375rem/1.5 var(--product-font);
 }
-.game-heading__facts li { display: flex; align-items: center; }
+.game-heading__facts li { display: flex; align-items: center; min-width: 0; overflow-wrap: anywhere; }
 .game-heading__facts li + li::before {
   content: '';
   width: 4px;
@@ -344,12 +344,13 @@
   color: var(--product-muted);
 }
 
-.game-product product-price [ref='priceContainer']:has(.game-delivery) {
+.game-product product-price [ref='priceContainer']:has(.game-delivery, .game-format) {
   flex-basis: 100%;
   min-width: 0;
   row-gap: 2px;
 }
 
+.game-format,
 .game-delivery {
   flex: 0 0 100%;
   min-width: 0;
@@ -359,6 +360,7 @@
   font-variant-numeric: tabular-nums;
 }
 
+.game-format summary,
 .game-delivery summary {
   display: flex;
   align-items: center;
@@ -368,8 +370,20 @@
   cursor: pointer;
 }
 
+.game-format summary:hover,
 .game-delivery summary:hover { color: var(--product-muted); }
-.game-delivery summary svg { flex: none; }
+.game-format summary svg, .game-delivery summary svg { flex: none; }
+.game-format summary::-webkit-details-marker { display: none; }
+.game-format summary svg:last-child { width: 17px; height: 17px; margin-inline-start: auto; }
+.game-format[open] .horizontal { display: none; }
+.game-product .game-format p {
+  margin: 0;
+  padding: 0 16px 10px 28px;
+  color: var(--product-muted);
+  font: 500 .875rem/1.6 var(--product-font);
+}
+.game-format + .game-delivery { border-top: 1px solid var(--product-line); }
+.game-product .game-service:has(.game-service__shipping) { border-top: 1px solid var(--product-line); }
 .game-delivery summary > span:first-of-type { margin-inline-end: auto; }
 .game-delivery summary > svg:last-child { width: 18px; height: 18px; }
 .game-delivery[open] summary > svg:last-child { transform: rotate(180deg); }
@@ -386,8 +400,8 @@
 .game-product .product-details product-price:has(.game-delivery) { padding-block-end: 6px; }
 
 @media (width < 400px), (750px <= width < 865px) {
-  .game-delivery { font-size: .8125rem; }
-  .game-delivery summary { gap: 6px; }
+  .game-format, .game-delivery { font-size: .8125rem; }
+  .game-format summary, .game-delivery summary { gap: 6px; }
   .game-delivery__info { padding-inline-start: 25px; }
 }
 
@@ -645,8 +659,7 @@
   display: none;
 }
 
-.game-service [data-service-variant],
-.game-service__delivery {
+.game-service [data-service-variant] {
   grid-column: 1 / -1;
 }
 
@@ -670,11 +683,6 @@
   background: var(--g24-strong);
 }
 
-.game-service__delivery {
-  border-block: 1px solid var(--product-line);
-}
-
-.game-service__delivery summary,
 .game-service__shipping {
   display: flex;
   gap: 12px;
@@ -684,20 +692,6 @@
   font: inherit;
 }
 
-.game-service__delivery summary {
-  list-style: none;
-  cursor: pointer;
-}
-
-.game-service__delivery summary::-webkit-details-marker { display: none; }
-.game-service__delivery summary svg:last-child { width: 17px; height: 17px; margin-inline-start: auto; }
-.game-service__delivery[open] .horizontal { display: none; }
-.game-product .game-service__delivery p {
-  margin: 0;
-  padding: 0 20px 16px 32px;
-  color: var(--product-muted);
-  font: 500 .9rem/1.6 var(--product-font);
-}
 .game-service svg { flex: none; }
 .game-service__shipping { color: var(--product-muted); padding-inline-end: 8px; }
 .game-service__shipping a { color: var(--product-ink); font-weight: 650; }
@@ -913,12 +907,17 @@
 
 @media (max-width: 749px) {
   .product-navigation { padding: 0; }
+  .game-product .product-details > .group-block > .group-block-content { gap: 12px; }
   .game-product .variant-option--buttons .variant-option__button-label:not(.variant-option__button-label--has-swatch) { min-height: 50px; }
   .game-product .game-inquiry { margin-block-end: 14px; }
-  .game-service__delivery summary, .game-service__shipping { min-height: 50px; gap: 9px; }
+  .game-service__shipping { min-height: 50px; gap: 9px; }
 }
 
 @media (max-width: 340px) {
+  .game-product .product-details > .group-block > .group-block-content { gap: 9px; }
+  .game-product .product-details .buy-buttons-block { --buy-button-preferred-width: 136px; }
+  .game-product .product-details .add-to-cart-button .add-to-cart-icon { display: none; }
+  .game-product .product-details .add-to-cart-button { padding-inline: 5px; font-size: .875rem; }
   .game-service__shipping, .game-product .product-information .game-service .product-guide__jump { grid-column: 1 / -1; justify-self: start; }
   .game-service__shipping { padding-block: 8px 0; min-height: 38px; }
 }

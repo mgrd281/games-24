@@ -1,7 +1,6 @@
 import { Component } from '@theme/component';
 import { ThemeEvents, QuantitySelectorUpdateEvent } from '@theme/events';
 import { morph } from '@theme/morph';
-import { onAnimationEnd } from '@theme/utilities';
 import { StandardEvents, ProductSelectEvent, CartLinesUpdateEvent, CartErrorEvent } from '@shopify/events';
 
 /**
@@ -30,7 +29,8 @@ import { StandardEvents, ProductSelectEvent, CartLinesUpdateEvent, CartErrorEven
  * @property {HTMLButtonElement} addToCartButton - Sticky bar's button
  * @property {HTMLElement} quantityDisplay - Quantity display container
  * @property {HTMLElement} quantityNumber - Quantity number element
- * @property {HTMLImageElement} productImage - Product image element
+ * @property {HTMLElement} [feedback] - Sticky error text
+ * @property {HTMLImageElement} [productImage] - Product image element
  */
 
 /**
@@ -50,6 +50,9 @@ class StickyAddToCartComponent extends Component {
 
   /** @type {number | undefined} */
   #resetTimeout;
+
+  // A selection change invalidates visual feedback for the previous variant.
+  #revision = 0;
 
   /** @type {boolean} */
   #isStuck = false;
@@ -81,8 +84,9 @@ class StickyAddToCartComponent extends Component {
     const target = this.closest('.shopify-section');
     target?.addEventListener(StandardEvents.productSelect, this.#handleProductSelect, { signal });
 
-    document.addEventListener(StandardEvents.cartLinesUpdate, this.#handleCartAddComplete, { signal });
-    document.addEventListener(StandardEvents.cartError, this.#handleCartAddComplete, { signal });
+    const form = this.#getProductForm();
+    form?.addEventListener(StandardEvents.cartLinesUpdate, this.#onAdd, { signal });
+    form?.addEventListener(StandardEvents.cartError, this.#onAddError, { signal });
     document.addEventListener(ThemeEvents.quantitySelectorUpdate, this.#handleQuantityUpdate, { signal });
 
     this.#getInitialQuantity();
@@ -102,6 +106,7 @@ class StickyAddToCartComponent extends Component {
     this.#buyButtonsIntersectionObserver?.disconnect();
     this.#mainBottomObserver?.disconnect();
     this.#abortController.abort();
+    clearTimeout(this.#resetTimeout);
     if (this.#animationTimeout) {
       clearTimeout(this.#animationTimeout);
     }
@@ -145,25 +150,65 @@ class StickyAddToCartComponent extends Component {
     this.#targetAddToCartButton = productForm.querySelector('[ref="addToCartButton"]');
   }
 
-  // Public action handlers
-  /**
-   * Handles the add to cart button click in the sticky bar
-   */
-  handleAddToCartClick = async () => {
-    if (!this.#targetAddToCartButton) return;
-    this.#targetAddToCartButton.dataset.puppet = 'true';
-    this.#targetAddToCartButton.click();
-    const cartIcon = document.querySelector('.header-actions__cart-icon');
+  handleAddToCartClick = () => {
+    const target = this.#targetAddToCartButton;
+    if (!target || target.disabled || target.hasAttribute('aria-busy')) return;
 
-    if (this.refs.addToCartButton.dataset.added !== 'true') {
-      this.refs.addToCartButton.dataset.added = 'true';
+    // Native validation and the product form still own the request. The marker
+    // identifies its synchronous submit only, never a later click or cart event.
+    this.#resetFeedback();
+    target.dataset.puppet = 'true';
+    try {
+      target.click();
+    } finally {
+      delete target.dataset.puppet;
     }
+  };
 
-    if (!cartIcon || !this.refs.addToCartButton || !this.refs.productImage) return;
-    if (this.#resetTimeout) clearTimeout(this.#resetTimeout);
+  #resetFeedback() {
+    clearTimeout(this.#resetTimeout);
+    this.refs.addToCartButton.removeAttribute('data-added');
+    if (this.refs.feedback) this.refs.feedback.textContent = '';
+  }
+
+  /** @param {CartLinesUpdateEvent} event */
+  #onAdd = async (event) => {
+    if (event.target !== event.currentTarget || event.action !== 'add') return;
+    this.#resetFeedback();
+    if (this.#targetAddToCartButton?.dataset.puppet !== 'true') return;
+
+    const revision = this.#revision;
+    const button = this.refs.addToCartButton;
+    button.setAttribute('aria-busy', 'true');
+    try {
+      const { detail } = await event.promise;
+      if (detail?.didError !== false || !this.isConnected || revision !== this.#revision) return;
+      this.#showSuccess();
+    } catch {
+      // The form dispatches cartError with the localized message on failure.
+    } finally {
+      button.removeAttribute('aria-busy');
+    }
+  };
+
+  /** @param {CartErrorEvent} event */
+  #onAddError = (event) => {
+    if (event.target !== event.currentTarget) return;
+    const button = this.refs.addToCartButton;
+    if (this.#targetAddToCartButton?.dataset.puppet !== 'true' && !button.hasAttribute('aria-busy')) return;
+    this.#resetFeedback();
+    if (this.refs.feedback) this.refs.feedback.textContent = event.error || Theme.translations.add_to_cart_error;
+    this.#resetTimeout = setTimeout(() => this.#resetFeedback(), 10000);
+  };
+
+  #showSuccess() {
+    this.refs.addToCartButton.dataset.added = 'true';
+    // Success always expires, even without a variant image, cart icon or motion.
+    this.#resetTimeout = setTimeout(() => this.#resetFeedback(), 1400);
+    const cartIcon = document.querySelector('.header-actions__cart-icon');
+    if (!cartIcon || !this.refs.productImage || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const flyToCartElement = /** @type {FlyToCart} */ (document.createElement('fly-to-cart'));
-    const sourceStyles = getComputedStyle(this.refs.productImage);
 
     flyToCartElement.classList.add('fly-to-cart--sticky');
     flyToCartElement.style.setProperty('background-image', `url(${this.refs.productImage.src})`);
@@ -172,12 +217,7 @@ class StickyAddToCartComponent extends Component {
     flyToCartElement.destination = cartIcon;
 
     document.body.appendChild(flyToCartElement);
-
-    await onAnimationEnd([this.refs.addToCartButton, flyToCartElement]);
-    this.#resetTimeout = setTimeout(() => {
-      this.refs.addToCartButton.removeAttribute('data-added');
-    }, 800);
-  };
+  }
 
   /**
    * Handles product select events (variant selected and updated)
@@ -186,6 +226,11 @@ class StickyAddToCartComponent extends Component {
   #handleProductSelect = (event) => {
     if (!(event.target instanceof Element) || event.target.closest('product-card')) return;
 
+    const revision = ++this.#revision;
+    this.#resetFeedback();
+    // Do not submit a stale variant while the section is being replaced.
+    this.refs.addToCartButton.disabled = true;
+    this.refs.addToCartButton.removeAttribute('aria-busy');
     // Update variant ID from the event detail (variant:selected part)
     const { optionValueId } = event.detail ?? {};
     if (optionValueId) {
@@ -195,7 +240,7 @@ class StickyAddToCartComponent extends Component {
     // Wait for the promise to resolve with variant update data
     event.promise
       .then(({ detail }) => {
-        if (!detail?.html) return;
+        if (!detail?.html || revision !== this.#revision) return;
 
         const { html, productId, resource: variant } = detail;
 
@@ -238,6 +283,11 @@ class StickyAddToCartComponent extends Component {
       })
       .catch((error) => {
         if (error?.name !== 'AbortError') console.warn('[sticky-add-to-cart] Event promise rejected:', error);
+      })
+      .finally(() => {
+        if (this.isConnected && revision === this.#revision) {
+          this.refs.addToCartButton.disabled = this.dataset.variantAvailable !== 'true';
+        }
       });
   };
 
@@ -257,27 +307,6 @@ class StickyAddToCartComponent extends Component {
       .join(' / ');
     if (!selectedOptions) return;
     variantTitleElement.textContent = selectedOptions;
-  };
-
-  /**
-   * Handles cart add complete (success or error) - resets puppet flag
-   * @param {CartLinesUpdateEvent | CartErrorEvent} event - The cart event
-   */
-  #handleCartAddComplete = (event) => {
-    // Reset the puppet flag only after the cart operation's promise settles,
-    // not when the event is first dispatched (before the HTTP request completes).
-    const resetPuppet = () => {
-      if (this.#targetAddToCartButton) {
-        this.#targetAddToCartButton.dataset.puppet = 'false';
-      }
-    };
-
-    // CartLinesUpdateEvent has a promise; CartErrorEvent does not (error already happened).
-    if ('promise' in event && event.promise instanceof Promise) {
-      event.promise.finally(resetPuppet);
-    } else {
-      resetPuppet();
-    }
   };
 
   /**

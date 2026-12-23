@@ -122,6 +122,7 @@
               "type": "price",
               "settings": {
                 "show_delivery_estimate": true,
+                "confirmed_shipping_rates": true,
                 "show_sale_price_first": true,
                 "show_installments": true,
                 "show_tax_info": true,

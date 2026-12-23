@@ -178,6 +178,8 @@
           </span>
         </span>
       </button>
+      {% comment %}The product form announces errors through its existing live region.{% endcomment %}
+      <p class="sticky-add-to-cart__feedback" ref="feedback" aria-hidden="true"></p>
     </div>
   </sticky-add-to-cart>
 
@@ -318,6 +320,23 @@
 
   .sticky-add-to-cart__price {
     font-weight: var(--font-weight-semibold);
+  }
+
+  .sticky-add-to-cart__feedback:not(:empty) {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 100%;
+    margin: 0;
+    padding: 12px 16px;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .sticky-add-to-cart__feedback:empty {
+    display: none;
   }
 
   .sticky-add-to-cart__button {
