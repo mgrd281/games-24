@@ -1,5 +1,6 @@
 /* One uncropped image at a time. The native scrolling track also works without JS. */
 game-gallery {
+  --gg-image-background: #f4f4f5;
   --gg-height: clamp(350px, min(46vw, 62svh), 520px);
   --gg-rail: clamp(48px, 13.33%, 86px);
   --gg-gap: clamp(12px, 1.67vw, 24px);
@@ -11,6 +12,8 @@ game-gallery {
 
 .gg-track {
   display: flex;
+  background-color: var(--gg-image-background);
+  border-radius: 4px;
   height: var(--gg-height);
   min-width: 0;
   overflow: auto hidden;
@@ -22,6 +25,8 @@ game-gallery {
 .gg-slide {
   flex: 0 0 100%;
   display: grid;
+  grid-template: 90% / 90%;
+  place-content: center;
   min-width: 0;
   height: 100%;
   scroll-snap-align: start;
@@ -75,6 +80,7 @@ game-gallery :is(button, a):focus-visible {
 
 .gg-nav button {
   position: relative;
+  background-color: var(--gg-image-background);
   flex: none;
   min-height: 32px;
   border-radius: 3px;
@@ -159,12 +165,13 @@ html:has(.gg-viewer[open]) .page-wrapper { overflow: hidden; }
   width: 84px;
   background: white;
 }
-.gg-viewer .gg-nav button { background: #f4f4f5; border-radius: 4px; }
+.gg-viewer .gg-nav button { border-radius: 4px; }
 .gg-viewer .gg-nav button::after { border-width: 1px; }
 .gg-viewer .gg-nav img { max-height: 110px; object-fit: contain; }
 
 .gg-viewer .gg-canvas {
   position: absolute;
+  background-color: var(--gg-image-background);
   inset: 0;
   display: block;
   width: 100%;
