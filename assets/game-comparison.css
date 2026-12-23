@@ -1,10 +1,10 @@
 .game-comparison {
   display: block;
   min-width: 0;
-  padding-block: clamp(36px, 5vw, 66px);
+  padding-block: clamp(28px, 3.5vw, 48px);
   color: var(--product-ink);
-  font: 550 1rem/1.5 var(--product-font);
-  scroll-margin-block-start: var(--header-group-height, 100px);
+  font: 550 .9375rem/1.5 var(--product-font);
+  scroll-margin-block-start: calc(var(--header-group-height, 100px) + 1rem);
 }
 
 .game-comparison__intro {
@@ -12,16 +12,17 @@
   align-items: center;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 12px 24px;
-  margin-block-end: clamp(16px, 3vw, 38px);
+  gap: 4px 20px;
+  margin-block-end: clamp(12px, 2vw, 24px);
 }
 
 .game-comparison__intro h2 {
   margin: 0;
   color: inherit;
-  font: 750 clamp(1.75rem, 3.5vw, 3rem)/1.12 var(--product-font);
-  letter-spacing: -0.045em;
+  font: 780 clamp(1.375rem, 2.2vw, 1.875rem)/1.22 var(--product-font);
+  letter-spacing: -.035em;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .game-comparison__filter:not([hidden]) {
@@ -29,18 +30,20 @@
   align-items: center;
   gap: 10px;
   min-height: 44px;
-  font-size: 0.9375rem;
+  font-size: .875rem;
+  font-weight: 650;
   cursor: pointer;
 }
 
 .game-comparison__filter input[type='checkbox'] {
   flex: none;
-  width: 40px;
-  height: 24px;
+  width: 38px;
+  height: 22px;
   margin: 0;
   border: 0;
   border-radius: 20px;
   background: var(--g24-control);
+  transition: none;
 }
 
 .game-comparison__filter input[type='checkbox']:checked {
@@ -51,8 +54,8 @@
   content: '';
   position: absolute;
   inset: 3px auto auto 3px;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: white;
   mask: none;
@@ -66,12 +69,13 @@
 .game-comparison__scroll {
   position: relative;
   overflow-x: auto;
-  padding-block-end: 4px;
+  overscroll-behavior-inline: contain;
 }
 
 .game-comparison table {
   width: 100%;
   table-layout: fixed;
+  border-collapse: separate;
   border-spacing: 0;
   color: inherit;
   font: inherit;
@@ -87,9 +91,17 @@
 }
 
 .game-comparison :is(th, td) {
-  padding: clamp(14px, 1.65vw, 22px) 12px;
+  padding: clamp(12px, 1.2vw, 16px) 16px;
   text-align: center;
   overflow-wrap: anywhere;
+}
+
+.game-comparison [data-current] {
+  background-color: var(--product-soft);
+}
+
+.game-comparison tfoot [data-current] {
+  border-radius: 0 0 4px 4px;
 }
 
 .game-comparison tbody :is(th, td) {
@@ -101,18 +113,38 @@
   width: 24%;
   padding-inline-start: 0;
   color: var(--product-muted);
-  font-size: 0.9375rem;
-  font-weight: 500;
+  font-size: .875rem;
+  font-weight: 600;
   text-align: start;
 }
 
 .game-comparison th[scope='col'] {
-  vertical-align: bottom;
-  padding-block: 0 clamp(20px, 2.75vw, 36px);
-  font-size: clamp(1.0625rem, 2.15vw, 1.875rem);
-  font-weight: 740;
+  vertical-align: middle;
+  padding-block: 20px;
+  border-block-start: 2px solid transparent;
+  font-size: clamp(1.0625rem, 1.55vw, 1.375rem);
+  font-weight: 760;
   line-height: 1.2;
-  letter-spacing: -0.035em;
+  letter-spacing: -.025em;
+}
+
+.game-comparison th[data-current] {
+  border-radius: 4px 4px 0 0;
+  border-block-start-color: var(--product-ink);
+}
+
+.game-comparison__version {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.game-comparison__version svg {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  fill: currentColor;
 }
 
 .game-comparison bdi {
@@ -121,7 +153,7 @@
 }
 
 .game-comparison tfoot td {
-  padding-block-end: 0;
+  padding-block: 8px 20px;
 }
 
 .game-comparison .game-comparison__link {
@@ -129,23 +161,21 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 46px;
-  padding: 8px clamp(8px, 2vw, 26px);
-  border-radius: 30px;
+  width: min(100%, 14rem);
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid var(--product-ink);
+  border-radius: 4px;
   color: var(--product-accent);
-  background: var(--product-soft);
-  font-size: 0.9375rem;
+  background: var(--g24-paper);
+  font-size: .875rem;
   font-weight: 700;
   text-decoration: none;
 }
 
-.game-comparison .game-comparison__link:is(:hover, :focus-visible) {
-  color: white;
-  background: var(--product-accent);
-}
-
+.game-comparison .game-comparison__link:is(:hover, :focus-visible),
 .game-comparison .game-comparison__link[aria-current='true'] {
-  color: white;
+  color: var(--g24-paper);
   background: var(--product-accent);
 }
 
@@ -181,23 +211,38 @@
   display: block;
   width: 100%;
   min-height: 46px;
-  margin-block-end: 12px;
   padding: 8px;
   border: 1px solid var(--product-muted);
-  border-radius: 8px;
-  background: white;
+  border-radius: 4px;
+  background: var(--g24-paper);
   color: inherit;
   font: inherit;
 }
 
-.game-comparison :is(input, select):focus-visible {
-  outline: 3px solid var(--product-accent);
+.game-comparison :is(input, select, a):focus-visible {
+  outline: 2px solid var(--product-accent);
   outline-offset: 3px;
 }
 
 @media (width < 700px) {
   .game-comparison {
     font-size: 0.875rem;
+  }
+
+  .game-comparison th[scope='col'] {
+    font-size: 1rem;
+    padding-block: 14px;
+  }
+
+  .game-comparison__version {
+    flex-direction: column;
+    gap: 6px;
+    text-wrap: balance;
+  }
+
+  .game-comparison__version svg {
+    width: 24px;
+    height: 24px;
   }
 
   .game-comparison .game-comparison__key {
@@ -219,9 +264,9 @@
 
   .game-comparison tbody .game-comparison__key span {
     position: absolute;
-    inset: 12px 0 auto;
+    inset: .6rem 0 auto;
     text-align: center;
-    font-size: 0.8125rem;
+    font-size: .8125rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -229,16 +274,25 @@
 
   .game-comparison :is(td, th) {
     padding-inline: 8px;
-    hyphens: auto;
+  }
+
+  .game-comparison__pair select {
+    font-size: 1rem;
   }
 
   .game-comparison tbody td {
-    padding-block-start: 2.375rem;
+    padding-block-start: 2.25rem;
     vertical-align: top;
+    hyphens: auto;
   }
 
   .game-comparison .game-comparison__link {
-    font-size: 0.875rem;
+    padding-inline: 4px;
+    font-size: clamp(.8125rem, 3.6vw, .875rem);
+  }
+
+  .game-comparison tfoot td {
+    padding-block: 4px 12px;
   }
 }
 

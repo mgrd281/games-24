@@ -18,7 +18,7 @@
 }
 
 .game-article :is(h2, .product-guide__heading) {
-  font-weight: 780;
+  font-weight: 760;
   font-size: clamp(1.375rem, 1.85vw, 1.65rem);
   line-height: 1.25;
   letter-spacing: -.035em;
@@ -60,18 +60,17 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 64px;
+  width: 56px;
   aspect-ratio: 1;
-  border: 1px solid var(--product-line);
-  background: #fff;
-  border-radius: 50%;
+  background: var(--product-soft);
+  border-radius: var(--product-radius);
   font: 800 1.4rem/1 var(--product-font);
 }
 
 .game-article__logo img {
   display: block;
-  width: 42px;
-  height: 42px;
+  width: 34px;
+  height: 34px;
   object-fit: contain;
 }
 
@@ -139,17 +138,105 @@
 .game-article__gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-block-start: 1px solid var(--product-line);
   margin-block-start: var(--article-space);
-  padding-block-start: var(--article-space);
-  gap: clamp(8px, 1vw, 16px);
+  gap: 8px;
 }
 
-.game-article__gallery > div {
+.game-product .game-article__gallery button {
+  position: relative;
   aspect-ratio: 16/9;
-  background-size: cover;
-  background-position: right center;
-  border-radius: 6px;
+  width: 100%;
+  padding: 0;
+  overflow: clip;
+  border-radius: var(--product-radius);
+  background: var(--product-soft);
+  cursor: zoom-in;
+}
+
+.game-article__gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+.game-article__gallery svg {
+  position: absolute;
+  inset: auto 8px 8px auto;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  color: #fff;
+  background: #0008;
+  border-radius: 50%;
+}
+
+.game-product .game-scene-viewer {
+  position: fixed;
+  inset: 0;
+  width: min(94vw, 78rem);
+  max-width: none;
+  max-height: 94dvh;
+  background: #000;
+  color: #fff;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  margin: auto;
+  padding: 0;
+  border-radius: var(--product-radius);
+}
+.game-scene-viewer::backdrop { background: rgb(0 0 0 / 82%); }
+.game-scene-viewer > img {
+  width: 100%;
+  height: auto;
+  max-height: calc(94dvh - 60px);
+  object-fit: contain;
+}
+.game-scene-viewer > div {
+  padding: 6px;
+  display: flex;
+  gap: 8px;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  font: 590 .875rem/1.5 var(--product-font);
+}
+.game-product .game-scene-viewer button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: inherit;
+}
+.game-product .game-scene-viewer button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.game-product .game-scene-viewer button:hover { background: #333; }
+.game-scene-viewer button svg { width: 23px; height: 23px; }
+.game-scene-viewer [data-step="-1"] svg { rotate: 180deg; }
+.game-scene-viewer [data-close] { position: absolute; inset-inline-end: 6px; }
+html:has(.game-scene-viewer[open]), html:has(.game-scene-viewer[open]) .page-wrapper { overflow: hidden; }
+
+@media (min-width: 1000px) {
+  .game-product .product-information__media:has(> .game-article__gallery) .media-gallery--carousel slideshow-slide.product-media-container--image {
+    max-height: clamp(390px, min(34vw, 52svh), 508px);
+  }
+  .game-product .product-information__media:has(> .game-article__gallery) slideshow-slide.product-media-container--image .product-media__image {
+    padding: 30px 28px 44px;
+  }
+  .product-information__media:has(> .game-article__gallery) .product-gallery-note {
+    position: relative;
+    z-index: 1;
+    margin-block-start: -36px;
+    padding: 6px 6px 12px;
+    pointer-events: none;
+  }
+  .product-information__media > .game-article__gallery { margin-block-start: 8px; }
+  .product-information__media > .game-article__gallery button { aspect-ratio: 2.15; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .game-article__gallery img { transition: transform 280ms ease; }
+  .game-article__gallery button:hover img { transform: scale(1.035); }
 }
 
 .game-article__details, .game-article__side > div {
@@ -167,7 +254,7 @@
 .game-specs {
   --specs-inset: clamp(18px, 4cqi, 30px);
   padding: var(--specs-inset);
-  border-radius: 18px;
+  border-radius: var(--product-radius);
   background: var(--product-soft);
   color: var(--product-ink);
 }
@@ -351,7 +438,7 @@
   padding-block: var(--fact-gap);
   background: var(--product-ink);
   color: var(--g24-paper);
-  border-radius: 18px;
+  border-radius: var(--product-radius);
 }
 
 .game-specs__credits > div {
@@ -500,6 +587,27 @@
   clip-path: polygon(20% 12%, 86% 50%, 20% 88%);
 }
 
+.game-service .game-article__play {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 55px;
+  color: var(--product-ink);
+  text-decoration: none;
+  border-block: 1px solid var(--product-line);
+}
+
+.game-service .game-article__play:hover { text-decoration: underline; text-underline-offset: .2em; }
+.game-service .game-article__play::before { width: 20px; height: 14px; }
+.game-service .game-article__play::after {
+  content: '';
+  margin-inline: auto 4px;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  clip-path: polygon(16% 9%, 91% 9%, 91% 84%, 80% 84%, 80% 28%, 14% 94%, 6% 86%, 72% 20%, 16% 20%);
+}
 .game-article .product-guide__links { justify-content: start; margin: 0; }
 
 /* Each accessory has one link and one focus stop, including the price and the artwork. */
@@ -549,7 +657,7 @@
   aspect-ratio: 1;
   place-items: center;
   background: var(--product-soft);
-  border-radius: 14px;
+  border-radius: var(--product-radius);
 }
 
 .game-accessory__art img {
@@ -655,13 +763,10 @@
 
 @media (min-width: 960px) {
   .game-article:has(> .game-article__side > div:not([hidden])) {
-    grid-template-columns: minmax(0, 59fr) minmax(0, 41fr);
+    grid-template-columns: minmax(0, 53fr) minmax(0, 47fr);
   }
   .game-article:has(> .game-article__side > div:not([hidden])) .game-article__main { padding-inline-end: var(--article-space); }
-  .game-article__side {
-    padding-inline-start: var(--article-space);
-    border-inline-start: 1px solid var(--product-line);
-  }
+  .game-article__side { padding-inline-start: var(--article-space); }
   .game-article__side > div:first-child { border-top: 0; }
 }
 

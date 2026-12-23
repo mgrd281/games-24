@@ -26,6 +26,8 @@ class GameComparison extends HTMLElement {
   }
 
   disconnectedCallback() {
+    this.removeEventListener('change', this.#update);
+    this.removeEventListener('click', this.#choose);
     this.#picker?.removeEventListener(StandardEvents.productSelect, this.#syncVariant);
   }
 
@@ -34,9 +36,23 @@ class GameComparison extends HTMLElement {
     event.promise.then(({ detail }) => {
       if (!this.isConnected) return;
       const selected = String(detail?.resource?.id);
-      for (const link of this.querySelectorAll('tfoot a')) {
-        if (link.closest('td').dataset.version === selected) link.setAttribute('aria-current', 'true');
+      for (const cell of this.querySelectorAll('[data-version]')) {
+        const current = cell.dataset.version === selected;
+        cell.toggleAttribute('data-current', current);
+        const link = cell.querySelector('.game-comparison__link');
+        if (!link) continue;
+        if (current) link.setAttribute('aria-current', 'true');
         else link.removeAttribute('aria-current');
+      }
+
+      const pair = this.querySelector('.game-comparison__pair');
+      if (pair) {
+        pair.dataset.selected = selected;
+        const [first, second] = pair.querySelectorAll('select');
+        if (selected !== first.value && selected !== second.value && first.querySelector(`option[value="${selected}"]`)) {
+          first.value = selected;
+          this.#update();
+        }
       }
     }).catch((error) => {
       if (error.name !== 'AbortError') console.warn(error);

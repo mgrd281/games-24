@@ -9,6 +9,15 @@
  */
 {
   "product_page": {
+    "compare": "Compare versions",
+    "inquire": "Ask about availability",
+    "inquiry_subject": "Availability of {{ item }}",
+    "inquiry_message": "Hello, when will “{{ item }}” be available again? Thank you!",
+    "shared_cover": "The cover may vary by platform.",
+    "postal": "Postal delivery",
+    "format_explanation": "Your download code arrives by post inside the game box. No disc drive is required. We do not send the code by email.",
+    "visual_open": "Enlarge game scene {{ number }}",
+    "visual_label": "Game scene {{ number }}",
     "breadcrumbs": "Breadcrumbs",
     "share": "Share",
     "copy_link": "Copy link",

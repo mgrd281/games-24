@@ -1,0 +1,61 @@
+{% doc %}
+  Variant-specific contact and fulfillment options on the product page.
+  @param {product} item - Current product.
+  @param {string} section_id - Parent product section.
+{% enddoc %}
+
+{%- liquid
+  assign variant = item.selected_or_first_available_variant
+  assign boxed_code = item.metafields.custom.code_in_box.value
+  assign shipping = shop.shipping_policy
+-%}
+<product-service class="game-service" id="Service-{{ section_id }}">
+  <div data-service-variant>
+    {%- if variant and variant.available == false and shop.email != blank -%}
+      {%- liquid
+        assign label = item.metafields.custom.game_profile.value.title | default: item.title
+        unless item.has_only_default_variant
+          assign label = label | append: ' – ' | append: variant.title
+        endunless
+        assign subject = 'product_page.inquiry_subject' | t: item: label | url_encode | replace: '+', '%20'
+        assign message = 'product_page.inquiry_message' | t: item: label | url_encode | replace: '+', '%20'
+      -%}
+      <a class="game-inquiry" href="mailto:{{ shop.email | escape }}?subject={{ subject }}&amp;body={{ message }}">
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+          <rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/>
+        </svg>
+        {{ 'product_page.inquire' | t | escape }}
+      </a>
+    {%- endif -%}
+  </div>
+  {%- if boxed_code == true -%}
+    <details class="game-service__delivery">
+      <summary>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+          <path d="M21 7v10l-9 5-9-5V7l9-5 9 5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/>
+        </svg>
+        <span>{{ 'product_page.code_in_box' | t | escape }}</span>
+        {{ 'icon-plus.svg' | inline_asset_content }}
+      </summary>
+      <p>{{ 'product_page.format_explanation' | t | escape }}</p>
+    </details>
+  {%- endif -%}
+  {%- if shipping.body != blank or boxed_code == true -%}
+    <div class="game-service__shipping">
+      <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 16H2V5h13v11H8m7-8h4l3 4v4h-1m-5 0h-1m1-4h6"/><circle cx="5.6" cy="16.8" r="2.3"/><circle cx="18.6" cy="16.8" r="2.3"/>
+      </svg>
+      {% if shipping.body != blank %}
+        <a href="{{ shipping.url | escape }}">{{ shipping.title | escape }}</a>
+      {% else %}
+        <span>{{ 'product_page.postal' | t | escape }}</span>
+      {% endif %}
+    </div>
+  {%- endif -%}
+  {%- if item.description != blank -%}
+    <a class="product-guide__jump" href="#ProductDescription-{{ section_id }}">
+      {{ 'product_page.description' | t | escape }}
+      {{ 'icon-arrow.svg' | inline_asset_content }}
+    </a>
+  {%- endif -%}
+</product-service>
