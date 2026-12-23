@@ -706,9 +706,7 @@
 }
 .game-article :is(.game-article__chapters, .game-article__steps) h4 { font-weight: 725; }
 .game-article__chapter > div { padding-bottom: 8px; }
-.game-article__chapter span[dir="ltr"] { display: none; }
 .game-article__steps h3 { line-height: 1.35; }
-.game-article__chapter span[style] { float: right; width: 28%; }
 
 @media (min-width: 960px) {
   .game-article {
