@@ -39,9 +39,20 @@
     "inquire": "Verfügbarkeit anfragen",
     "inquiry_subject": "Verfügbarkeit von {{ item }}",
     "inquiry_message": "Hallo, wann ist „{{ item }}“ wieder verfügbar? Vielen Dank!",
-    "postal": "Versand per Post",
+    "service": {
+      "title": "Zahlung & Rückgabe",
+      "payments": "Zahlungsarten",
+      "checkout": "Welche Zahlungsarten für deine Bestellung verfügbar sind, siehst du an der Kasse.",
+      "returns": "Rückgabe & Gewährleistung",
+      "return_link": "Widerruf und Rückgabe",
+      "warranty_link": "Reklamation und Gewährleistung",
+      "warranty": "Bei Mängeln gelten die gesetzlichen Gewährleistungsrechte.",
+      "contact": "Frage zur Rückgabe stellen",
+      "shipping_link": "Versandbedingungen"
+    },
     "delivery": {
       "estimate": "Lieferung in {{ days }} Werktagen",
+      "range": "Lieferung ca. {{ dates }}",
       "cost": "Versandkosten",
       "order_fee": "Paketversand für {{ price }} pro Bestellung",
       "start": "Die Lieferzeit beginnt am ersten Werktag nach deiner Bestellung, bei Vorkasse nach deinem Überweisungsauftrag.",
@@ -52,7 +63,7 @@
       "preorder": "Vorbestellung · Versandtermin noch offen",
       "pending": "Das Erscheinungsdatum ist kein bestätigter Liefertermin."
     },
-    "format_explanation": "Du erhältst den Downloadcode per Post in der Spielebox. Du brauchst kein Disc-Laufwerk. Den Code versenden wir nicht per E-Mail.",
+    "format_explanation": "Der Code kommt per Post in der Spielebox. Zum Einlösen brauchst du ein Konto für die gewählte Plattform und eine Internetverbindung. Du erhältst keine E-Mail mit dem Code.",
     "gallery_title": "Produktbilder",
     "gallery_position": "Bild {{ index }} von {{ total }}",
     "gallery_up": "Vorschaubilder nach oben scrollen",
@@ -69,7 +80,7 @@
     "discount": "{{ percent }} % sparen",
     "description": "Artikelbeschreibung",
     "jump_to_description": "Zur Artikelbeschreibung",
-    "code_in_box": "Downloadcode per Post · Keine Disc",
+    "code_in_box": "Downloadcode in der Box · Keine Disc",
     "variant_load_failed": "Auswahl konnte nicht geladen werden.",
     "variant_retry": "Erneut versuchen",
     "related": "Das könnte dir auch gefallen"

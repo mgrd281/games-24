@@ -40,7 +40,10 @@ Für normalen Text mindestens 4,5 zu 1 Kontrast einhalten, für Bedienelemente m
 - Die vollständige „Artikelbeschreibung“ einschließlich Stichpunkten, Geschichte, Spieldetails und Fragen im Shopify-Feld „Beschreibung“ pflegen. Das Theme übernimmt `product.description` direkt. Eigene Absätze und Bilder bleiben im Text.
 - Bei Spielen mit `custom.game_profile` die Klassen der Abschnitte im HTML-Editor beibehalten. Das Theme verschiebt `.game-article__extra` mit der Überschrift `h3` in den aufklappbaren Bereich. Es ordnet `.game-article__steps`, `.game-article__faq` und `.game-article__play` den passenden Bereichen zu. Ohne diese Struktur oder ohne JavaScript ist die Beschreibung in der Reihenfolge des Editors lesbar.
 - Beim Variantenwechsel nur die zugehörigen Angaben und Empfehlungen aktualisieren. Produkttexte und Produktfotos gehören nicht in die Theme-Dateien.
-- „Passend dazu“ nutzt das jeweilige Produktbild. Ohne Foto bleibt die Zeile textbasiert. Als Markenlogo zuerst `custom.brand_logo` des Produkts, dann das gleichnamige Feld der passenden Markenkollektion verwenden. Das vorhandene Rockstar-Logo teilen sich Marken- und Produktseite. Ohne passendes Logo nur den Namen zeigen.
+- „Passend dazu“ steht vor der Artikelbeschreibung. Im Shop erscheinen nur zur aktuellen Plattform passende, verfügbare Produkte mit positivem Preis. Entwürfe dürfen ausschließlich in der Vorschau als solche erscheinen. Ohne Produktfoto bleibt die Zeile textbasiert.
+- Als Markenlogo zuerst `custom.brand_logo` des Produkts, dann das gleichnamige Feld der passenden Markenkollektion verwenden. Das vorhandene Rockstar-Logo teilen sich Marken- und Produktseite. Ohne passendes Logo nur den Namen zeigen.
+- Auf dem Smartphone bleibt nach dem Scrollen der Kaufbereich mit Preis und aktueller Auswahl erreichbar. Antippen der Zusammenfassung führt zurück zu den Optionen. Bei mehreren Stück den Preis als Stückpreis kennzeichnen.
+- „Zahlung & Rückgabe“ unter den Kaufaktionen zeigt die von Shopify aktivierten Zahlungsarten. Nur verfügbare Richtlinien und veröffentlichte Seiten verlinken. Für Rückfragen zum Widerruf auf die Kontaktseite oder die Shop-E-Mail verweisen.
 - Eine Artikelnummer erscheint nur bei ausgefüllter Varianten-SKU. Interne Shopify-IDs nicht als Artikelnummer verwenden.
 - Nach einem Plattformwechsel die Kaufaktionen erst freigeben, wenn die ausgewählten Optionen, das Produkt und die Varianten-ID im Formular mit der Antwort von Shopify übereinstimmen. Bei einem Netzwerkfehler bleiben beide Warenkorb-Schaltflächen und der Direktkauf gesperrt. „Erneut versuchen“ prüft dieselbe Auswahl erneut.
 
@@ -52,10 +55,11 @@ Für normalen Text mindestens 4,5 zu 1 Kontrast einhalten, für Bedienelemente m
 
 ## Lieferzeit auf der Produktseite
 
-- Der Preisblock zeigt die Lieferzeit für das ausgewählte Lieferland direkt unter dem Preis. Die Lieferzeiten in `snippets/product-delivery.liquid` mit der Seite „Versand und Lieferung“ abgleichen. Werktage sind Montag bis Freitag, außer an Feiertagen am Versand- oder Lieferort.
-- Die Versandtarife für Deutschland und das übrige Europa werden in Shopify unter „Märkte“ verwaltet. Die Beträge im Preisblock in Eurocent eintragen (390 und 899), nach Tarifänderungen abgleichen oder die Anzeige deaktivieren. Die Anzeige allein ändert den Checkout nicht.
+- Den Block für Lieferform und Versand zwischen Variantenauswahl und Kaufaktionen platzieren. Die Lieferzeiten in `snippets/product-delivery.liquid` mit der Seite „Versand und Lieferung“ abgleichen. Werktage sind Montag bis Freitag, außer an Feiertagen am Versand- oder Lieferort.
+- Bei bestätigtem Bestand und Lieferung innerhalb Deutschlands berechnet `assets/product-delivery.js` aus 1–2 Werktagen einen ungefähren Lieferzeitraum. Grundlage ist der aktuelle Tag in Berlin. Bei möglichen regionalen Feiertagen, veralteter Seite oder deaktiviertem JavaScript bleibt die Dauer in Werktagen sichtbar.
+- Die Beträge im Versandblock in Eurocent eintragen (390 für Deutschland und 899 für das übrige Europa). Nach Tarifänderungen mit den Versandprofilen in Shopify abgleichen oder die Anzeige deaktivieren. Die Anzeige allein ändert den Checkout nicht.
 - Den optionalen Steuerhinweis im Preisblock erst nach Klärung der steuerlichen Behandlung ausfüllen. Weist Shopify bereits enthaltene Steuern aus, hat dieser automatische Hinweis Vorrang.
-- Das Produktmetafeld `custom.code_in_box` steuert den aufklappbaren Hinweis zur Box direkt unter dem Preis. Für jede Plattform das passende Titelbild in Shopify der jeweiligen Variante zuordnen. Nur plattformübergreifende Bilder ohne Variantenzuordnung lassen.
+- Das Produktmetafeld `custom.code_in_box` steuert den aufklappbaren Hinweis zur Box über der Lieferzeit. Für jede Plattform das passende Titelbild in Shopify der jeweiligen Variante zuordnen. Nur plattformübergreifende Bilder ohne Variantenzuordnung lassen.
 - Für Vorbestellungen das Tag `Vorbestellung` verwenden. Ein bestätigtes zukünftiges Versanddatum im Datumsfeld `custom.versand_ab` der Variante oder des Produkts hinterlegen. Die Variante hat Vorrang. Nach Versandstart das Tag entfernen, sobald der Artikel regulär lieferbar ist.
 
 ## Markenseiten

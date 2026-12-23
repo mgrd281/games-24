@@ -121,10 +121,6 @@
             "price_a7krng": {
               "type": "price",
               "settings": {
-                "show_delivery_estimate": true,
-                "confirmed_shipping_rates": true,
-                "shipping_de_cents": 390,
-                "shipping_europe_cents": 899,
                 "show_sale_price_first": true,
                 "show_installments": true,
                 "show_tax_info": true,
@@ -164,6 +160,16 @@
                 "padding-block-end": 6,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "fulfillment": {
+              "type": "_product-fulfillment",
+              "settings": {
+                "show_delivery_estimate": true,
+                "confirmed_shipping_rates": true,
+                "shipping_de_cents": 390,
+                "shipping_europe_cents": 899
               },
               "blocks": {}
             },
@@ -234,6 +240,7 @@
             "reviews",
             "price_a7krng",
             "variant_picker_R3rGDr",
+            "fulfillment",
             "buy_buttons_eYQEYi"
           ]
         },
@@ -241,7 +248,7 @@
           "type": "_product-guide",
           "settings": {
             "accordion": false,
-            "show_policies": true
+            "show_policies": false
           },
           "blocks": {}
         }

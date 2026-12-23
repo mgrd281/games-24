@@ -6,11 +6,12 @@
 
 {%- liquid
   assign variant = item.selected_or_first_available_variant
-  assign boxed_code = item.metafields.custom.code_in_box.value
-  assign shipping = shop.shipping_policy
-  if shipping.body == blank and pages['versand-und-lieferung'].published_at != blank
-    assign shipping = pages['versand-und-lieferung']
+  assign returns = shop.refund_policy
+  if returns.body == blank and pages['widerrufsbelehrung'].published_at != blank
+    assign returns = pages['widerrufsbelehrung']
   endif
+  assign warranty = pages['reklamation-und-gewaehrleistung']
+  assign contact = pages['contact']
 -%}
 <product-service class="game-service" id="Service-{{ section_id }}">
   <div data-service-variant>
@@ -31,20 +32,49 @@
       </a>
     {%- endif -%}
   </div>
-  {%- if shipping.body != blank or boxed_code == true -%}
-    <div class="game-service__shipping">
-      <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 16H2V5h13v11H8m7-8h4l3 4v4h-1m-5 0h-1m1-4h6"/><circle cx="5.6" cy="16.8" r="2.3"/><circle cx="18.6" cy="16.8" r="2.3"/>
+  <details class="game-support">
+    <summary>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/>
       </svg>
-      {% if shipping.body != blank %}
-        <a href="{{ shipping.url | escape }}">{{ shipping.title | escape }}</a>
-      {% else %}
-        <span>{{ 'product_page.postal' | t | escape }}</span>
+      {{ 'product_page.service.title' | t | escape }}
+      {{ 'icon-caret.svg' | inline_asset_content }}
+    </summary>
+    <div class="game-support__body">
+      <strong>{{ 'product_page.service.payments' | t | escape }}</strong>
+      {%- capture payment_icons -%}
+        {%- for method in shop.enabled_payment_types -%}
+          {%- unless method == 'bogus' or method == 'test' -%}
+            {%- assign icon = method | payment_type_svg_tag -%}
+            {%- if icon != blank -%}<li>{{ icon }}</li>{%- endif -%}
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {% if payment_icons != blank %}
+        <ul role="list" class="game-support__payments">{{ payment_icons }}</ul>
+      {% endif %}
+      <p>{{ 'product_page.service.checkout' | t | escape }}</p>
+
+      <strong>{{ 'product_page.service.returns' | t | escape }}</strong>
+      <p>{{ 'product_page.service.warranty' | t | escape }}</p>
+      {% if returns.body != blank and returns.url != blank %}
+        <a href="{{ returns.url | escape }}">{{ 'product_page.service.return_link' | t | escape }} {{ 'icon-arrow.svg' | inline_asset_content }}</a>
+      {% endif %}
+      {% if warranty.published_at != blank %}
+        <a href="{{ warranty.url | escape }}">{{ 'product_page.service.warranty_link' | t | escape }} {{ 'icon-arrow.svg' | inline_asset_content }}</a>
+      {% endif %}
+      {% if contact.published_at != blank or shop.email != blank %}
+        <a href="{% if contact.published_at != blank %}{{ contact.url | escape }}{% else %}mailto:{{ shop.email | escape }}{% endif %}">
+          {{ 'product_page.service.contact' | t | escape }} {{ 'icon-arrow.svg' | inline_asset_content }}
+        </a>
       {% endif %}
     </div>
-  {%- endif -%}
+  </details>
   {%- if item.description != blank -%}
     <a class="product-guide__jump" href="#ProductDescription-{{ section_id }}">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 4h14M5 9.5h14M5 15h14M5 20.5h8"/>
+      </svg>
       {{ 'product_page.description' | t | escape }}
       {{ 'icon-arrow.svg' | inline_asset_content }}
     </a>

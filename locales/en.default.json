@@ -19,9 +19,20 @@
     "inquire": "Ask about availability",
     "inquiry_subject": "Availability of {{ item }}",
     "inquiry_message": "Hello, when will “{{ item }}” be available again? Thank you!",
-    "postal": "Postal delivery",
+    "service": {
+      "title": "Payment & returns",
+      "payments": "Payment methods",
+      "checkout": "Available payment methods for your order are shown at checkout.",
+      "returns": "Returns & warranty",
+      "return_link": "Cancellations and returns",
+      "warranty_link": "Claims and warranty",
+      "warranty": "Your statutory rights apply to faulty goods.",
+      "contact": "Ask about returns",
+      "shipping_link": "Shipping policy"
+    },
     "delivery": {
       "estimate": "Delivery in {{ days }} working days",
+      "range": "Estimated delivery {{ dates }}",
       "cost": "Shipping cost",
       "order_fee": "{{ price }} shipping per order",
       "start": "The estimate starts on the first working day after your order or, for advance payments, after you instruct your bank to pay.",

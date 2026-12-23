@@ -8,7 +8,6 @@
   assign selected_variant = product_resource.selected_or_first_available_variant
   if request.page_type == 'product' and product_resource.id == product.id
     assign main_offer = true
-    assign show_delivery = block_settings.show_delivery_estimate
   endif
 -%}
 
@@ -58,10 +57,6 @@
   {{ block.shopify_attributes }}
 >
   {% render 'price',
-    main_offer: main_offer,
-    show_delivery: show_delivery,
-    confirmed_rates: block_settings.confirmed_shipping_rates,
-    delivery_settings: block_settings,
     show_unit_price: true,
     show_savings: block_settings.show_savings,
     product_resource: product_resource,
@@ -82,7 +77,7 @@
         {{- block_settings.tax_disclosure | escape -}}
       {%- endif -%}
 
-      {%- if shop.shipping_policy.body != blank -%}
+      {%- if main_offer != true and shop.shipping_policy.body != blank -%}
         {% if cart.duties_included or cart.taxes_included or block_settings.tax_disclosure != blank %}{{ ' ' }}{% endif %}
         {{- 'content.shipping_policy' | t }}
       {%- endif -%}
@@ -150,34 +145,6 @@
       "label": "t:settings.tax_disclosure",
       "info": "t:settings.tax_disclosure_info",
       "visible_if": "{{ block.settings.show_tax_info }}"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_delivery_estimate",
-      "label": "t:settings.show_delivery_estimate",
-      "default": false
-    },
-    {
-      "type": "checkbox",
-      "id": "confirmed_shipping_rates",
-      "label": "t:settings.confirmed_shipping_rates",
-      "info": "t:settings.confirmed_shipping_rates_info",
-      "visible_if": "{{ block.settings.show_delivery_estimate }}",
-      "default": false
-    },
-    {
-      "type": "number",
-      "id": "shipping_de_cents",
-      "label": "t:settings.shipping_de_cents",
-      "default": 390,
-      "visible_if": "{{ block.settings.show_delivery_estimate and block.settings.confirmed_shipping_rates }}"
-    },
-    {
-      "type": "number",
-      "id": "shipping_europe_cents",
-      "label": "t:settings.shipping_europe_cents",
-      "default": 899,
-      "visible_if": "{{ block.settings.show_delivery_estimate and block.settings.confirmed_shipping_rates }}"
     },
     {
       "type": "header",

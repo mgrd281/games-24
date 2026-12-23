@@ -206,7 +206,8 @@ class StickyAddToCartComponent extends Component {
     // Success always expires, even without a variant image, cart icon or motion.
     this.#resetTimeout = setTimeout(() => this.#resetFeedback(), 1400);
     const cartIcon = document.querySelector('.header-actions__cart-icon');
-    if (!cartIcon || !this.refs.productImage || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!cartIcon || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!this.refs.productImage?.getClientRects().length) return;
 
     const flyToCartElement = /** @type {FlyToCart} */ (document.createElement('fly-to-cart'));
 
@@ -406,6 +407,7 @@ class StickyAddToCartComponent extends Component {
 
     // Update the quantity number
     quantityNumber.textContent = this.#currentQuantity.toString();
+    this.refs.stickyBar.toggleAttribute('data-multiple', this.#currentQuantity > 1);
 
     // Show/hide the quantity display based on availability and quantity
     if (available && this.#currentQuantity > 1) {
