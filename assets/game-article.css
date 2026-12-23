@@ -427,6 +427,14 @@
   font-variant-numeric: tabular-nums;
 }
 
+.game-article .game-specs__credits dd a {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.game-article .game-specs__credits dd a:hover { color: var(--g24-divider); }
+.game-article .game-specs__credits dd a:focus-visible { outline-color: var(--g24-paper); }
+
 .game-specs__fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -28,7 +28,8 @@ function factIcon(key) {
   return svg;
 }
 
-function gameFacts(entries) {
+function gameFacts(entries, brandLink) {
+  const vendor = brandLink?.querySelector('strong')?.textContent.trim().toLowerCase();
   const list = element('div', '', 'game-specs__list');
   const credits = element('dl', '', 'game-specs__credits');
   const fields = element('dl', '', 'game-specs__fields');
@@ -43,6 +44,12 @@ function gameFacts(entries) {
       if (part.nodeName === 'STRONG') value.append(element('strong', part.textContent));
       else if (part.nodeName === 'BR') value.append(element('br'));
       else if (part.nodeType !== Node.COMMENT_NODE) value.append(part.textContent);
+    }
+    // A publisher may differ from the product vendor. Only link an exact match.
+    if (key === 'entwickler & publisher' && vendor && value.textContent.trim().toLowerCase() === vendor) {
+      const link = element('a', value.textContent.trim());
+      link.href = brandLink.href;
+      value.replaceChildren(link);
     }
     const row = element('div');
     row.append(term, value);
@@ -104,7 +111,7 @@ function arrangeEditorial(article, description, extra) {
 
   const title = element('h3', facts.querySelector('h3').textContent.trim());
   title.tabIndex = -1;
-  const specs = gameFacts(entries);
+  const specs = gameFacts(entries, article.querySelector('.game-article__brand a'));
   const topics = article.querySelector('.game-article__topics');
   if (topics) {
     // Only preview topics that are present in this product's specification list.

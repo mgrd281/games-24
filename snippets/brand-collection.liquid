@@ -1,0 +1,123 @@
+{%- doc -%}
+  Brand collection header and unfiltered empty state.
+  @param {collection} listing - The current brand collection.
+{%- enddoc -%}
+
+<header class="section section--page-width brand-collection">
+  <nav aria-label="{{ 'product_page.breadcrumbs' | t | escape }}">
+    <a href="{{ routes.root_url }}">{{ 'accessibility.link_to_home' | t | escape }}</a>
+    {{ 'icon-chevron-right.svg' | inline_asset_content }}
+    <a href="{{ routes.all_products_collection_url }}">{{ 'accessibility.link_to_catalog' | t | escape }}</a>
+    {{ 'icon-chevron-right.svg' | inline_asset_content }}
+    <span aria-current="page">{{ listing.title | escape }}</span>
+  </nav>
+
+  <h1>
+    {% if listing.image != blank %}
+      {{ listing.image | image_url: width: 192 | image_tag: widths: '64, 128, 192', sizes: '64px', alt: '' }}
+    {% elsif listing.handle == 'marke-rockstar-games' %}
+      <img src="{{ 'brand-rockstar-games.webp' | asset_url }}" alt="" width="192" height="177">
+    {% endif %}
+    <span>{{ listing.title | escape }}</span>
+  </h1>
+
+  {% if listing.all_products_count == 0 %}
+    <div class="brand-collection__empty">
+      <p>{{ 'product_page.brand_empty' | t | escape }}</p>
+      <a href="{{ routes.all_products_collection_url }}">
+        {{ 'product_page.browse_catalog' | t | escape }}
+        {{ 'icon-arrow.svg' | inline_asset_content }}
+      </a>
+    </div>
+  {% endif %}
+</header>
+
+{% stylesheet %}
+  .brand-collection,
+  .brand-collection ~ collection-component {
+    --page-width: min(100%, calc(80rem + 2 * var(--page-margin)));
+    --font-body--family: var(--frame-font);
+    --font-heading--family: var(--frame-font);
+    --font-paragraph--family: var(--frame-font);
+    --font-subheading--family: var(--frame-font);
+    font-family: var(--frame-font);
+    color: var(--frame-ink);
+  }
+
+  .brand-collection nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding-block: 8px;
+    font: 550 .78125rem/1.5 var(--frame-font);
+    color: var(--frame-accent);
+  }
+
+  .brand-collection nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    flex: none;
+  }
+
+  .brand-collection nav a:hover { color: var(--frame-ink); }
+  .brand-collection nav svg { flex: none; width: 6px; opacity: .7; }
+  .brand-collection [aria-current] {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--frame-ink);
+  }
+
+  .brand-collection h1 {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2vw, 24px);
+    padding-block: 12px clamp(24px, 3vw, 40px);
+    margin: 0;
+    border-bottom: 1px solid var(--frame-line);
+    color: var(--frame-ink);
+    font: 800 clamp(1.75rem, 4vw, 3.25rem)/1.1 var(--frame-font);
+    letter-spacing: -.05em;
+    overflow-wrap: anywhere;
+  }
+
+  .brand-collection h1 img {
+    flex: none;
+    width: clamp(44px, 6vw, 64px);
+    height: auto;
+    max-height: 64px;
+    object-fit: contain;
+  }
+
+  .brand-collection__empty {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 24px;
+    padding-block: clamp(36px, 5vw, 72px) clamp(56px, 8vw, 108px);
+  }
+
+  .brand-collection__empty p {
+    color: var(--frame-accent);
+    font: 520 1rem/1.55 var(--frame-font);
+    margin: 0;
+  }
+
+  .brand-collection__empty a {
+    display: inline-flex;
+    gap: 20px;
+    align-items: center;
+    padding: 14px 20px;
+    border-radius: 4px;
+    background: var(--frame-ink);
+    color: var(--g24-paper);
+    font: 660 .9375rem/1.4 var(--frame-font);
+  }
+
+  .brand-collection__empty a:hover { background: var(--g24-strong); }
+  .brand-collection__empty a:focus-visible { outline: 2px solid var(--frame-ink); outline-offset: 3px; }
+  .brand-collection__empty svg { width: 20px; height: 20px; }
+  .brand-collection ~ collection-component .card-gallery .product-media img { object-fit: contain; }
+{% endstylesheet %}

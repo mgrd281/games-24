@@ -9,7 +9,7 @@
     font-display: swap;
   }
 {% endstyle %}
-{% if request.page_type == 'product' %}
+{% if request.page_type == 'product' or template.suffix == 'brand' %}
   {{ 'game-manrope.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
   {{ 'game-frame.css' | asset_url | stylesheet_tag }}
 {% endif %}

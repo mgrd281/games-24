@@ -230,23 +230,25 @@
   row-gap: 4px;
 }
 
-.game-product .group-block-content:has(> product-inventory) > .text-block {
+.game-product .game-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   min-width: 0;
   max-width: 100%;
-}
-
-.game-product .group-block-content:has(> product-inventory) > .text-block p {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  min-height: 44px;
+  margin-block: -10px;
   overflow-wrap: anywhere;
   color: var(--product-accent);
   font: 740 .9375rem/1.4 var(--product-font);
   letter-spacing: -.015em;
 }
 
-.game-product .group-block-content:has(> product-inventory) .text-block:has(> p:empty) {
-  display: none;
+.game-product .game-brand svg { flex: none; width: 7px; height: 11px; }
+.game-product .game-brand:hover { color: var(--product-muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .game-product .game-brand svg { transition: transform 160ms ease; }
+  .game-product .game-brand:hover svg { transform: translateX(2px); }
 }
 
 .game-product .product-inventory__status {

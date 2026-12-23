@@ -41,6 +41,7 @@
   </template>
   <div class="game-article__main">
     {% if product.vendor != blank %}
+      {% capture brand_url %}{% render 'brand-url', vendor: product.vendor %}{% endcapture %}
       {% liquid
         assign brand = product.vendor | strip | downcase
         assign logo_vendor = block.settings.brand_name | strip | downcase
@@ -53,7 +54,7 @@
         endif
       %}
       <div class="game-article__brand">
-        <a href="{{ product.vendor | url_for_vendor | escape }}">
+        <a href="{{ brand_url }}">
           <span class="game-article__logo" aria-hidden="true">
             {% if brand_logo != blank %}
               {{
@@ -134,7 +135,7 @@
                 <div><dt>Edition</dt><dd>{{ profile.edition | escape }}</dd></div>
               {% endif %}
               {% if product.vendor != blank and profile == blank %}
-                <div><dt>Marke</dt><dd>{{ product.vendor | escape }}</dd></div>
+                <div><dt>Marke</dt><dd><a href="{{ brand_url }}">{{ product.vendor | escape }}</a></dd></div>
               {% endif %}
             {% endif %}
           </dl>

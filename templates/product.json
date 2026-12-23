@@ -83,12 +83,8 @@
               },
               "blocks": {
                 "brand": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>{{ closest.product.vendor }}</p>",
-                    "type_preset": "paragraph",
-                    "width": "fit-content"
-                  },
+                  "type": "product-brand",
+                  "settings": {},
                   "blocks": {}
                 },
                 "stock": {

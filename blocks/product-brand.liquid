@@ -1,0 +1,21 @@
+{%- assign vendor = closest.product.vendor | strip -%}
+{%- if vendor != blank -%}
+  <a
+    class="game-brand"
+    href="{% render 'brand-url', vendor: vendor %}"
+    aria-label="{{ 'product_page.brand_products' | t: brand: vendor | escape }}"
+    {{ block.shopify_attributes }}
+  >
+    <span>{{ vendor | escape }}</span>
+    {{ 'icon-chevron-right.svg' | inline_asset_content }}
+  </a>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:settings.vendor",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "t:settings.vendor", "category": "t:categories.product" }]
+}
+{% endschema %}
