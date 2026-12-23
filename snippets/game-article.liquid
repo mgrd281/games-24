@@ -63,7 +63,7 @@
           Artikel-Nr. <bdi>{{ variant.sku | default: variant.id | escape }}</bdi>
         {% endif %}
       </div>
-      {% comment %}Keep the editor HTML intact, including inline images and FAQ markup.{% endcomment %}
+      {% comment %}The complete Shopify description also works without JavaScript.{% endcomment %}
       <div class="product-guide__description rte">{{ product.description }}</div>
     {% endcapture %}
 
@@ -154,6 +154,18 @@
           {% endif %}
         </dl>
       </div>
+      {% if profile != blank %}
+        <div class="game-article__more" hidden>
+          <div class="game-article__extra" id="GameExtra-{{ uid }}" hidden></div>
+          <button type="button" class="game-article__toggle" aria-expanded="false" aria-controls="GameExtra-{{ uid }}">
+            <span>Alle Details anzeigen<small class="game-article__topics" aria-hidden="true"></small></span>
+            <span>Weniger anzeigen</span>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 9l7 7 7-7"/>
+            </svg>
+          </button>
+        </div>
+      {% endif %}
     </section>
 
     {% if information != blank %}
