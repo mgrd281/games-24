@@ -6,6 +6,7 @@
   @param {product} item - Product being viewed.
   @param {variant} variant - Selected variant.
   @param {boolean} [confirmed_rates] - Allow the preview rates on published products.
+  @param {object} [delivery_settings] - Price block settings, independent from checkout rates.
 {% enddoc %}
 
 {%- liquid
@@ -58,16 +59,14 @@
   endif
 
   # Do not advertise unverified rates to shoppers or convert a euro amount as local currency.
-  assign route = request.path | split: '/' | last
-  if route == 'products_preview' and item.published_at == blank
-    assign confirmed_rates = true
-  endif
   if confirmed_rates and cart.currency.iso_code == 'EUR'
-    assign fee = 899
+    assign cents = delivery_settings.shipping_europe_cents
     if country.iso_code == 'DE'
-      assign fee = 390
+      assign cents = delivery_settings.shipping_de_cents
     endif
-    assign fee = fee | money_without_currency | strip | append: ' €'
+    if cents != blank and cents >= 0
+      assign fee = cents | round | money_without_currency | strip | append: ' €'
+    endif
   endif
 -%}
 

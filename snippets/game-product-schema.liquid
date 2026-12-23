@@ -1,0 +1,36 @@
+{%- doc -%}
+  Preserve Shopify's ProductGroup and offers. The native filter may reuse a
+  different console's cover when a variant has no image. Remove only that
+  exact fallback from the matching variant, leaving shared images untouched.
+
+  @param {product} item - Product for this page
+{%- enddoc -%}
+{%- liquid
+  assign schema = item | structured_data
+  if item.metafields.custom.game_profile.value != blank and item.featured_image.attached_to_variant? and schema contains '"hasVariant":['
+    assign cover_file = item.featured_image.src | split: '?' | first | split: '/' | last
+    for version in item.variants
+      if version.featured_image != blank or cover_file == blank
+        continue
+      endif
+
+      # Only modify a recognized Shopify variant header. An unknown layout
+      # should keep Shopify's complete JSON, including its original offers.
+      assign marker = '?variant=' | append: version.id | append: '#variant"'
+      unless schema contains marker
+        continue
+      endunless
+      assign fields = schema | split: marker | last | split: ',"offers":' | first
+      if fields contains ',"image":"' and fields contains '"@type":"Product"'
+        assign source = fields | split: ',"image":"' | first
+        assign image = fields | split: ',"image":"' | last | split: '"' | first
+        if image contains cover_file
+          assign original = marker | append: source | append: ',"image":"' | append: image | append: '"'
+          assign corrected = marker | append: source
+          assign schema = schema | replace_first: original, corrected
+        endif
+      endif
+    endfor
+  endif
+  echo schema
+-%}

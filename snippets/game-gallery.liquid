@@ -2,6 +2,7 @@
   Product image gallery. The enclosing media-gallery handles Shopify variant updates.
   @param {media[]} images - Product images, selected variant first
   @param {string} title - Product title
+  @param {number} [cover_id] - Media assigned to the selected variant
   @param {string} sizes - Responsive image sizes
   @param {string} [platform] - Selected console
   @param {object} [profile] - Game profile fields
@@ -29,6 +30,9 @@
     {% for media in images %}
       {% liquid
         assign label = media.alt | default: title
+        if label == title and media.id == cover_id and platform != blank and profile.title != blank
+          assign label = profile.title | append: ' – ' | append: platform
+        endif
         assign loading = 'lazy'
         if forloop.first
           assign loading = 'eager'
@@ -43,6 +47,7 @@
       >
         {% render 'product-media',
           media: media,
+          alt_text: label,
           sizes: sizes,
           loading: loading,
           is_main_product_media: forloop.first,

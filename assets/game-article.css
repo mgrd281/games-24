@@ -62,7 +62,6 @@
   aspect-ratio: 1;
   background: var(--product-soft);
   border-radius: var(--product-radius);
-  font: 800 1.4rem/1 var(--product-font);
 }
 
 .game-article__logo img {
@@ -70,10 +69,6 @@
   width: 34px;
   height: 34px;
   object-fit: contain;
-}
-
-.game-article__logo:not(:has(img)) {
-  background: var(--product-soft);
 }
 
 .game-article__brand-copy { min-width: 0; }
@@ -100,6 +95,10 @@
   color: var(--product-muted);
   font-size: .9375rem;
   font-variant-numeric: tabular-nums;
+}
+
+.game-article__number[hidden] + .product-guide__description {
+  margin-block-start: 16px;
 }
 
 .product-guide__description {
@@ -776,7 +775,7 @@
   .game-article__brand > a { gap: 12px; }
   .game-article__brand-copy strong { font-size: 1.0625rem; }
   .game-article__brand-copy > span { font-size: .875rem; }
-  .game-article__logo { width: 54px; font-size: 1.25rem; }
+  .game-article__logo { width: 54px; }
   .game-article__logo img { width: 36px; height: 36px; }
   .game-article__number { font-size: .875rem; margin-block-end: 16px; }
 }

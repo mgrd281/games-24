@@ -28,9 +28,7 @@
       }}
     {% endif %}
     <h1>
-      {% if listing.handle == 'marke-rockstar-games' %}
-        <img src="{{ 'brand-rockstar-games.webp' | asset_url }}" alt="" width="192" height="177">
-      {% endif %}
+      {% render 'brand-logo', listing: listing %}
       <span>{{ brand_name | escape }}</span>
     </h1>
   </div>
@@ -44,18 +42,6 @@
   </nav>
 
   {% if listing.all_products_count == 0 %}
-    <div class="brand-collection__toolbar">
-      <button type="button" disabled>
-        {{ 'icon-filter.svg' | inline_asset_content }}
-        <span class="mobile:hidden">{{ 'content.filters' | t }}</span>
-        <span class="desktop:hidden">{{ 'product_page.brand_filter_sort' | t }}</span>
-      </button>
-      <span class="brand-count">{{ 'content.item_count' | t: count: 0 }}</span>
-      <button type="button" class="mobile:hidden" disabled>
-        {{ 'actions.sort' | t }}
-        {{ 'icon-caret.svg' | inline_asset_content }}
-      </button>
-    </div>
     <div class="brand-collection__empty">
       <p>{{ 'product_page.brand_empty' | t | escape }}</p>
       <a href="{{ routes.all_products_collection_url }}">
@@ -161,15 +147,6 @@
     object-fit: contain;
   }
 
-  .brand-collection__toolbar {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding-block: 4px 20px;
-    border-bottom: 1px solid var(--frame-line);
-  }
-
-  .brand-collection__toolbar button,
   .brand-collection ~ collection-component :is(.brand-filter-trigger, .facets-toggle__button),
   .brand-collection ~ collection-component .facets--horizontal .facets__summary {
     display: inline-flex;
@@ -187,20 +164,12 @@
     text-transform: none;
   }
 
-  .brand-collection__toolbar button:disabled {
-    border-color: var(--frame-line);
-    color: var(--frame-accent);
-    cursor: default;
-    opacity: 1;
-  }
-
   .brand-collection ~ collection-component :is(.brand-filter-trigger, .facets-toggle__button):hover,
   .brand-collection ~ collection-component .facets--horizontal :is(.facets__summary:hover, [open] > .facets__summary) {
     background: var(--g24-surface);
     border-color: var(--frame-ink);
   }
 
-  .brand-collection__toolbar .brand-count,
   .brand-collection ~ collection-component .brand-count,
   .brand-collection ~ collection-component .products-count-wrapper span {
     margin-inline-start: auto;

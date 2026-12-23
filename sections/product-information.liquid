@@ -3,7 +3,7 @@
 <script src="{{ 'product-service.js' | asset_url }}" type="module"></script>
 
 <script type="application/ld+json">
-  {{ closest.product | structured_data }}
+  {% render 'game-product-schema', item: closest.product %}
 </script>
 
 {% capture media_gallery %}
@@ -65,7 +65,13 @@
         <div
           class="sticky-add-to-cart__image"
         >
-          {% assign image_alt = image_to_show.alt | default: product.title | escape %}
+          {% liquid
+            assign image_alt = image_to_show.alt | default: product.title
+            assign game_title = product.metafields.custom.game_profile.value.title
+            if image_alt == product.title and game_title != blank and product.has_only_default_variant == false
+              assign image_alt = game_title | append: ' – ' | append: current_variant.title
+            endif
+          %}
           {{
             image_to_show
             | image_url: width: 120

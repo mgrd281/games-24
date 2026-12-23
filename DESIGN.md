@@ -39,7 +39,9 @@ Für normalen Text mindestens 4,5 zu 1 Kontrast einhalten, für Bedienelemente m
 - Die vollständige „Artikelbeschreibung“ einschließlich Stichpunkten, Geschichte, Spieldetails und Fragen im Shopify-Feld „Beschreibung“ pflegen. Das Theme übernimmt `product.description` direkt. Eigene Absätze und Bilder bleiben im Text.
 - Bei Spielen mit `custom.game_profile` die Klassen der Abschnitte im HTML-Editor beibehalten. Das Theme verschiebt `.game-article__extra` mit der Überschrift `h3` in den aufklappbaren Bereich. Es ordnet `.game-article__steps`, `.game-article__faq` und `.game-article__play` den passenden Bereichen zu. Ohne diese Struktur oder ohne JavaScript ist die Beschreibung in der Reihenfolge des Editors lesbar.
 - Beim Variantenwechsel nur die zugehörigen Angaben und Empfehlungen aktualisieren. Produkttexte und Produktfotos gehören nicht in die Theme-Dateien.
-- „Passend dazu“ nutzt das jeweilige Produktbild. Ohne Foto bleibt die Zeile textbasiert. Für das Markenlogo auf der Produktseite dient das Produktmetafeld `custom.brand_logo` (Bilddatei). Ohne Logo erscheint der Anfangsbuchstabe.
+- „Passend dazu“ nutzt das jeweilige Produktbild. Ohne Foto bleibt die Zeile textbasiert. Als Markenlogo zuerst `custom.brand_logo` des Produkts, dann das gleichnamige Feld der passenden Markenkollektion verwenden. Das vorhandene Rockstar-Logo teilen sich Marken- und Produktseite. Ohne passendes Logo nur den Namen zeigen.
+- Eine Artikelnummer erscheint nur bei ausgefüllter Varianten-SKU. Interne Shopify-IDs nicht als Artikelnummer verwenden.
+- Nach einem Plattformwechsel die Kaufaktionen erst freigeben, wenn die ausgewählten Optionen, das Produkt und die Varianten-ID im Formular mit der Antwort von Shopify übereinstimmen. Bei einem Netzwerkfehler bleiben beide Warenkorb-Schaltflächen und der Direktkauf gesperrt. „Erneut versuchen“ prüft dieselbe Auswahl erneut.
 
 ## Links und Tastaturfokus
 
@@ -50,7 +52,8 @@ Für normalen Text mindestens 4,5 zu 1 Kontrast einhalten, für Bedienelemente m
 ## Lieferzeit auf der Produktseite
 
 - Der Preisblock zeigt die Lieferzeit für das ausgewählte Lieferland direkt unter dem Preis. Die Lieferzeiten in `snippets/product-delivery.liquid` mit der Seite „Versand und Lieferung“ abgleichen. Werktage sind Montag bis Freitag, außer an Feiertagen am Versand- oder Lieferort.
-- Der Preisblock zeigt den Paketversand für Deutschland (3,90 €) und die übrigen eingerichteten europäischen Ziele (8,99 €) in Euro. Die Tarife werden in Shopify unter „Märkte“ verwaltet. Bei Preisänderungen auch `snippets/product-delivery.liquid` anpassen oder die Anzeige im Preisblock deaktivieren. Der Schalter ändert keine Versandtarife.
+- Die Versandtarife für Deutschland und das übrige Europa werden in Shopify unter „Märkte“ verwaltet. Die Beträge im Preisblock in Eurocent eintragen (390 und 899), nach Tarifänderungen abgleichen oder die Anzeige deaktivieren. Die Anzeige allein ändert den Checkout nicht.
+- Den optionalen Steuerhinweis im Preisblock erst nach Klärung der steuerlichen Behandlung ausfüllen. Weist Shopify bereits enthaltene Steuern aus, hat dieser automatische Hinweis Vorrang.
 - Das Produktmetafeld `custom.code_in_box` steuert den aufklappbaren Hinweis zur Box direkt unter dem Preis. Für jede Plattform das passende Titelbild in Shopify der jeweiligen Variante zuordnen. Nur plattformübergreifende Bilder ohne Variantenzuordnung lassen.
 - Für Vorbestellungen das Tag `Vorbestellung` verwenden. Ein bestätigtes zukünftiges Versanddatum im Datumsfeld `custom.versand_ab` der Variante oder des Produkts hinterlegen. Die Variante hat Vorrang. Nach Versandstart das Tag entfernen, sobald der Artikel regulär lieferbar ist.
 
@@ -61,7 +64,7 @@ Für normalen Text mindestens 4,5 zu 1 Kontrast einhalten, für Bedienelemente m
 - Bei abweichendem Kollektionstitel enthält das Kollektionsmetafeld `custom.brand_vendor` (einzeiliger Text) den genauen Anbieternamen, etwa „PlayStation“ für „Marke PlayStation“. Nur bei passender Vorlage und übereinstimmendem Namen wird die eigene Kollektion verwendet.
 - Für neue Anbieter verwendet das Theme automatisch die Shopify-Anbieterübersicht mit der Vorlage `brand`. Sie benötigt mindestens ein veröffentlichtes Produkt. Plattformkollektionen wie `playstation` können mehrere Anbieter enthalten. Produktentwürfe bleiben im Shop unsichtbar.
 - Das Kollektionsbild bildet den breiten Seitenkopf. Motive mit Platz für den Markennamen links und auf dem Smartphone unten wählen. Für Rockstar Games dient bei fehlendem Kollektionsbild die vorhandene Shopify-Datei `games24-vice-city.webp` als Ersatz.
-- Die Filter stammen aus Shopify Search & Discovery. Auf schmalen Bildschirmen öffnen sie sich zusammen mit der Sortierung. Nur bei einer komplett leeren Kollektion sind die Bedienelemente deaktiviert. Bei null Treffern nach dem Filtern muss das Zurücksetzen möglich bleiben.
+- Die Filter stammen aus Shopify Search & Discovery. Auf schmalen Bildschirmen öffnen sie sich zusammen mit der Sortierung. Nur bei einer komplett leeren Kollektion sind die Bedienelemente ausgeblendet. Bei null Treffern nach dem Filtern muss das Zurücksetzen möglich bleiben.
 
 ## Automatische Produktzuordnung
 

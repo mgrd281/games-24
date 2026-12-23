@@ -1,7 +1,7 @@
 import { Component } from '@theme/component';
 import { morph, MORPH_OPTIONS } from '@theme/morph';
 import { OverflowList } from '@theme/overflow-list';
-import { yieldToMainThread, getViewParameterValue, ResizeNotifier } from '@theme/utilities';
+import { getViewParameterValue, ResizeNotifier } from '@theme/utilities';
 import { ProductSelectEvent } from '@shopify/events';
 
 /**
@@ -22,6 +22,9 @@ export default class VariantPicker extends Component {
 
   /** @type {AbortController | undefined} */
   #abortController;
+
+  /** @type {HTMLInputElement | HTMLSelectElement | undefined} */
+  #lastChoice;
 
   /** @type {number[][]} */
   #checkedIndices = [];
@@ -45,13 +48,25 @@ export default class VariantPicker extends Component {
       }
     });
 
-    this.addEventListener('change', this.variantChanged.bind(this));
+    this.addEventListener('change', this.#onChange);
     this.#resizeObserver.observe(this);
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
+    this.removeEventListener('change', this.#onChange);
+    this.#abortController?.abort();
     this.#resizeObserver.disconnect();
+  }
+
+  /** @param {Event} event */
+  #onChange = (event) => this.variantChanged(event);
+
+  retrySelection() {
+    const target = this.#lastChoice;
+    if (!target || !this.contains(target) || this.hasAttribute('aria-busy')) return;
+    target.focus({ preventScroll: true });
+    this.#requestSelection(target);
   }
 
   /**
@@ -59,14 +74,16 @@ export default class VariantPicker extends Component {
    * @param {Event} event - The variant change event.
    */
   variantChanged(event) {
-    if (!(event.target instanceof HTMLElement)) return;
-
-    const selectedOption =
-      event.target instanceof HTMLSelectElement ? event.target.options[event.target.selectedIndex] : event.target;
-
-    if (!selectedOption) return;
-
+    if (!(event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement)) return;
     this.updateSelectedOption(event.target);
+    this.#requestSelection(event.target);
+  }
+
+  /** @param {HTMLInputElement | HTMLSelectElement} target */
+  #requestSelection(target) {
+    const selectedOption = target instanceof HTMLSelectElement ? target.selectedOptions[0] : target;
+    if (!selectedOption) return;
+    this.#lastChoice = target;
 
     // A featured product section re-renders only itself, from a product URL whose response marks its
     // product as the template's, so it never owns the page's URL or main content.
@@ -74,8 +91,8 @@ export default class VariantPicker extends Component {
     const isOnProductPage =
       this.dataset.templateProductMatch === 'true' &&
       !isOnFeaturedProductSection &&
-      !event.target.closest('product-card') &&
-      !event.target.closest('quick-add-dialog');
+      !target.closest('product-card') &&
+      !target.closest('quick-add-dialog');
 
     // Morph the entire main content for combined listings child products, because changing the product
     // might also change other sections depending on recommendations, metafields, etc.
@@ -107,29 +124,23 @@ export default class VariantPicker extends Component {
       }
     }
 
-    this.fetchUpdatedSection(requestUrl, {
+    const selection = this.fetchUpdatedSection(requestUrl, {
       morphElementSelector,
       detail: { optionValueId, variantId, connectedProductUrl },
     });
 
-    if (isOnProductPage) {
-      if (variantId) {
-        url.searchParams.set('variant', variantId);
-      } else {
-        url.searchParams.delete('variant');
-      }
-    }
-
-    // Change the path if the option is connected to another product via combined listing.
-    if (loadsNewProduct) {
-      url.pathname = newUrl;
-    }
-
-    if (url.href !== window.location.href) {
-      yieldToMainThread().then(() => {
-        history.replaceState({}, '', url.toString());
-      });
-    }
+    if (!isOnProductPage) return;
+    const controller = this.#abortController;
+    // Sharing and browser history must refer to the last confirmed selection.
+    selection.then(({ detail }) => {
+      if (controller !== this.#abortController || controller?.signal.aborted) return;
+      const id = detail?.resource?.id;
+      if (id) url.searchParams.set('variant', String(id));
+      else url.searchParams.delete('variant');
+      if (loadsNewProduct) url.pathname = newUrl;
+      url.hash = location.hash;
+      if (url.href !== location.href) history.replaceState(history.state, '', url.href);
+    }).catch(() => { /* The picker displays the retry action. */ });
   }
 
   /**
@@ -331,7 +342,15 @@ export default class VariantPicker extends Component {
     const { optionValueId = '', variantId, connectedProductUrl = '' } = detail;
     // We use this to abort the previous fetch request if it's still pending.
     this.#abortController?.abort();
-    this.#abortController = new AbortController();
+    const controller = new AbortController();
+    this.#abortController = controller;
+    const guarded = this.hasAttribute('data-confirm-variant') && !!this.closest('.product-details');
+    const requestedIds = guarded ? this.selectedOptionsValues : [];
+    const errorBox = this.querySelector('[data-variant-error]');
+    if (guarded) {
+      this.setAttribute('aria-busy', 'true');
+      errorBox?.setAttribute('hidden', '');
+    }
 
     const deferredEventPromise = ProductSelectEvent.createPromise();
     const selectedOptions = this.getAllSelectedOptions();
@@ -353,16 +372,43 @@ export default class VariantPicker extends Component {
       })
     );
 
-    fetch(requestUrl, { signal: this.#abortController.signal })
-      .then((response) => response.text())
+    const timeout = guarded ? setTimeout(() => controller.abort(), 15000) : undefined;
+    fetch(requestUrl, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error('Variant response ' + response.status);
+        return response.text();
+      })
       .then((responseText) => {
-        this.#pendingRequestUrl = undefined;
+        if (controller.signal.aborted || this.#abortController !== controller) {
+          throw new DOMException('Selection superseded', 'AbortError');
+        }
         const html = new DOMParser().parseFromString(responseText, 'text/html');
         // Defer is only useful for the initial rendering of the page. Remove it here.
         html.querySelector('overflow-list[defer]')?.removeAttribute('defer');
 
-        const variantPickerJsonScript = html.querySelector(`variant-picker script[type="application/json"]`);
+        const variantPickerJsonScript = html.querySelector(
+          guarded ? '.product-details variant-picker script[type="application/json"]' : 'variant-picker script[type="application/json"]'
+        );
         const textContent = variantPickerJsonScript?.textContent;
+        // Check the server's actual selection before morphing any purchase controls.
+        // A 200 response may be an error page or a fallback to the first variant.
+        const variantData = textContent ? JSON.parse(textContent) : null;
+        if (guarded) {
+          const picker = variantPickerJsonScript?.closest('variant-picker');
+          const confirmed = Array.from(picker?.querySelectorAll('select option[selected], fieldset input:checked') ?? [],
+            (element) => element.getAttribute('data-option-value-id'));
+          const formSelector = '.product-details product-form-component:not([data-static-variant]) input[ref="variantId"]';
+          const formId = html.querySelector(formSelector)?.getAttribute('value');
+          const needsForm = this.closest('.shopify-section')?.querySelector(formSelector);
+          const sameProduct = morphElementSelector === 'main' || picker?.getAttribute('data-product-id') === this.dataset.productId;
+          if (!textContent || !sameProduct || !requestedIds.length || confirmed.length !== requestedIds.length ||
+              requestedIds.some((id, i) => id !== confirmed[i]) ||
+              (variantData !== null && (!variantData.id || typeof variantData.available !== 'boolean' ||
+                (needsForm && formId !== String(variantData.id)))) ||
+              (requestedIds.length === 1 && variantId && String(variantData?.id) !== variantId)) {
+            throw new Error('Unconfirmed product selection');
+          }
+        }
 
         if (!textContent) {
           deferredEventPromise.resolve({
@@ -400,8 +446,6 @@ export default class VariantPicker extends Component {
 
         // Resolve the ProductSelectEvent promise with all data needed by listeners
         if (this.selectedOptionId) {
-          const variantData = JSON.parse(textContent);
-
           if (variantData && typeof variantData === 'object') {
             const productViewAttr = variantPickerJsonScript
               ?.closest('[view-event-payload]')
@@ -437,13 +481,25 @@ export default class VariantPicker extends Component {
         });
       })
       .catch((error) => {
+        if (guarded && controller === this.#abortController && this.isConnected) {
+          const alert = this.querySelector('[data-variant-error]');
+          const box = this.getBoundingClientRect();
+          alert?.removeAttribute('hidden');
+          if (box.top < window.innerHeight && box.bottom > 0) {
+            alert?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+          }
+        }
         deferredEventPromise.reject(error);
-        if (error.name === 'AbortError') {
-          console.warn('Fetch aborted by user');
-        } else {
-          console.error(error);
+        if (!guarded && error.name !== 'AbortError') console.warn(error);
+      })
+      .finally(() => {
+        clearTimeout(timeout);
+        if (controller === this.#abortController) {
+          this.#pendingRequestUrl = undefined;
+          if (guarded) this.removeAttribute('aria-busy');
         }
       });
+    return deferredEventPromise.promise;
   }
 
   /**

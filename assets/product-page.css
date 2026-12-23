@@ -529,6 +529,39 @@
   font-weight: 550;
 }
 .game-product .game-platform { display: flex; flex: none; }
+.game-product .game-variant-error:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  margin-block-start: 12px;
+  padding: 12px 14px;
+  border-inline-start: 3px solid var(--product-ink);
+  background: var(--product-soft);
+  color: var(--product-ink);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.game-product .game-variant-error span { flex: 1 1 8rem; }
+.game-product .game-variant-error { scroll-margin-block-end: 12px; }
+.game-product:has(.game-variant-error:not([hidden])) .sticky-add-to-cart__bar { visibility: hidden; }
+.game-product:has(.game-variant-error:not([hidden])) game-gallery { opacity: .38; }
+.game-product .game-variant-error button {
+  min-height: 44px;
+  padding-inline: 14px;
+  background: var(--product-ink);
+  color: var(--g24-paper);
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 650;
+}
+.game-product .game-variant-error button:focus-visible {
+  outline: 2px solid var(--product-ink);
+  outline-offset: 3px;
+}
+.game-product product-form-component[data-variant-locked] .accelerated-checkout-block {
+  display: none;
+}
 .game-product .variant-option__button-label .game-platform svg {
   display: block;
   position: static;
@@ -726,7 +759,8 @@
   .game-product .product-information:has(> .product-guide .game-comparison) .game-compare-link { font-size: .8125rem; }
 }
 @media (width < 375px), (750px <= width < 830px) {
-  .game-product .game-option-mark { display: none; }
+  .game-product .game-option-mark { width: 15px; height: 15px; }
+  .game-product .variant-option__button-label .game-platform svg { width: 16px; height: 16px; }
   .game-product .variant-option--buttons .variant-option__button-label:not(.variant-option__button-label--has-swatch) {
     justify-content: center;
     font-size: .8rem;

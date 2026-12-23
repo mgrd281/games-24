@@ -13,15 +13,20 @@
 
 {%- liquid
   assign default_add_to_cart_text = 'actions.add_to_cart' | t
-  assign product_variant_media = product.selected_or_first_available_variant.featured_media.preview_image | image_url: width: 100
-  if product.selected_or_first_available_variant.featured_media.preview_image == blank
-    assign product_variant_media = product.featured_media.preview_image | image_url: width: 100
+  assign product_variant_media = product.selected_or_first_available_variant.featured_media.preview_image
+  if product_variant_media == blank
+    assign product_variant_media = product.featured_media.preview_image
+    if product.metafields.custom.game_profile.value != blank and product.featured_image.attached_to_variant?
+      assign product_variant_media = nil
+    endif
   endif
 -%}
 
 <add-to-cart-component
   ref="addToCartButtonContainer"
-  data-product-variant-media="{{ product_variant_media }}"
+  {% if product_variant_media != blank %}
+    data-product-variant-media="{{ product_variant_media | image_url: width: 100 | escape }}"
+  {% endif %}
   data-add-to-cart-animation="{{ settings.add_to_cart_animation }}"
 >
   <button

@@ -69,6 +69,7 @@ export class AddToCartComponent extends Component {
    * Enables the add to cart button.
    */
   enable() {
+    if (this.closest('product-form-component[data-variant-locked]')) return;
     this.refs.addToCartButton.disabled = false;
   }
 
@@ -404,7 +405,7 @@ class ProductFormComponent extends Component {
   handleSubmit(event) {
     event.preventDefault();
 
-    if (this.#adding || this.#resolvingQueue) return;
+    if (this.#adding || this.#resolvingQueue || this.hasAttribute('data-variant-locked')) return;
     if (this.#variantChangeInProgress) {
       if (this.#addToCartQueue.some((item) => item.generation === this.#variantChangeGeneration)) return;
       this.#addToCartQueue.push(this.#createQueuedAddToCartItem());
@@ -688,13 +689,25 @@ class ProductFormComponent extends Component {
     // while a newer variant selection is still pending.
     const generation = ++this.#variantChangeGeneration;
     this.#variantChangeInProgress = true;
+    // Product-page submissions must never queue against the last platform.
+    // Leave card/quick-add queues and independent accessory forms alone.
+    const guarded = event.target instanceof Element && event.target.matches('[data-confirm-variant]') &&
+      !!event.target.closest('.product-details');
+    if (guarded) {
+      this.setAttribute('data-variant-locked', '');
+      this.refs.variantId.value = '';
+      this.refs.addToCartButtonContainer?.disable();
+      this.refs.acceleratedCheckoutButtonContainer?.setAttribute('hidden', '');
+      this.refs.addToCartTextError?.classList.add('hidden');
+      this.#clearLiveRegionText();
+    }
     // Hold the in-flight section-fetch promise so the queue drain can await it before reading the
     // resolved variant id.
     this.#pendingVariantChange = event.promise;
 
     try {
       const { detail } = await event.promise;
-      if (!detail?.html) return;
+      if (!detail?.html || generation !== this.#variantChangeGeneration || !this.isConnected) return;
 
       const { html, newProduct, productId, resource } = detail;
 
@@ -707,6 +720,7 @@ class ProductFormComponent extends Component {
 
       const { variantId } = this.refs;
       variantId.value = resource?.id ?? '';
+      if (guarded && resource?.id && resource.available) this.removeAttribute('data-variant-locked');
 
       const { addToCartButtonContainer: currentAddToCartButtonContainer, acceleratedCheckoutButtonContainer } =
         this.refs;
@@ -735,15 +749,12 @@ class ProductFormComponent extends Component {
         }
       }
 
-      // Set the data attribute for the product variant media if it exists
-      if (resource) {
-        const productVariantMedia = resource.featured_media?.preview_image?.src;
-        if (productVariantMedia) {
-          this.refs.addToCartButtonContainer?.setAttribute(
-            'data-product-variant-media',
-            productVariantMedia + '&width=100'
-          );
-        }
+      // Reuse Liquid's media choice and clear the previous console's cover when absent.
+      const variantImage = newAddToCartButton?.closest('add-to-cart-component')?.getAttribute('data-product-variant-media');
+      if (resource && variantImage) {
+        currentAddToCartButtonContainer.dataset.productVariantMedia = variantImage;
+      } else {
+        delete currentAddToCartButtonContainer.dataset.productVariantMedia;
       }
 
       // Check if quantity rules, price-per-item, or add-to-cart are appearing/disappearing (causes layout shift)
@@ -830,7 +841,12 @@ class ProductFormComponent extends Component {
       if (!hasB2BFeatures) return;
 
       // Fetch and update cart quantity for the new variant
-      this.#refreshCart().then((cart) => this.#updateCartQuantity(cart));
+      this.#refreshCart().then((cart) => this.#updateCartQuantity(cart)).catch((error) => console.warn(error));
+    } catch (error) {
+      // Rejection leaves the product form locked. The picker offers an explicit retry.
+      if (generation !== this.#variantChangeGeneration) return;
+      this.#addToCartQueue = [];
+      if (!guarded && error?.name !== 'AbortError') console.warn(error);
     } finally {
       // Only clear the flag if no newer variant selection has started
       if (generation === this.#variantChangeGeneration) {
