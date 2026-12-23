@@ -38,3 +38,9 @@ Für normalen Text mindestens 4,5 zu 1 Kontrast einhalten, für Bedienelemente m
 - Links und als Links gestaltete Schaltflächen im gesamten Shop ohne Unterstreichung darstellen. Das gilt auch bei `:hover` und `:focus-visible`, für verschachtelte Beschriftungen und für neue Komponenten. Keine Unterstreichungen mit Rahmen oder Pseudoelementen nachbilden.
 - Links im Fließtext durch höhere Schriftstärke hervorheben. Beim Überfahren die Textfarbe oder den Hintergrund dezent ändern. Den sichtbaren Fokusrahmen für die Tastatur beibehalten.
 - Bei Änderungen die Links „Offizielle Spielszenen ansehen“, „Artikelbeschreibung“ und „Versionen vergleichen“ sowie die Navigation und den Footer mit Maus und Tabulatortaste prüfen.
+
+## Lieferzeit auf der Produktseite
+
+- Der Preisblock zeigt die Lieferzeit für das ausgewählte Lieferland direkt unter dem Preis. Die Lieferzeiten in `snippets/product-delivery.liquid` mit der Seite „Versand und Lieferung“ abgleichen. Werktage sind Montag bis Freitag, außer an Feiertagen am Versand- oder Lieferort.
+- Die Entwurfsvorschau zeigt die vorgesehenen Euro-Beträge. „Versandkosten im Shop anzeigen“ im Preisblock erst aktivieren, wenn die Tarife in Shopify geprüft sind. Der Schalter ändert keine Versandtarife.
+- Für Vorbestellungen das Tag `Vorbestellung` verwenden. Ein bestätigtes zukünftiges Versanddatum im Datumsfeld `custom.versand_ab` der Variante oder des Produkts hinterlegen. Die Variante hat Vorrang. Nach Versandstart das Tag entfernen, sobald der Artikel regulär lieferbar ist.

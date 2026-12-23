@@ -1106,6 +1106,9 @@
     "show_second_image_on_hover": "Show second image on hover",
     "show_swatch_label": "Text labels for swatches",
     "show_tax_info": "Tax information",
+    "show_delivery_estimate": "Show delivery time on the product page",
+    "confirmed_shipping_rates": "Show shipping costs in the store",
+    "confirmed_shipping_rates_info": "Enable after confirming the rates in Shopify (€3.90 for Germany and €8.99 elsewhere in Europe). Draft previews already display these amounts.",
     // Font size or element dimensions setting
     "size": "Size",
     "skus": "SKUs",

@@ -35,6 +35,18 @@
     "inquiry_subject": "Verfügbarkeit von {{ item }}",
     "inquiry_message": "Hallo, wann ist „{{ item }}“ wieder verfügbar? Vielen Dank!",
     "postal": "Versand per Post",
+    "delivery": {
+      "estimate": "Lieferung in {{ days }} Werktagen",
+      "cost": "Versandkosten",
+      "order_fee": "{{ price }} Versand pro Bestellung",
+      "start": "Die Lieferzeit beginnt am ersten Werktag nach deiner Bestellung, bei Vorkasse nach deinem Überweisungsauftrag.",
+      "weekdays": "Es zählen Montag bis Freitag, außer an Feiertagen am Versand- oder Lieferort.",
+      "spain": "Kanarische Inseln 5–15 Werktage, übriges Spanien 3–7 Werktage.",
+      "portugal": "Azoren und Madeira 5–10 Werktage, übriges Portugal 3–7 Werktage.",
+      "dispatch": "Vorbestellung · Versand ab {{ date }}",
+      "preorder": "Vorbestellung · Versandtermin noch offen",
+      "pending": "Das Erscheinungsdatum ist kein bestätigter Liefertermin."
+    },
     "format_explanation": "Du erhältst den Downloadcode per Post in der Spielebox. Du brauchst kein Disc-Laufwerk. Den Code versenden wir nicht per E-Mail.",
     "gallery_title": "Produktbilder",
     "gallery_position": "Bild {{ index }} von {{ total }}",
