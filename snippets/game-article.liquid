@@ -32,39 +32,19 @@
 
 {{ 'game-article.css' | asset_url | stylesheet_tag }}
 <game-article class="game-article" lang="de" id="Article-{{ uid }}">
-  <template data-game-scenes>
-    <div class="game-article__gallery">
-      {% for index in (1..2) %}
-        <img alt="{{ 'product_page.visual_label' | t: number: index | escape }}" width="640" height="360" decoding="async">
-      {% endfor %}
-    </div>
-  </template>
   <div class="game-article__main">
     {% if product.vendor != blank %}
       {% capture brand_url %}{% render 'brand-url', vendor: product.vendor %}{% endcapture %}
-      {% liquid
-        assign brand = product.vendor | strip | downcase
-        assign logo_vendor = block.settings.brand_name | strip | downcase
-        assign product_logo = product.metafields.custom.brand_logo.value
-        assign brand_logo = nil
-        if product_logo.media_type == 'image'
-          assign brand_logo = product_logo.preview_image
-        elsif brand == logo_vendor
-          assign brand_logo = block.settings.brand_logo
-        endif
-      %}
+      {% assign product_logo = product.metafields.custom.brand_logo.value %}
       <div class="game-article__brand">
         <a href="{{ brand_url }}">
           <span class="game-article__logo" aria-hidden="true">
-            {% if brand_logo != blank %}
+            {% if product_logo.media_type == 'image' %}
               {{
-                brand_logo
+                product_logo.preview_image
                 | image_url: width: 192
                 | image_tag: widths: '48, 96, 144, 192', sizes: '(max-width: 600px) 36px, 42px', loading: 'lazy', alt: ''
               }}
-            {% elsif brand == 'rockstar games' %}
-              {% comment %}Rockstar Games mark, WebP from commons.wikimedia.org/wiki/File:Rockstar_Games_Logo.svg{% endcomment %}
-              <img src="{{ 'brand-rockstar-games.webp' | asset_url }}" width="192" height="177" loading="lazy" decoding="async" alt="">
             {% else %}
               {{ product.vendor | strip | slice: 0 | upcase | escape }}
             {% endif %}
@@ -83,75 +63,8 @@
           Artikel-Nr. <bdi>{{ variant.sku | default: variant.id | escape }}</bdi>
         {% endif %}
       </div>
+      {% comment %}Keep the editor HTML intact, including inline images and FAQ markup.{% endcomment %}
       <div class="product-guide__description rte">{{ product.description }}</div>
-
-      <section class="game-article__details" aria-labelledby="GameDetails-{{ uid }}">
-        <h2 id="GameDetails-{{ uid }}">Details</h2>
-        <div class="game-specs" data-article-specs>
-          {% if download %}
-            <div class="game-specs__platform">
-              <div>
-                <span class="visually-hidden">Plattform</span>
-                <strong>{{ platform | escape }}</strong>
-                <span class="game-specs__edition">
-                  {{ profile.title | default: product.title | escape }}
-                  {% if profile.edition != blank %}<span>{{ profile.edition | escape }}</span>{% endif %}
-                </span>
-              </div>
-              {% render 'game-platform-icon', platform: variant.title %}
-            </div>
-          {% endif %}
-
-          <dl class="game-specs__facts">
-            {% if boxed_code == true or product.type != blank %}
-              <div>
-                <dt>
-                  {% if download %}
-                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v4"/></svg>
-                  {% endif %}
-                  {% if boxed_code == true %}Lieferform{% else %}Produktart{% endif %}
-                </dt>
-                <dd>{% if boxed_code == true %}Code in der Box{% else %}{{ product.type | escape }}{% endif %}</dd>
-              </div>
-            {% endif %}
-            {% if download %}
-              <div>
-                <dt>
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
-                  Download über
-                </dt>
-                <dd>{{ download | escape }}</dd>
-              </div>
-            {% else %}
-              {% unless product.has_only_default_variant %}
-                {% for option in product.options_with_values %}
-                  {% if option.selected_value != blank %}
-                    <div><dt>{{ option.name | escape }}</dt><dd>{{ option.selected_value | escape }}</dd></div>
-                  {% endif %}
-                {% endfor %}
-              {% endunless %}
-              <div><dt>Produktname</dt><dd>{{ profile.title | default: product.title | escape }}</dd></div>
-              {% if profile.edition != blank %}
-                <div><dt>Edition</dt><dd>{{ profile.edition | escape }}</dd></div>
-              {% endif %}
-              {% if product.vendor != blank and profile == blank %}
-                <div><dt>Marke</dt><dd><a href="{{ brand_url }}">{{ product.vendor | escape }}</a></dd></div>
-              {% endif %}
-            {% endif %}
-          </dl>
-        </div>
-
-        <div class="game-article__more" hidden>
-          <div class="game-article__extra" id="GameExtra-{{ uid }}" hidden></div>
-          <button type="button" class="game-article__toggle" aria-expanded="false" aria-controls="GameExtra-{{ uid }}">
-            <span>Alle Details anzeigen<small class="game-article__topics" aria-hidden="true"></small></span>
-            <span>Weniger anzeigen</span>
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 9l7 7 7-7"/>
-            </svg>
-          </button>
-        </div>
-      </section>
     {% endcapture %}
 
     <div class="game-article__copy">
@@ -186,6 +99,63 @@
   {% endcapture %}
 
   <div class="game-article__side">
+    <section class="game-article__details" aria-labelledby="GameDetails-{{ uid }}">
+      <h2 id="GameDetails-{{ uid }}">Details</h2>
+      <div class="game-specs" data-article-specs>
+        {% if download %}
+          <div class="game-specs__platform">
+            <div>
+              <span class="visually-hidden">Plattform</span>
+              <strong>{{ platform | escape }}</strong>
+              <span class="game-specs__edition">
+                {{ profile.title | default: product.title | escape }}
+                {% if profile.edition != blank %}<span>{{ profile.edition | escape }}</span>{% endif %}
+              </span>
+            </div>
+            {% render 'game-platform-icon', platform: variant.title %}
+          </div>
+        {% endif %}
+
+        <dl class="game-specs__facts">
+          {% if boxed_code == true or product.type != blank %}
+            <div>
+              <dt>
+                {% if download %}
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v4"/></svg>
+                {% endif %}
+                {% if boxed_code == true %}Lieferform{% else %}Produktart{% endif %}
+              </dt>
+              <dd>{% if boxed_code == true %}Code in der Box{% else %}{{ product.type | escape }}{% endif %}</dd>
+            </div>
+          {% endif %}
+          {% if download %}
+            <div>
+              <dt>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+                Download über
+              </dt>
+              <dd>{{ download | escape }}</dd>
+            </div>
+          {% else %}
+            {% unless product.has_only_default_variant %}
+              {% for option in product.options_with_values %}
+                {% if option.selected_value != blank %}
+                  <div><dt>{{ option.name | escape }}</dt><dd>{{ option.selected_value | escape }}</dd></div>
+                {% endif %}
+              {% endfor %}
+            {% endunless %}
+            <div><dt>Produktname</dt><dd>{{ profile.title | default: product.title | escape }}</dd></div>
+            {% if profile.edition != blank %}
+              <div><dt>Edition</dt><dd>{{ profile.edition | escape }}</dd></div>
+            {% endif %}
+            {% if product.vendor != blank and profile == blank %}
+              <div><dt>Marke</dt><dd><a href="{{ brand_url }}">{{ product.vendor | escape }}</a></dd></div>
+            {% endif %}
+          {% endif %}
+        </dl>
+      </div>
+    </section>
+
     {% if information != blank %}
       <div class="game-article__info">
         <h2>Wichtige Informationen</h2>

@@ -24,7 +24,7 @@
     {%- endif -%}
     <li>
       <a href="{{ item.url | escape }}">
-        {% render 'game-accessory-content', title: item.title, kind: item.type, item: item %}
+        {% render 'game-accessory-content', title: item.title, item: item %}
         {{ 'icon-arrow.svg' | inline_asset_content }}
       </a>
     </li>
@@ -47,7 +47,7 @@
         {%- for row in preview_rows limit: 3 -%}
           {%- if row.title == blank -%}{%- continue -%}{%- endif -%}
           <li class="game-accessory__preview">
-            {% render 'game-accessory-content', title: row.title, kind: row.type %}
+            {% render 'game-accessory-content', title: row.title %}
           </li>
           {%- assign shown = shown | plus: 1 -%}
         {%- endfor -%}
