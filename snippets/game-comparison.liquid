@@ -16,7 +16,13 @@
     tabindex="-1"
   >
     <div class="game-comparison__intro">
-      <h2 id="ComparisonTitle-{{ section.id }}">Versionen im Vergleich</h2>
+      <h2 id="ComparisonTitle-{{ section.id }}">
+        {%- if product.options.size == 1 and product.options.first == 'Plattform' -%}
+          Plattformen im Vergleich
+        {%- else -%}
+          Versionen im Vergleich
+        {%- endif -%}
+      </h2>
       {% if count <= 50 %}
         <label class="game-comparison__filter" hidden>
           <input type="checkbox" role="switch" aria-controls="ComparisonTable-{{ section.id }}">

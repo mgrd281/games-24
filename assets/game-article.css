@@ -569,7 +569,7 @@
 }
 .game-article .product-guide__links { justify-content: start; margin: 0; }
 
-/* Each accessory has one link and one focus stop, including the price and the artwork. */
+/* Keep the product link and the single-variant add action separate. */
 .game-article .game-article__related h2 {
   display: flex;
   align-items: center;
@@ -606,13 +606,57 @@
   color: var(--product-ink);
 }
 
-.game-article__related a {
-  grid-template-columns: minmax(0, 1fr) 22px;
+.game-accessory {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+}
+
+.game-article__related a,
+.game-accessory__add {
   scroll-margin-block: calc(var(--header-group-height, 96px) + 1rem);
 }
 
-.game-article__related a:has(.game-accessory__art) {
+.game-accessory a:only-child {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) 22px;
+}
+
+.game-accessory a:has(.game-accessory__art) {
+  grid-template-columns: clamp(62px, 17vw, 80px) minmax(0, 1fr);
+}
+
+.game-accessory a:only-child:has(.game-accessory__art) {
   grid-template-columns: clamp(62px, 17vw, 80px) minmax(0, 1fr) 22px;
+}
+
+.game-accessory__purchase {
+  display: contents;
+}
+
+.game-accessory__purchase form {
+  margin: 0;
+}
+
+.game-accessory__purchase .game-accessory__add.button {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  min-height: 46px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.game-accessory__add .add-to-cart-icon {
+  width: 21px;
+  height: 21px;
+}
+
+.game-accessory__error {
+  grid-column: 1 / -1;
+  padding-block-end: 14px;
+  font: 660 .875rem/1.5 var(--product-font);
 }
 
 .game-accessory__art {

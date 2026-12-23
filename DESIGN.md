@@ -50,7 +50,8 @@ Für normalen Text mindestens 4,5 zu 1 Kontrast einhalten, für Bedienelemente m
 ## Lieferzeit auf der Produktseite
 
 - Der Preisblock zeigt die Lieferzeit für das ausgewählte Lieferland direkt unter dem Preis. Die Lieferzeiten in `snippets/product-delivery.liquid` mit der Seite „Versand und Lieferung“ abgleichen. Werktage sind Montag bis Freitag, außer an Feiertagen am Versand- oder Lieferort.
-- Die Entwurfsvorschau zeigt die vorgesehenen Euro-Beträge. „Versandkosten im Shop anzeigen“ im Preisblock erst aktivieren, wenn die Tarife in Shopify geprüft sind. Der Schalter ändert keine Versandtarife.
+- Der Preisblock zeigt den Paketversand für Deutschland (3,90 €) und die übrigen eingerichteten europäischen Ziele (8,99 €) in Euro. Die Tarife werden in Shopify unter „Märkte“ verwaltet. Bei Preisänderungen auch `snippets/product-delivery.liquid` anpassen oder die Anzeige im Preisblock deaktivieren. Der Schalter ändert keine Versandtarife.
+- Das Produktmetafeld `custom.code_in_box` steuert den aufklappbaren Hinweis zur Box direkt unter dem Preis. Für jede Plattform das passende Titelbild in Shopify der jeweiligen Variante zuordnen. Nur plattformübergreifende Bilder ohne Variantenzuordnung lassen.
 - Für Vorbestellungen das Tag `Vorbestellung` verwenden. Ein bestätigtes zukünftiges Versanddatum im Datumsfeld `custom.versand_ab` der Variante oder des Produkts hinterlegen. Die Variante hat Vorrang. Nach Versandstart das Tag entfernen, sobald der Artikel regulär lieferbar ist.
 
 ## Markenseiten

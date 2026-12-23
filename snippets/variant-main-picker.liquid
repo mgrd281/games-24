@@ -118,7 +118,11 @@
               {% if forloop.first and product_page and option_count > 1 and option_count <= 50 %}
                 <a class="game-compare-link" href="#GameComparison-{{ section.id }}">
                   <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></svg>
-                  {{ 'product_page.compare' | t | escape }}
+                  {% if product_resource.options.size == 1 and product_option.name == 'Plattform' %}
+                    {{ 'product_page.compare_platforms' | t | escape }}
+                  {% else %}
+                    {{ 'product_page.compare' | t | escape }}
+                  {% endif %}
                 </a>
               {% endif %}
             </legend>

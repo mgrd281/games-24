@@ -97,9 +97,9 @@
     {% if columns != blank %}<div class="g24-footer__columns">{{ columns }}</div>{% endif %}
 
     <div class="g24-footer__brand">
-      <a class="g24-footer__logo" href="{{ routes.root_url }}">
-        {%- if settings.logo -%}
-          {% assign logo = settings.logo_inverse | default: settings.logo %}
+      {% assign logo = settings.logo_inverse | default: settings.logo %}
+      <a class="g24-footer__logo{% if logo != blank and settings.logo_inverse == blank %} g24-footer__logo--light{% endif %}" href="{{ routes.root_url }}">
+        {%- if logo != blank -%}
           {{ logo | image_url: width: 720 | image_tag: loading: 'lazy', widths: '240, 360, 480, 720', sizes: '(max-width: 749px) 220px, 360px', alt: shop.name }}
         {%- elsif shop.name == 'Games 24' -%}
           <svg class="g24-footer__letters" aria-hidden="true" focusable="false" viewBox="0 0 1004 146" fill="currentColor">
@@ -126,14 +126,54 @@
         <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</span>
         {% if cfg.tagline != blank %}<span>{{ cfg.tagline | escape }}</span>{% endif %}
       </div>
-      {% if shop.policies.size > 0 %}
-        <nav aria-label="Rechtliches" class="g24-footer__legal">
-          {% for policy in shop.policies %}
-            {% if policy != blank and policy.url != blank %}
-              <a href="{{ policy.url | escape }}">{{ policy.title | escape }}</a>
-            {% endif %}
-          {% endfor %}
-        </nav>
+      {% capture legal_links %}
+        {% liquid
+          assign menu_urls = menu_links | map: 'url'
+          assign policy_urls = shop.policies | map: 'url' | join: ' '
+          assign page_handles = 'impressum,kontaktinformationen,versand-und-lieferung,allgemeine-geschaeftsbedingungen,widerrufsbelehrung,reklamation-und-gewaehrleistung,jugendschutz-und-altersfreigaben' | split: ','
+        %}
+        {% for policy in shop.policies %}
+          {% if policy.url == blank or menu_urls contains policy.url %}{% continue %}{% endif %}
+          <a href="{{ policy.url | escape }}">{{ policy.title | escape }}</a>
+        {% endfor %}
+        {% comment %}Use the merchant's published shop pages only where a native policy is absent.{% endcomment %}
+        {% for handle in page_handles %}
+          {% liquid
+            assign legal_page = pages[handle]
+            if legal_page.url == blank or legal_page.published_at == blank or menu_urls contains legal_page.url
+              continue
+            endif
+            assign link_label = legal_page.title
+            case handle
+              when 'impressum'
+                if policy_urls contains '/policies/legal-notice'
+                  continue
+                endif
+              when 'kontaktinformationen'
+                if policy_urls contains '/policies/contact-information'
+                  continue
+                endif
+              when 'versand-und-lieferung'
+                if shop.shipping_policy.url != blank
+                  continue
+                endif
+              when 'allgemeine-geschaeftsbedingungen'
+                if shop.terms_of_service.url != blank
+                  continue
+                endif
+                assign link_label = 'AGB'
+              when 'widerrufsbelehrung'
+                if shop.refund_policy.url != blank
+                  continue
+                endif
+                assign link_label = 'Widerrufsbelehrung'
+            endcase
+          %}
+          <a href="{{ legal_page.url | escape }}"{% if page.id == legal_page.id %} aria-current="page"{% endif %}>{{ link_label | escape }}</a>
+        {% endfor %}
+      {% endcapture %}
+      {% if legal_links != blank %}
+        <nav aria-label="Rechtliches" class="g24-footer__legal">{{ legal_links }}</nav>
       {% endif %}
       {% if cfg.payments and shop.enabled_payment_types.size > 0 %}
         <ul class="g24-footer__payments" role="list" aria-label="Zahlungsarten">

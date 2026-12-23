@@ -8,6 +8,9 @@
   assign variant = item.selected_or_first_available_variant
   assign boxed_code = item.metafields.custom.code_in_box.value
   assign shipping = shop.shipping_policy
+  if shipping.body == blank and pages['versand-und-lieferung'].published_at != blank
+    assign shipping = pages['versand-und-lieferung']
+  endif
 -%}
 <product-service class="game-service" id="Service-{{ section_id }}">
   <div data-service-variant>
@@ -28,18 +31,6 @@
       </a>
     {%- endif -%}
   </div>
-  {%- if boxed_code == true -%}
-    <details class="game-service__delivery">
-      <summary>
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
-          <path d="M21 7v10l-9 5-9-5V7l9-5 9 5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/>
-        </svg>
-        <span>{{ 'product_page.code_in_box' | t | escape }}</span>
-        {{ 'icon-plus.svg' | inline_asset_content }}
-      </summary>
-      <p>{{ 'product_page.format_explanation' | t | escape }}</p>
-    </details>
-  {%- endif -%}
   {%- if shipping.body != blank or boxed_code == true -%}
     <div class="game-service__shipping">
       <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">

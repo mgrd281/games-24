@@ -117,6 +117,8 @@ class GameGallery extends HTMLElement {
     this.#controller = new AbortController();
     const { signal } = this.#controller;
     this.#track = this.querySelector('.gg-track');
+    // A platform with no matching media renders a static title instead of zoom controls.
+    if (!this.#track) return;
     this.#dialog = this.querySelector('.gg-viewer');
     this.#navs = this.querySelectorAll('.gg-nav');
     this.#zoom = new ImageZoom(this.querySelector('.gg-canvas'), (step) => this.#select(this.#index + step), signal);
@@ -160,7 +162,7 @@ class GameGallery extends HTMLElement {
 
   disconnectedCallback() {
     this.#controller.abort();
-    this.#dialog.close();
+    this.#dialog?.close();
   }
 
   #updateScrollButtons = () => {

@@ -13,10 +13,8 @@
   assign boxed_code = product.metafields.custom.code_in_box.value
   # The article is German even on the shop's default English storefront route.
   assign heading = 'Artikelbeschreibung'
-  assign format_note = 'Downloadcode in der Box · Keine Disc'
   if request.locale.iso_code == 'de'
     assign heading = 'product_page.description' | t | escape
-    assign format_note = 'product_page.code_in_box' | t | escape
   endif
   assign platform = variant.title
   if boxed_code == true
@@ -83,16 +81,15 @@
   </div>
 
   {% capture information %}
-    {% if boxed_code == true %}
-      <div class="game-article__line">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>
-        <span>{{ format_note }}</span>
-      </div>
-    {% endif %}
     {% if profile.rating != blank %}
       <div class="game-article__line">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8.5 11.5l2.5 2.5 4.5-5"/></svg>
-        <span>{{ profile.rating | escape }}</span>
+        {% assign age_info = pages['jugendschutz-und-altersfreigaben'] %}
+        {% if age_info.published_at != blank %}
+          <a href="{{ age_info.url | escape }}">{{ profile.rating | escape }} · Jugendschutz</a>
+        {% else %}
+          <span>{{ profile.rating | escape }}</span>
+        {% endif %}
       </div>
     {% endif %}
     {% if policy_links != blank %}<div class="product-guide__links">{{ policy_links }}</div>{% endif %}
@@ -173,7 +170,7 @@
         {{ information }}
       </div>
     {% endif %}
-    {% render 'game-accessories', product: product, variant: variant %}
+    {% render 'game-accessories', product: product, variant: variant, section_id: section_id %}
   </div>
 </game-article>
 <script type="module" src="{{ 'game-article.js' | asset_url }}"></script>

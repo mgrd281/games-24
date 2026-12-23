@@ -10,6 +10,46 @@ game-gallery {
   background: #fff;
 }
 
+.gg-platform {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: var(--gg-height);
+  border-radius: 4px;
+  background-color: var(--gg-image-background);
+  padding: 24px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font: 600 1rem/1.5 var(--product-font);
+}
+
+.gg-platform svg {
+  width: clamp(68px, 16%, 104px);
+  fill: currentColor;
+  margin-bottom: 12px;
+}
+
+.gg-platform strong {
+  font-size: clamp(1.375rem, 2.6vw, 2.25rem);
+  letter-spacing: -.04em;
+  line-height: 1.15;
+}
+
+.gg-platform strong::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  border-bottom: 1px solid var(--g24-divider);
+  margin: clamp(12px, 1.4vw, 20px) auto;
+}
+
+.gg-platform small {
+  color: var(--product-muted);
+  font-size: .875rem;
+  font-weight: 500;
+}
+
 .gg-track {
   display: flex;
   background-color: var(--gg-image-background);
@@ -219,7 +259,8 @@ html:has(.gg-viewer[open]) .page-wrapper { overflow: hidden; }
 
 @media (max-width: 767px) {
   game-gallery {
-    --gg-height: clamp(215px, min(86vw, 37svh), 390px);
+    /* Leave room for both delivery rows and the primary action on shorter screens. */
+    --gg-height: clamp(206px, min(86vw, 36svh, 75svh - 350px), 390px);
     padding-inline: 16px;
   }
   game-gallery .gg-nav:not([hidden]) {

@@ -23,13 +23,26 @@
   assign selected_product = closest.product
   assign selected_variant_media = selected_product.selected_or_first_available_variant.featured_media
 
-  if block_settings.hide_variants and selected_variant_media == blank
+  # A console cover belongs only to its assigned variants. Unassigned screenshots
+  # and other shared media remain available for every platform.
+  assign game_profile = selected_product.metafields.custom.game_profile.value
+  if game_profile != blank
+    for option in selected_product.options_with_values
+      assign option_name = option.name | downcase
+      if option_name == 'plattform' or option_name == 'platform'
+        assign game_platform = option.selected_value | append: ''
+        break
+      endif
+    endfor
+  endif
+
+  if block_settings.hide_variants and selected_variant_media == blank and game_platform == blank
     assign selected_variant_media = selected_product.featured_media
   endif
 
   assign first_3d_model = selected_product.media | where: 'media_type', 'model' | first
 
-  if block_settings.hide_variants
+  if block_settings.hide_variants or game_platform != blank
     assign variant_images = selected_product.images | where: 'attached_to_variant?', true | map: 'src'
   endif
 
@@ -118,12 +131,16 @@
   endif
 
   assign sorted_media = '' | split: ','
-  if selected_variant_media
-    assign sorted_media = sorted_media | concat: selected_product.media | where: 'id', selected_variant_media.id
+  if selected_variant_media or game_platform != blank
+    if selected_variant_media
+      assign sorted_media = selected_product.media | where: 'id', selected_variant_media.id
+    endif
 
     for media in selected_product.media
-      if block_settings.hide_variants and variant_images contains media.src and sorted_media.size > 0
-        continue
+      if game_platform != blank or sorted_media.size > 0
+        if variant_images contains media.src
+          continue
+        endif
       endif
 
       if media.id != selected_variant_media.id
@@ -138,7 +155,9 @@
   endif
   assign gallery_images = sorted_media | where: 'media_type', 'image'
   assign use_game_gallery = false
-  if show_zoom_button and block_settings.zoom and media_presentation == 'carousel' and gallery_images.size > 0 and gallery_images.size == sorted_media.size
+  if game_platform != blank and sorted_media.size == 0
+    assign use_game_gallery = true
+  elsif show_zoom_button and block_settings.zoom and media_presentation == 'carousel' and gallery_images.size > 0 and gallery_images.size == sorted_media.size
     assign use_game_gallery = true
   endif
 
@@ -398,7 +417,13 @@
     data-presentation="carousel"
     {{ block_shopify_attributes }}
   >
-    {% render 'game-gallery', images: gallery_images, title: selected_product.title, sizes: sizes %}
+    {% render 'game-gallery',
+      images: gallery_images,
+      title: selected_product.title,
+      sizes: sizes,
+      platform: game_platform,
+      profile: game_profile
+    %}
   </media-gallery>
 {% else %}
   {%- if block_settings.zoom -%}

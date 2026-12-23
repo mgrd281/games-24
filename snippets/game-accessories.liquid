@@ -2,6 +2,7 @@
   Variant-specific accessories with the store's product-level recommendations as a fallback.
   @param {product} product - Current product.
   @param {variant} variant - Selected variant.
+  @param {string} section_id - Parent product section.
 {% enddoc %}
 
 {%- liquid
@@ -19,14 +20,52 @@
 
 {%- capture links -%}
   {%- for item in accessories -%}
-    {%- if item == blank or item.id == product.id or item.url == blank or item.available == false or item.price == blank or item.price <= 0 -%}
+    {%- if item == blank or item.id == product.id or item.url == blank or item.published_at == blank or item.available == false or item.price == blank or item.price <= 0 -%}
       {%- continue -%}
     {%- endif -%}
-    <li>
+    {% liquid
+      # Only add a single unit when no choice, subscription or quantity rule is required.
+      assign accessory = item.selected_or_first_available_variant
+      assign minimum = accessory.quantity_rule.min | default: 1
+      assign increment = accessory.quantity_rule.increment | default: 1
+      assign can_add = false
+      if item.has_only_default_variant and accessory.available and accessory.price > 0 and minimum == 1 and increment == 1
+        unless item.gift_card? or item.requires_selling_plan or item.selling_plan_groups.size > 0
+          assign can_add = true
+        endunless
+      endif
+    %}
+    <li class="game-accessory">
       <a href="{{ item.url | escape }}">
         {% render 'game-accessory-content', title: item.title, item: item %}
-        {{ 'icon-arrow.svg' | inline_asset_content }}
+        {% unless can_add %}{{ 'icon-arrow.svg' | inline_asset_content }}{% endunless %}
       </a>
+      {% if can_add %}
+        {% capture form_id %}Accessory-{{ section_id }}-{{ variant.id }}-{{ accessory.id }}{% endcapture %}
+        {% capture button_label %}<span class="visually-hidden">{{ item.title | escape }} in den Warenkorb legen</span>{% endcapture %}
+        <product-form-component
+          class="game-accessory__purchase"
+          id="{{ form_id }}-component"
+          data-product-id="{{ item.id }}"
+          data-section-id="{{ section_id }}"
+          data-static-variant
+          on:submit="/handleSubmit"
+        >
+          <span ref="liveRegion" class="visually-hidden" role="status" aria-atomic="true"></span>
+          {% form 'product', item, id: form_id, data-type: 'add-to-cart-form' %}
+            <input type="hidden" name="id" ref="variantId" value="{{ accessory.id }}">
+            <input type="hidden" name="quantity" value="1">
+            {% render 'add-to-cart-button',
+              product: item,
+              add_to_cart_text: button_label,
+              class: 'game-accessory__add add-to-cart-button',
+              can_add_to_cart: true,
+              show_icon: true
+            %}
+          {% endform %}
+          <span class="game-accessory__error hidden" ref="addToCartTextError"></span>
+        </product-form-component>
+      {% endif %}
     </li>
     {%- assign shown = shown | plus: 1 -%}
     {%- if shown == 3 -%}{%- break -%}{%- endif -%}
