@@ -6,6 +6,9 @@
   assign block_settings = block.settings
   assign product_resource = closest.product
   assign selected_variant = product_resource.selected_or_first_available_variant
+  if request.page_type == 'product' and product_resource.id == product.id and block_settings.show_delivery_estimate
+    assign show_delivery = true
+  endif
 -%}
 
 {% liquid
@@ -54,6 +57,8 @@
   {{ block.shopify_attributes }}
 >
   {% render 'price',
+    show_delivery: show_delivery,
+    confirmed_rates: block_settings.confirmed_shipping_rates,
     show_unit_price: true,
     show_savings: block_settings.show_savings,
     product_resource: product_resource,
@@ -130,6 +135,20 @@
       "type": "checkbox",
       "id": "show_tax_info",
       "label": "t:settings.show_tax_info",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_delivery_estimate",
+      "label": "t:settings.show_delivery_estimate",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "confirmed_shipping_rates",
+      "label": "t:settings.confirmed_shipping_rates",
+      "info": "t:settings.confirmed_shipping_rates_info",
+      "visible_if": "{{ block.settings.show_delivery_estimate }}",
       "default": false
     },
     {

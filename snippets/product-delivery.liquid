@@ -1,0 +1,98 @@
+{% doc %}
+  Delivery times for a shippable, available variant. The price container is
+  replaced by Shopify's variant response. Keep the bands in sync with
+  "Versand und Lieferung". A release date alone never confirms dispatch.
+
+  @param {product} item - Product being viewed.
+  @param {variant} variant - Selected variant.
+  @param {boolean} [confirmed_rates] - Allow the preview rates on published products.
+{% enddoc %}
+
+{%- liquid
+  assign country = localization.country
+  case country.iso_code
+    when 'DE'
+      assign days = '1–2'
+    when 'AT', 'BE', 'BG', 'CH', 'CZ', 'DK', 'EE', 'FI', 'FR', 'GB', 'HR', 'HU', 'IE', 'IT', 'LI', 'LT', 'LU', 'LV', 'MC', 'NL', 'PL', 'RO', 'SE', 'SI', 'SK'
+      assign days = '3–7'
+    when 'AX', 'GR', 'MT', 'NO'
+      assign days = '5–10'
+    when 'AD', 'AL', 'BA', 'IC', 'IS', 'MD', 'ME', 'SM', 'UA', 'VA', 'XK'
+      assign days = '5–15'
+    when 'CY'
+      assign days = '15–22'
+    when 'BY', 'FO', 'GG', 'GI', 'IM', 'JE', 'MK', 'RS', 'RU'
+      assign days = '10–25'
+
+    # For ES and PT the selected country alone cannot distinguish island destinations.
+    when 'ES'
+      assign days = '3–15'
+      assign regional_key = 'product_page.delivery.spain'
+    when 'PT'
+      assign days = '3–10'
+      assign regional_key = 'product_page.delivery.portugal'
+  endcase
+
+  assign minimum = variant.quantity_rule.min | default: 1
+  assign tags = item.tags | join: '|' | downcase | split: '|'
+  assign dispatch = variant.metafields.custom.versand_ab | default: item.metafields.custom.versand_ab
+  if dispatch.type == 'date'
+    assign dispatch_day = dispatch.value | date: '%Y%m%d' | plus: 0
+    assign today = 'now' | date: '%Y%m%d' | plus: 0
+    if dispatch_day > today
+      assign dispatch_date = dispatch.value | date: '%d.%m.%Y'
+    endif
+  endif
+
+  if dispatch_date != blank
+    assign headline = 'product_page.delivery.dispatch' | t: date: dispatch_date
+  elsif tags contains 'vorbestellung' or tags contains 'preorder' or tags contains 'pre-order' or item.metafields.custom.vorbestellung.value == true
+    assign headline = 'product_page.delivery.preorder' | t
+    assign pending = true
+  elsif variant.inventory_management != blank and variant.inventory_quantity < minimum
+    assign days = nil
+  elsif item.requires_selling_plan
+    assign days = nil
+  elsif days != blank
+    assign headline = 'product_page.delivery.estimate' | t: days: days
+  endif
+
+  # Do not advertise unverified rates to shoppers or convert a euro amount as local currency.
+  assign route = request.path | split: '/' | last
+  if route == 'products_preview' and item.published_at == blank
+    assign confirmed_rates = true
+  endif
+  if confirmed_rates and cart.currency.iso_code == 'EUR'
+    assign fee = 899
+    if country.iso_code == 'DE'
+      assign fee = 390
+    endif
+    assign fee = fee | money
+  endif
+-%}
+
+{%- if days != blank and headline != blank -%}
+  <details class="game-delivery">
+    <summary>
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-13 5 2.5 2.5 5-5"/>
+      </svg>
+      <span>{{ headline | escape }}</span>
+      {%- if fee != blank -%}
+        <span class="game-delivery__fee"><span class="visually-hidden">{{ 'product_page.delivery.cost' | t | escape }} </span>{{ fee | escape }}</span>
+      {%- endif -%}
+      {{ 'icon-caret.svg' | inline_asset_content }}
+    </summary>
+    <div class="game-delivery__info">
+      <strong>{{ country.name | escape }}</strong>
+      {%- if fee != blank %} · {{ 'product_page.delivery.order_fee' | t: price: fee | escape }}{% endif %}
+      {%- if pending -%}
+        <p>{{ 'product_page.delivery.pending' | t | escape }}</p>
+      {%- else -%}
+        {% if regional_key %}<p>{{ regional_key | t | escape }}</p>{% endif %}
+        {% if dispatch_date == blank %}<p>{{ 'product_page.delivery.start' | t | escape }}</p>{% endif %}
+        <p>{{ 'product_page.delivery.weekdays' | t | escape }}</p>
+      {%- endif -%}
+    </div>
+  </details>
+{%- endif -%}
