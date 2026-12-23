@@ -19,12 +19,6 @@
     block_shopify_attributes: block.shopify_attributes,
   %}
 {% enddoc %}
-{%- if block_settings.zoom -%}
-  <script
-    src="{{ 'zoom-dialog.js' | asset_url }}"
-    type="module"
-  ></script>
-{%- endif -%}
 {%- liquid
   assign selected_product = closest.product
   assign selected_variant_media = selected_product.selected_or_first_available_variant.featured_media
@@ -142,7 +136,11 @@
   else
     assign sorted_media = selected_product.media
   endif
-  assign has_image_drop = sorted_media | has: 'media_type', 'image'
+  assign gallery_images = sorted_media | where: 'media_type', 'image'
+  assign use_game_gallery = false
+  if show_zoom_button and block_settings.zoom and media_presentation == 'carousel' and gallery_images.size > 0 and gallery_images.size == sorted_media.size
+    assign use_game_gallery = true
+  endif
 
   # Determine if we're in single column mode (carousel or grid with one column)
   assign is_single_column = false
@@ -230,7 +228,7 @@
     endif
   endif
 -%}
-{%- if has_image_drop -%}
+{%- if gallery_images.size > 0 and use_game_gallery == false -%}
   <script
     src="{{ 'drag-zoom-wrapper.js' | asset_url }}"
     type="module"
@@ -393,7 +391,19 @@
   >
     {{ 'product-apparel-1' | placeholder_svg_tag: 'product-media-gallery__placeholder-image' }}
   </div>
+{% elsif use_game_gallery %}
+  <media-gallery
+    class="spacing-style sticky-content game-media"
+    style="{% render 'spacing-style', settings: block_settings %}"
+    data-presentation="carousel"
+    {{ block_shopify_attributes }}
+  >
+    {% render 'game-gallery', images: gallery_images, title: selected_product.title, sizes: sizes %}
+  </media-gallery>
 {% else %}
+  {%- if block_settings.zoom -%}
+    <script src="{{ 'zoom-dialog.js' | asset_url }}" type="module"></script>
+  {%- endif -%}
   <media-gallery
     class="
       spacing-style
