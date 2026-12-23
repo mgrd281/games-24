@@ -37,11 +37,11 @@
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
         <rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/>
       </svg>
-      {{ 'product_page.service.title' | t | escape }}
+      {{ 'product_page.service.title' | t | escape_once }}
       {{ 'icon-caret.svg' | inline_asset_content }}
     </summary>
     <div class="game-support__body">
-      <strong>{{ 'product_page.service.payments' | t | escape }}</strong>
+      <strong>{{ 'product_page.service.payments' | t | escape_once }}</strong>
       {%- capture payment_icons -%}
         {%- for method in shop.enabled_payment_types -%}
           {%- unless method == 'bogus' or method == 'test' -%}
@@ -53,19 +53,19 @@
       {% if payment_icons != blank %}
         <ul role="list" class="game-support__payments">{{ payment_icons }}</ul>
       {% endif %}
-      <p>{{ 'product_page.service.checkout' | t | escape }}</p>
+      <p>{{ 'product_page.service.checkout' | t | escape_once }}</p>
 
-      <strong>{{ 'product_page.service.returns' | t | escape }}</strong>
-      <p>{{ 'product_page.service.warranty' | t | escape }}</p>
+      <strong>{{ 'product_page.service.returns' | t | escape_once }}</strong>
+      <p>{{ 'product_page.service.warranty' | t | escape_once }}</p>
       {% if returns.body != blank and returns.url != blank %}
-        <a href="{{ returns.url | escape }}">{{ 'product_page.service.return_link' | t | escape }} {{ 'icon-arrow.svg' | inline_asset_content }}</a>
+        <a href="{{ returns.url | escape }}">{{ 'product_page.service.return_link' | t | escape_once }} {{ 'icon-arrow.svg' | inline_asset_content }}</a>
       {% endif %}
       {% if warranty.published_at != blank %}
-        <a href="{{ warranty.url | escape }}">{{ 'product_page.service.warranty_link' | t | escape }} {{ 'icon-arrow.svg' | inline_asset_content }}</a>
+        <a href="{{ warranty.url | escape }}">{{ 'product_page.service.warranty_link' | t | escape_once }} {{ 'icon-arrow.svg' | inline_asset_content }}</a>
       {% endif %}
       {% if contact.published_at != blank or shop.email != blank %}
         <a href="{% if contact.published_at != blank %}{{ contact.url | escape }}{% else %}mailto:{{ shop.email | escape }}{% endif %}">
-          {{ 'product_page.service.contact' | t | escape }} {{ 'icon-arrow.svg' | inline_asset_content }}
+          {{ 'product_page.service.contact' | t | escape_once }} {{ 'icon-arrow.svg' | inline_asset_content }}
         </a>
       {% endif %}
     </div>
