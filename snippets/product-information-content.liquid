@@ -118,9 +118,6 @@
         data-testid="product-information-media"
       >
         {{ media_gallery }}
-        {% if show_skip_link and product.media.size == 1 and product.variants.size > 1 and product.metafields.custom.game_profile.value != blank %}
-          <p class="product-gallery-note">{{ 'product_page.shared_cover' | t | escape }}</p>
-        {% endif %}
       </div>
     {% endcapture %}
 
