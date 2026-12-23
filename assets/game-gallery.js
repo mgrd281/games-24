@@ -108,6 +108,7 @@ class GameGallery extends HTMLElement {
   #controller;
   #track;
   #slides;
+  #pager;
   #navs;
   #dialog;
   #zoom;
@@ -120,15 +121,19 @@ class GameGallery extends HTMLElement {
     // A platform with no matching media renders a static title instead of zoom controls.
     if (!this.#track) return;
     this.#dialog = this.querySelector('.gg-viewer');
+    this.#pager = this.querySelector('.gg-pager');
     this.#navs = this.querySelectorAll('.gg-nav');
     this.#zoom = new ImageZoom(this.querySelector('.gg-canvas'), (step) => this.#select(this.#index + step), signal);
     this.#setupSlides();
 
     this.addEventListener('click', this.#click, { signal });
     this.addEventListener('keydown', this.#keydown, { signal });
+    // On rotation the track can scroll before ResizeObserver realigns it.
+    // Keep the selected image until the new slide width is in use.
+    let trackWidth = this.#track.clientWidth;
     this.#track.addEventListener('scroll', () => {
       const width = this.#track.clientWidth;
-      if (!width || this.#dialog.open) return;
+      if (!width || width !== trackWidth || this.#dialog.open) return;
       const index = Math.round(this.#track.scrollLeft / width);
       if (index !== this.#index && this.#slides[index]) this.#select(index, false);
     }, { signal });
@@ -144,6 +149,7 @@ class GameGallery extends HTMLElement {
       this.#slides[this.#index].focus({ preventScroll: true });
     }, { signal });
     const resize = new ResizeObserver(() => {
+      trackWidth = this.#track.clientWidth;
       this.#align();
       if (this.#dialog.open) this.#zoom.reset();
     });
@@ -192,6 +198,7 @@ class GameGallery extends HTMLElement {
       if (!nav.hidden) nav.replaceChildren(...buttons.map((button) => button.cloneNode(true)));
     }
     this.#select(this.#index);
+    if (this.#pager) this.#pager.hidden = false;
   }
 
   #align() {
@@ -201,6 +208,9 @@ class GameGallery extends HTMLElement {
   #select(index, align = true) {
     const count = this.#slides.length;
     this.#index = (index + count) % count;
+    if (this.#pager) {
+      this.#pager.querySelector('span').textContent = `${this.#index + 1} / ${count}`;
+    }
     if (align) this.#align();
     this.#slides.forEach((slide, i) => { slide.tabIndex = i === this.#index ? 0 : -1; });
     for (const nav of this.#navs) {

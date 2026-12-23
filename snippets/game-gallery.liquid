@@ -39,7 +39,7 @@
         endif
       %}
       <a
-        class="gg-slide"
+        class="gg-slide{% if media.preview_image.aspect_ratio < 0.9 %} gg-slide--portrait{% endif %}"
         href="{{ media.preview_image | image_url: width: 3840 | escape }}"
         data-thumb="{{ media.preview_image | image_url: width: 180 | escape }}"
         aria-label="{{ label | escape }} – {{ 'actions.open_image_in_full_screen' | t | escape }}"
@@ -57,6 +57,17 @@
     {% endfor %}
   </div>
   <div class="gg-nav" role="group" aria-label="{{ 'product_page.gallery_title' | t | escape }}" hidden></div>
+  {% if images.size > 1 %}
+    <div class="gg-pager" hidden>
+      <button type="button" data-step="-1" aria-label="{{ 'product_page.gallery_previous' | t | escape }}">
+        {{ 'icon-chevron-left.svg' | inline_asset_content }}
+      </button>
+      <span role="status" aria-atomic="true"></span>
+      <button type="button" data-step="1" aria-label="{{ 'product_page.gallery_next' | t | escape }}">
+        {{ 'icon-chevron-right.svg' | inline_asset_content }}
+      </button>
+    </div>
+  {% endif %}
 
   <button type="button" class="gg-scroll" data-scroll="-1" aria-label="{{ 'product_page.gallery_up' | t | escape }}">
     {{ 'icon-chevron-left.svg' | inline_asset_content }}

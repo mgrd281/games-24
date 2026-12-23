@@ -100,7 +100,7 @@ game-gallery :is(button, a):focus-visible {
   box-shadow: inset 0 0 0 5px white;
 }
 
-.gg-scroll { display: none; }
+.gg-scroll, .gg-pager { display: none; }
 
 .gg-nav:not([hidden]) {
   display: flex;
@@ -257,12 +257,14 @@ html:has(.gg-viewer[open]) .page-wrapper { overflow: hidden; }
   .gg-canvas:not([data-moving]) img { transition: transform 150ms ease-out; }
 }
 
-@media (max-width: 767px) {
+@media (750px <= width < 768px) {
   game-gallery {
-    /* Leave room for both delivery rows and the primary action on shorter screens. */
     --gg-height: clamp(206px, min(86vw, 36svh, 75svh - 350px), 390px);
     padding-inline: 16px;
   }
+}
+
+@media (max-width: 767px) {
   game-gallery .gg-nav:not([hidden]) {
     flex-direction: row;
     justify-content: safe center;
@@ -311,4 +313,49 @@ html:has(.gg-viewer[open]) .page-wrapper { overflow: hidden; }
   .gg-control[data-step='-1'] { left: 4px; }
   .gg-control[data-step='1'] { right: 4px; }
   .gg-viewer:has([data-zoomed]) :is(.gg-nav, [data-step]) { visibility: hidden; }
+}
+
+@media (width < 750px) {
+  /* The product grid already spans the screen. Keep the artwork inside the
+     stage and reserve the top corners for the collection and share actions. */
+  game-gallery {
+    --gg-height: clamp(256px, min(108vw, 48svh, 80svh - 310px), 510px);
+    position: relative;
+    background: var(--gg-image-background);
+  }
+
+  .gg-track, .gg-platform { border-radius: 0; }
+  .gg-slide {
+    grid-template: 100% / 92%;
+    padding-block: 62px 24px;
+  }
+  /* Tall covers fit between the two controls. Wider photos start below them. */
+  .gg-slide--portrait {
+    grid-template-columns: calc(100% - 136px);
+    padding-block-start: 24px;
+  }
+  .gg-platform { padding-block-start: 52px; }
+
+  game-gallery > .gg-nav:not([hidden]) { display: none; }
+  game-gallery:has(.gg-pager) .gg-slide { padding-block-end: 60px; }
+  .gg-pager:not([hidden]) {
+    position: absolute;
+    inset: auto 0 8px;
+    margin-inline: auto;
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    border-radius: 24px;
+    background: #fff;
+    font: 650 .8125rem/1.4 var(--product-font);
+    font-variant-numeric: tabular-nums;
+  }
+  .gg-pager button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+  }
+  .gg-pager svg { width: 9px; height: 14px; }
 }
