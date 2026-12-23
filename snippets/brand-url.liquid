@@ -8,10 +8,13 @@
   if name != blank
     assign handle = name | handleize | prepend: 'marke-'
     assign listing = collections[handle]
-    if listing.url != blank
+    assign listing_vendor = listing.metafields.custom.brand_vendor.value | default: listing.title | strip | downcase
+    assign vendor_key = name | downcase
+    if listing.url != blank and listing.template_suffix == 'brand' and listing_vendor == vendor_key
       echo listing.url | escape
     else
-      echo name | url_for_vendor | escape
+      # New vendors get the same brand layout without a manually created collection.
+      echo name | url_for_vendor | append: '&view=brand' | escape
     endif
   endif
 -%}

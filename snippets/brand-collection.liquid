@@ -4,6 +4,7 @@
 {%- enddoc -%}
 
 {%- liquid
+  assign brand_name = listing.current_vendor | default: listing.metafields.custom.brand_vendor.value | default: listing.title
   assign banner = listing.image
   if listing.handle == 'marke-rockstar-games' and banner == blank
     assign banner = images['games24-vice-city.webp']
@@ -30,7 +31,7 @@
       {% if listing.handle == 'marke-rockstar-games' %}
         <img src="{{ 'brand-rockstar-games.webp' | asset_url }}" alt="" width="192" height="177">
       {% endif %}
-      <span>{{ listing.title | escape }}</span>
+      <span>{{ brand_name | escape }}</span>
     </h1>
   </div>
 
@@ -39,7 +40,7 @@
     {{ 'icon-chevron-right.svg' | inline_asset_content }}
     <a href="{{ routes.all_products_collection_url }}">{{ 'accessibility.link_to_catalog' | t | escape }}</a>
     {{ 'icon-chevron-right.svg' | inline_asset_content }}
-    <span aria-current="page">{{ listing.title | escape }}</span>
+    <span aria-current="page">{{ brand_name | escape }}</span>
   </nav>
 
   {% if listing.all_products_count == 0 %}

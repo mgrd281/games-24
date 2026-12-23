@@ -49,6 +49,14 @@ Für normalen Text mindestens 4,5 zu 1 Kontrast einhalten, für Bedienelemente m
 
 - Der Markenname über dem Produkttitel, das Logo und der gleichnamige Herausgeber in den Spieldetails führen zur selben Produktliste. Nur bei exakter Übereinstimmung von Herausgeber und Marke verlinken.
 - Für eine eigene Markenseite eine automatische Kollektion mit der Bedingung „Anbieter ist gleich Markenname“ anlegen. Den Handle aus `marke-` und dem von Shopify normalisierten Namen bilden, etwa `marke-rockstar-games`. Die Vorlage `collection.brand` verwenden und die Kollektion im Onlineshop veröffentlichen.
-- Ohne eigene Markenkollektion verwendet das Theme die Anbieterübersicht von Shopify. Plattformkollektionen wie `playstation` können mehrere Anbieter enthalten und sind kein Ersatz für die Markenliste. Produktentwürfe bleiben im Shop unsichtbar.
+- Bei abweichendem Kollektionstitel enthält das Kollektionsmetafeld `custom.brand_vendor` (einzeiliger Text) den genauen Anbieternamen, etwa „PlayStation“ für „Marke PlayStation“. Nur bei passender Vorlage und übereinstimmendem Namen wird die eigene Kollektion verwendet.
+- Für neue Anbieter verwendet das Theme automatisch die Shopify-Anbieterübersicht mit der Vorlage `brand`. Sie benötigt mindestens ein veröffentlichtes Produkt. Plattformkollektionen wie `playstation` können mehrere Anbieter enthalten. Produktentwürfe bleiben im Shop unsichtbar.
 - Das Kollektionsbild bildet den breiten Seitenkopf. Motive mit Platz für den Markennamen links und auf dem Smartphone unten wählen. Für Rockstar Games dient bei fehlendem Kollektionsbild die vorhandene Shopify-Datei `games24-vice-city.webp` als Ersatz.
 - Die Filter stammen aus Shopify Search & Discovery. Auf schmalen Bildschirmen öffnen sie sich zusammen mit der Sortierung. Nur bei einer komplett leeren Kollektion sind die Bedienelemente deaktiviert. Bei null Treffern nach dem Filtern muss das Zurücksetzen möglich bleiben.
+
+## Automatische Produktzuordnung
+
+- **Anbieter** einheitlich schreiben. Er bestimmt die Marke, unabhängig von der unterstützten Plattform.
+- **Produktkategorie** möglichst genau wählen. Die automatischen Kollektionen akzeptieren die passende Shopify-Kategorie einschließlich Unterkategorien oder den bisherigen Produkttyp. „PC- & Videospiele“ umfasst physische und digitale Spiele. „Zubehör für Videospielkonsolen“ und „Gaming-Headsets“ gehören zum Gaming-Zubehör. Controller, Gaming-Headsets und Ladestationen haben zusätzlich eigene Kollektionen.
+- **Plattform** bei mehreren Ausführungen als Variantenoption pflegen. Bei Zubehör mit fester Kompatibilität passende Tags wie `PS5`, `Xbox Series X|S`, `Nintendo Switch` oder `PC` setzen. Die Plattformkollektionen erkennen Tags oder Variantentitel. Ein Plattform-Tag erzeugt keine Variantenoption.
+- **Filter** werden für den gesamten Trefferbestand von Shopify bereitgestellt. Optionsfilter verwenden die exakte Optionsbezeichnung, Metafeldfilter die gepflegten Werte. Die Verfügbarkeit der Filter hängt von der Shop-Konfiguration und den Produkten ab. Keine fest verdrahteten Filterwerte oder clientseitige Filterung einer einzelnen Ergebnisseite.
