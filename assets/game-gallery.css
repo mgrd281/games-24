@@ -61,10 +61,6 @@ game-gallery :is(button, a):focus-visible {
 }
 
 .game-product:has(game-gallery[data-scenes]) .game-article__gallery { display: none; }
-.game-product .product-information__media:has(game-gallery) .product-gallery-note {
-  background: transparent;
-  padding-block: 10px 0;
-}
 
 .gg-scroll { display: none; }
 
@@ -129,9 +125,6 @@ game-gallery :is(button, a):focus-visible {
   .gg-scroll:disabled { color: #777; cursor: default; }
   game-gallery > .gg-nav img { max-height: 140px; object-fit: contain; }
   game-gallery > .gg-nav .gg-scene { min-height: 40px; object-fit: cover; object-position: 76% center; }
-  .game-product .product-information__media:has(game-gallery > .gg-nav:not([hidden])) .product-gallery-note {
-    padding-inline-start: calc(clamp(48px, 13.33%, 86px) + clamp(12px, 1.67vw, 24px) + 10px);
-  }
 }
 
 /* The modal has its own rail and never inherits an inline slide's crop or size. */
@@ -232,7 +225,6 @@ html:has(.gg-viewer[open]) .page-wrapper { overflow: hidden; }
     --gg-height: clamp(215px, min(86vw, 37svh), 390px);
     padding-inline: 16px;
   }
-  .game-product .product-information__media:has(game-gallery) .product-gallery-note { padding-block: 0 5px; }
   game-gallery .gg-nav:not([hidden]) {
     flex-direction: row;
     justify-content: safe center;

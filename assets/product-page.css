@@ -856,14 +856,6 @@
   align-self: start;
 }
 
-.game-product .product-gallery-note {
-  font: 520 .75rem/1.5 var(--product-font);
-  text-align: center;
-  color: var(--product-muted);
-  margin: 0;
-  padding: 7px 10px;
-}
-
 @media (min-width: 1000px) {
   .game-product .product-information.section--page-width .product-information__grid--half.product-information--media-left:not(.product-information--media-none, .product-information__grid--limit-details):not(:has(.media-gallery--extend)) {
     grid-template-columns: var(--full-page-grid-margin) calc(var(--full-page-grid-central-column-width) * .53) calc(var(--full-page-grid-central-column-width) * .47) var(--full-page-grid-margin);
@@ -875,7 +867,6 @@
 }
 
 @media (max-width: 749px) {
-  .game-product .product-gallery-note { padding: 0 10px 10px; background: var(--product-soft); }
   .product-navigation { padding: 0; }
   .game-product .variant-option--buttons .variant-option__button-label:not(.variant-option__button-label--has-swatch) { min-height: 50px; }
   .game-product .game-inquiry { margin-block-end: 14px; }
