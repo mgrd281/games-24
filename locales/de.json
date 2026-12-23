@@ -69,7 +69,9 @@
     "discount": "{{ percent }} % sparen",
     "description": "Artikelbeschreibung",
     "jump_to_description": "Zur Artikelbeschreibung",
-    "code_in_box": "Downloadcode in der Box · Keine Disc",
+    "code_in_box": "Downloadcode per Post · Keine Disc",
+    "variant_load_failed": "Auswahl konnte nicht geladen werden.",
+    "variant_retry": "Erneut versuchen",
     "related": "Das könnte dir auch gefallen"
   },
   "accessibility": {
@@ -281,6 +283,7 @@
     "view_more_details": "Weitere Details anzeigen",
     "inventory_low_stock": "Niedriger Lagerbestand",
     "inventory_in_stock": "Auf Lager",
+    "inventory_orderable": "Bestellbar",
     "inventory_out_of_stock": "Nicht vorrätig",
     "page_placeholder_title": "Seitentitel",
     "page_placeholder_content": "Wähle eine Seite aus, die angezeigt werden soll.",

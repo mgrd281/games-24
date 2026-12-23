@@ -28,7 +28,7 @@
     else
       if inventory_policy == 'continue'
         assign status = 'in_stock'
-        assign translation_key = 'content.inventory_in_stock'
+        assign translation_key = 'content.inventory_orderable'
       else
         assign status = 'out_of_stock'
         assign translation_key = 'content.inventory_out_of_stock'
@@ -36,7 +36,7 @@
     endif
   else
     assign status = 'in_stock'
-    assign translation_key = 'content.inventory_in_stock'
+    assign translation_key = 'content.inventory_orderable'
   endif
 -%}
 

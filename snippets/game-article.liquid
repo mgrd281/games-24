@@ -33,20 +33,21 @@
   <div class="game-article__main">
     {% if product.vendor != blank %}
       {% capture brand_url %}{% render 'brand-url', vendor: product.vendor %}{% endcapture %}
-      {% assign product_logo = product.metafields.custom.brand_logo.value %}
+      {% liquid
+        assign brand_handle = product.vendor | strip | handleize | prepend: 'marke-'
+        assign listing = collections[brand_handle]
+        assign collection_url = listing.url | escape
+        # A handle match alone does not guarantee this collection belongs to the vendor.
+        unless collection_url == brand_url
+          assign listing = nil
+        endunless
+        capture logo
+          render 'brand-logo', listing: listing, product_logo: product.metafields.custom.brand_logo.value, compact: true
+        endcapture
+      %}
       <div class="game-article__brand">
         <a href="{{ brand_url }}">
-          <span class="game-article__logo" aria-hidden="true">
-            {% if product_logo.media_type == 'image' %}
-              {{
-                product_logo.preview_image
-                | image_url: width: 192
-                | image_tag: widths: '48, 96, 144, 192', sizes: '(max-width: 600px) 36px, 42px', loading: 'lazy', alt: ''
-              }}
-            {% else %}
-              {{ product.vendor | strip | slice: 0 | upcase | escape }}
-            {% endif %}
-          </span>
+          {% if logo != blank %}<span class="game-article__logo" aria-hidden="true">{{ logo }}</span>{% endif %}
           <span class="game-article__brand-copy">
             <strong>{{ product.vendor | escape }}</strong>
             <span>Mehr von dieser Marke {{ 'icon-arrow.svg' | inline_asset_content }}</span>
@@ -56,9 +57,10 @@
     {% endif %}
 
     {% capture body %}
-      <div class="game-article__number" data-article-number>
-        {% if variant %}
-          Artikel-Nr. <bdi>{{ variant.sku | default: variant.id | escape }}</bdi>
+      {% comment %}Keep the variant swap target even when the merchant has not set a SKU.{% endcomment %}
+      <div class="game-article__number" data-article-number{% if variant.sku == blank %} hidden{% endif %}>
+        {% if variant.sku != blank %}
+          Artikel-Nr. <bdi>{{ variant.sku | escape }}</bdi>
         {% endif %}
       </div>
       {% comment %}The complete Shopify description also works without JavaScript.{% endcomment %}

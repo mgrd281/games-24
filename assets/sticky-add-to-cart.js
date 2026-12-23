@@ -231,11 +231,8 @@ class StickyAddToCartComponent extends Component {
     // Do not submit a stale variant while the section is being replaced.
     this.refs.addToCartButton.disabled = true;
     this.refs.addToCartButton.removeAttribute('aria-busy');
-    // Update variant ID from the event detail (variant:selected part)
-    const { optionValueId } = event.detail ?? {};
-    if (optionValueId) {
-      this.dataset.currentVariantId = optionValueId;
-    }
+    // An option value ID is not a purchasable variant ID.
+    this.dataset.currentVariantId = '';
 
     // Wait for the promise to resolve with variant update data
     event.promise
@@ -278,16 +275,13 @@ class StickyAddToCartComponent extends Component {
         if (variant == null) {
           this.#handleVariantUnavailable();
         }
+        this.refs.addToCartButton.disabled = !variant?.available || variantAvailable !== 'true';
         // Restore the current quantity display if needed
         this.#updateButtonText();
       })
-      .catch((error) => {
-        if (error?.name !== 'AbortError') console.warn('[sticky-add-to-cart] Event promise rejected:', error);
-      })
-      .finally(() => {
-        if (this.isConnected && revision === this.#revision) {
-          this.refs.addToCartButton.disabled = this.dataset.variantAvailable !== 'true';
-        }
+      .catch(() => {
+        // A failed request must not restore the previous variant's availability.
+        if (revision === this.#revision) this.refs.addToCartButton.disabled = true;
       });
   };
 

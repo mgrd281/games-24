@@ -1,0 +1,27 @@
+{%- doc -%}
+  Decorative logo next to a visible brand name. Never use a banner as a logo.
+  @param {collection} listing - The matching brand collection.
+  @param {media} [product_logo] - Optional product-level image override.
+  @param {boolean} [compact] - Render for the product description.
+{%- enddoc -%}
+{%- liquid
+  assign logo = product_logo
+  if logo.media_type != 'image'
+    assign logo = listing.metafields.custom.brand_logo.value
+  endif
+  assign sizes = '(max-width: 749px) 48px, 76px'
+  assign loading = 'eager'
+  if compact
+    assign sizes = '36px'
+    assign loading = 'lazy'
+  endif
+-%}
+{%- if logo.media_type == 'image' -%}
+  {{
+    logo.preview_image
+    | image_url: width: 192
+    | image_tag: widths: '36, 48, 72, 96, 144, 192', sizes: sizes, loading: loading, alt: ''
+  }}
+{%- elsif listing.handle == 'marke-rockstar-games' -%}
+  <img src="{{ 'brand-rockstar-games.webp' | asset_url }}" alt="" width="192" height="177" loading="{{ loading }}">
+{%- endif -%}

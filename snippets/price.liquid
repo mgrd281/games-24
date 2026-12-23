@@ -7,6 +7,7 @@
   @param {boolean} [main_offer] - Include the delivery format in the main product offer.
   @param {boolean} [show_delivery] - Show delivery details under the main product price.
   @param {boolean} [confirmed_rates] - Shipping rates have been verified for the live store.
+  @param {object} [delivery_settings] - Display amounts from the product price block, in euro cents.
   @param {boolean} [show_savings] - Show the selected variant's percentage discount.
   @param {boolean} [show_sale_price_first] - Whether to show the sale price first
 {%- enddoc -%}
@@ -153,7 +154,7 @@
     </details>
   {%- endif -%}
   {%- if show_delivery and selected_variant.available and selected_variant.requires_shipping -%}
-    {% render 'product-delivery', item: product_resource, variant: selected_variant, confirmed_rates: confirmed_rates %}
+    {% render 'product-delivery', item: product_resource, variant: selected_variant, confirmed_rates: confirmed_rates, delivery_settings: delivery_settings %}
   {%- endif -%}
 </div>
 {%- if has_volume_pricing -%}

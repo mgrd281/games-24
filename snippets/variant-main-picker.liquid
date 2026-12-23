@@ -34,6 +34,7 @@
     {% render 'variant-button-custom-styles', block_settings: block_settings, block_id: block.id %}
   {% endif %}
   <variant-picker
+    {% if product_page %}data-confirm-variant{% endif %}
     class="variant-picker spacing-style variant-picker--{{ block_settings.alignment }}{% if has_custom_variant_buttons %} variant-picker--custom-{{ block.id }}{% endif %}"
     style="
       {% render 'spacing-style', settings: block_settings %}
@@ -297,6 +298,14 @@
         {{ product_resource.selected_or_first_available_variant | json }}
       </script>
     </form>
+    {% if product_page %}
+      <div class="game-variant-error" data-variant-error hidden>
+        <span role="alert">{{ 'product_page.variant_load_failed' | t | escape }}</span>
+        <button type="button" class="button-unstyled" data-variant-retry on:click="/retrySelection">
+          {{ 'product_page.variant_retry' | t | escape }}
+        </button>
+      </div>
+    {% endif %}
   </variant-picker>
 {% endunless %}
 
