@@ -30,6 +30,7 @@
 
 {{ 'game-article.css' | asset_url | stylesheet_tag }}
 <game-article class="game-article" lang="de" id="Article-{{ uid }}">
+  {% render 'game-accessories', product: product, variant: variant, section_id: section_id %}
   <div class="game-article__main">
     {% if product.vendor != blank %}
       {% capture brand_url %}{% render 'brand-url', vendor: product.vendor %}{% endcapture %}
@@ -172,7 +173,6 @@
         {{ information }}
       </div>
     {% endif %}
-    {% render 'game-accessories', product: product, variant: variant, section_id: section_id %}
   </div>
 </game-article>
 <script type="module" src="{{ 'game-article.js' | asset_url }}"></script>

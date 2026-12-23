@@ -21,7 +21,7 @@ class ProductService extends HTMLElement {
     try {
       const { detail } = await promise;
       if (!this.isConnected || this.#pending !== promise) return;
-      const updated = detail?.html?.getElementById(this.id)?.querySelector('[data-service-variant]');
+      const updated = detail?.resource && detail.html?.getElementById(this.id)?.querySelector('[data-service-variant]');
       slot.replaceChildren(...(updated ? Array.from(updated.cloneNode(true).children) : []));
     } catch (error) {
       if (this.#pending === promise) slot.replaceChildren();

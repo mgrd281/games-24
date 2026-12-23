@@ -1,0 +1,74 @@
+{%- liquid
+  assign item = closest.product
+  assign variant = item.selected_or_first_available_variant
+-%}
+{%- if request.page_type == 'product' and item.id == product.id -%}
+  <product-service
+    id="Fulfillment-{{ section.id }}-{{ block.id }}"
+    class="game-fulfillment"
+    {{ block.shopify_attributes }}
+  >
+    <div data-service-variant>
+      {%- if item.metafields.custom.code_in_box.value == true -%}
+        <details class="game-format">
+          <summary>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+              <path d="M21 7v10l-9 5-9-5V7l9-5 9 5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/>
+            </svg>
+            <span>{{ 'product_page.code_in_box' | t | escape }}</span>
+            {{ 'icon-caret.svg' | inline_asset_content }}
+          </summary>
+          <p>{{ 'product_page.format_explanation' | t | escape }}</p>
+        </details>
+      {%- endif -%}
+      {%- if block.settings.show_delivery_estimate and variant.available and variant.requires_shipping -%}
+        {% render 'product-delivery',
+          item: item,
+          variant: variant,
+          confirmed_rates: block.settings.confirmed_shipping_rates,
+          delivery_settings: block.settings
+        %}
+      {%- endif -%}
+    </div>
+  </product-service>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:names.product_fulfillment",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_delivery_estimate",
+      "label": "t:settings.show_delivery_estimate",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "confirmed_shipping_rates",
+      "label": "t:settings.confirmed_shipping_rates",
+      "info": "t:settings.confirmed_shipping_rates_info",
+      "visible_if": "{{ block.settings.show_delivery_estimate }}",
+      "default": false
+    },
+    {
+      "type": "number",
+      "id": "shipping_de_cents",
+      "label": "t:settings.shipping_de_cents",
+      "default": 390,
+      "visible_if": "{{ block.settings.show_delivery_estimate and block.settings.confirmed_shipping_rates }}"
+    },
+    {
+      "type": "number",
+      "id": "shipping_europe_cents",
+      "label": "t:settings.shipping_europe_cents",
+      "default": 899,
+      "visible_if": "{{ block.settings.show_delivery_estimate and block.settings.confirmed_shipping_rates }}"
+    }
+  ],
+  "presets": [
+    { "name": "t:names.product_fulfillment", "category": "t:categories.product" }
+  ]
+}
+{% endschema %}

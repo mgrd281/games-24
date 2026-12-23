@@ -1,6 +1,7 @@
 {{ 'product-page.css' | asset_url | stylesheet_tag }}
 {% render 'product-navigation', product: closest.product %}
 <script src="{{ 'product-service.js' | asset_url }}" type="module"></script>
+<script src="{{ 'product-delivery.js' | asset_url }}" type="module"></script>
 
 <script type="application/ld+json">
   {% render 'game-product-schema', item: closest.product %}
@@ -88,50 +89,35 @@
       {% endif %}
 
       {% liquid
-        assign has_single_option = false
-        if product.has_only_default_variant != true and product.options.size == 1
-          assign has_single_option = true
-        endif
-
         if image_to_show == blank
           assign has_image = false
         else
           assign has_image = true
         endif
       %}
-      <div
-        class="sticky-add-to-cart__info"
-        data-has-image="{{ has_image }}"
-        data-singleton="{{ product.has_only_default_variant }}"
-        data-single-option="{{ has_single_option }}"
-      >
-        <p
-          class="sticky-add-to-cart__title"
-          data-testid="sticky-product-title"
-        >
-          {{ product.metafields.custom.game_profile.value.short_title | default: product.metafields.custom.game_profile.value.title | default: product.title | escape }}
-        </p>
+      <div class="sticky-add-to-cart__summary">
         <div
-          class="sticky-add-to-cart__variant"
-          data-testid="sticky-variant-title"
-          {% if product.has_only_default_variant %}
-            style="display: none;"
-          {% endif %}
+          class="sticky-add-to-cart__info"
+          data-has-image="{{ has_image }}"
+          data-singleton="{{ product.has_only_default_variant }}"
         >
+          <p class="sticky-add-to-cart__title" data-testid="sticky-product-title">
+            {{ product.metafields.custom.game_profile.value.short_title | default: product.metafields.custom.game_profile.value.title | default: product.title | escape }}
+          </p>
           {% unless product.has_only_default_variant %}
-            {% if current_variant != blank %}
-              {% assign variant_title = current_variant.title | escape %}
-            {% endif %}
-            {{ variant_title }}
+            <div class="sticky-add-to-cart__variant" data-testid="sticky-variant-title">
+              {{ current_variant.title | escape }}
+            </div>
           {% endunless %}
+          <a class="sticky-add-to-cart__jump" href="#ProductInformation-{{ section.id }}">
+            <span class="visually-hidden">{{ 'accessibility.skip_to_product_info' | t | escape }}</span>
+            {{ 'icon-caret.svg' | inline_asset_content }}
+          </a>
         </div>
-      </div>
-
-      <div
-        class="sticky-add-to-cart__price"
-        data-testid="sticky-price-display"
-      >
-        {% render 'price', product_resource: product, show_sale_price_first: true %}
+        <div class="sticky-add-to-cart__price" data-testid="sticky-price-display">
+          {% render 'price', product_resource: product, show_sale_price_first: true %}
+          <small class="sticky-add-to-cart__unit">/{{ 'content.each_abbreviation' | t | escape }}</small>
+        </div>
       </div>
 
       <button
@@ -139,9 +125,6 @@
         class="sticky-add-to-cart__button add-to-cart-button button"
         ref="addToCartButton"
         on:click="/handleAddToCartClick"
-        {% if current_variant.available %}
-          aria-label="{{ 'products.product.add_to_cart' | t | escape }}"
-        {% endif %}
         {% unless current_variant.available %}
           disabled
         {% endunless %}
@@ -350,93 +333,124 @@
     position: relative;
   }
 
-  /* Mobile adjustments */
+  .sticky-add-to-cart__summary { display: contents; }
+  .sticky-add-to-cart__jump, .sticky-add-to-cart__unit { display: none; }
+
   @media screen and (max-width: 749px) {
-    .sticky-add-to-cart__bar {
+    .game-product .sticky-add-to-cart__bar {
       bottom: 0;
       width: 100%;
       max-width: none;
       border-radius: 0;
+      border: 0;
+      border-block-start: 1px solid var(--product-line);
+      background: var(--g24-paper);
+      box-shadow: none;
+      gap: 10px;
+      padding: 10px clamp(12px, 4vw, 18px);
+      padding-block-end: calc(10px + var(--safe-area-inset-bottom));
 
-      /* Full-bleed bar touches the physical bottom edge (viewport-fit=cover); keep the
-         controls above the home indicator while the background fills the safe area */
-      padding-block-end: calc(var(--padding-sm) + var(--safe-area-inset-bottom));
-
-      &::before {
-        --border: 1px;
-      }
+      &::before { display: none; }
     }
 
-    .sticky-add-to-cart__bar .add-to-cart-text__content {
-      display: none;
+    .sticky-add-to-cart__image {
+      width: 38px;
+      height: 48px;
     }
 
-    .sticky-add-to-cart__info[data-has-image='false'] {
-      padding-inline-start: 0;
-    }
+    .sticky-add-to-cart__image-img { object-fit: contain; }
 
-    .sticky-add-to-cart__title {
-      font-size: var(--font-paragraph--size);
-    }
-
-    .sticky-add-to-cart__button {
-      padding: var(--padding-lg);
+    .sticky-add-to-cart__summary {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      flex: 1;
+      min-width: 0;
+      min-height: 48px;
     }
 
     .sticky-add-to-cart__price {
-      font-size: var(--font-paragraph-small--size);
+      order: -1;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      column-gap: 3px;
+      color: var(--product-ink);
+      font: 760 1.125rem/1.3 var(--product-font);
+      letter-spacing: -.035em;
+      font-variant-numeric: tabular-nums;
     }
 
-    .sticky-add-to-cart__button {
-      width: var(--height-buy-buttons);
+    .sticky-add-to-cart__bar[data-multiple] .sticky-add-to-cart__unit {
+      display: inline;
+      font: 550 .75rem/1.35 var(--product-font);
+      color: var(--product-muted);
+      letter-spacing: normal;
     }
 
-    sticky-add-to-cart:not([data-variant-available='true']) .add-to-cart-text__content {
-      display: initial;
+    .sticky-add-to-cart__price .price {
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
-    sticky-add-to-cart:not([data-variant-available='true']) .sticky-add-to-cart__button {
-      width: auto;
-    }
-  }
-
-  /* Small mobile - hide text content and compare price */
-  @media screen and (max-width: 389px) {
-    .sticky-add-to-cart__image {
-      height: 32px;
-      border-radius: 8px;
-    }
-
-    .sticky-add-to-cart__bar {
-      gap: 10px;
-    }
-
-    .sticky-add-to-cart__bar {
-      .compare-at-price {
-        display: none;
-      }
-    }
-
-    .sticky-add-to-cart__title {
+    .sticky-add-to-cart__price .compare-at-price,
+    .sticky-add-to-cart__info[data-singleton='false'] .sticky-add-to-cart__title {
       display: none;
     }
 
-    /* For product with only default variant show title */
-    .sticky-add-to-cart__info[data-singleton='true'] .sticky-add-to-cart__title {
-      display: block;
+    .sticky-add-to-cart__summary .sticky-add-to-cart__info {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding-inline-start: 0;
     }
 
-    /* For single variant show title and variant, truncate both. variant should be identifiable with truncation */
-    .sticky-add-to-cart__info[data-single-option='true'] .sticky-add-to-cart__title {
-      display: block;
-    }
-
-    .sticky-add-to-cart__info[data-single-option='true'] .sticky-add-to-cart__variant {
-      display: block;
+    .sticky-add-to-cart__title,
+    .sticky-add-to-cart__variant {
+      margin: 0;
+      min-width: 0;
+      color: var(--product-muted);
+      font: 650 .8125rem/1.35 var(--product-font);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+
+    /* Make the whole price and selection area a link back to the product options. */
+    .sticky-add-to-cart__jump {
+      display: flex;
+      flex: none;
+      color: var(--product-ink);
+    }
+
+    .sticky-add-to-cart__jump svg { rotate: 180deg; }
+    .sticky-add-to-cart__jump::after { content: ''; position: absolute; inset: 0; }
+
+    .sticky-add-to-cart .sticky-add-to-cart__bar .sticky-add-to-cart__button.button {
+      flex: 0 0 clamp(158px, 51%, 280px);
+      min-width: 0;
+      padding: 10px 8px;
+      min-height: 50px;
+      height: auto;
+      font-size: .9375rem;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .sticky-add-to-cart__button .add-to-cart-text { min-width: 0; }
+    .sticky-add-to-cart__button [ref='quantityDisplay'] { white-space: nowrap; }
+  }
+
+  @media screen and (max-width: 429px) {
+    .sticky-add-to-cart__button .add-to-cart-text .svg-wrapper { display: none; }
+  }
+
+  @media screen and (max-width: 389px) {
+    .sticky-add-to-cart__image { display: none; }
+    .sticky-add-to-cart .sticky-add-to-cart__bar .sticky-add-to-cart__button.button { font-size: .875rem; }
   }
 {% endstylesheet %}
 

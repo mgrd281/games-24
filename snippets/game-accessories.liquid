@@ -96,9 +96,9 @@
 {%- endif -%}
 
 {% comment %}Keep a replaceable slot even when switching to a variant without accessories.{% endcomment %}
-<div class="game-article__related" data-article-related{% if shown == 0 %} hidden{% endif %}>
+<section class="game-article__related" data-article-related{% if shown > 0 %} aria-labelledby="ProductAccessories-{{ section_id }}"{% else %} hidden{% endif %}>
   {% if shown > 0 %}
-    <h2>
+    <h2 id="ProductAccessories-{{ section_id }}" tabindex="-1">
       Passend dazu
       {% if preview_rows != blank %}
         <span>Vorschau · {{ platform | escape }}</span>
@@ -108,4 +108,4 @@
     </h2>
     <ul role="list">{{ links }}</ul>
   {% endif %}
-</div>
+</section>

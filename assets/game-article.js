@@ -69,6 +69,7 @@ function arrangeEditorial(article, more) {
 
 class GameArticle extends HTMLElement {
   #picker;
+  #pending;
   #toggle;
   #gameplay;
   #screen;
@@ -91,6 +92,7 @@ class GameArticle extends HTMLElement {
   }
 
   disconnectedCallback() {
+    this.#pending = null;
     this.#screen?.removeEventListener('change', this.#positionGameplay);
     this.#gameplay?.remove();
     this.#toggle?.removeEventListener('click', this.#toggleDetails);
@@ -100,7 +102,7 @@ class GameArticle extends HTMLElement {
   #positionGameplay = () => {
     const media = this.closest('.game-product')?.querySelector('.product-information__media');
     const above = this.#screen.matches && media?.querySelector('game-gallery, .slideshow--single-media');
-    const service = this.closest('.game-product')?.querySelector('.product-details product-service');
+    const service = this.closest('.game-product')?.querySelector('.product-details product-service.game-service');
     const info = this.querySelector('.game-article__info') || this.querySelector('.game-article__side');
     if (above && service) service.append(this.#gameplay);
     else info?.insertBefore(this.#gameplay, info.querySelector('.game-article__steps'));
@@ -120,18 +122,28 @@ class GameArticle extends HTMLElement {
 
   // Reuse the theme's resolved selection and its server-rendered fields. No
   // second request, client-side variant list, or reset of opened questions.
-  #updateVariant = async (event) => {
+  #updateVariant = async ({ promise }) => {
+    this.#pending = promise;
+    const related = this.querySelector('[data-article-related]');
+    if (related) related.inert = true;
     try {
-      const { detail } = await event.promise;
-      if (!this.isConnected) return;
+      const { detail } = await promise;
+      if (!this.isConnected || this.#pending !== promise) return;
       const next = detail?.html?.getElementById(this.id);
       if (!next) return;
-      for (const selector of ['[data-article-number]', '[data-article-specs]', '[data-article-related]']) {
+      for (const selector of ['[data-article-number]', '[data-article-specs]']) {
         const updated = next.querySelector(selector);
         if (updated) this.querySelector(selector)?.replaceWith(updated.cloneNode(true));
       }
+      const accessories = detail.resource && next.querySelector('[data-article-related]');
+      if (accessories) related?.replaceWith(accessories.cloneNode(true));
     } catch (error) {
       if (error.name !== 'AbortError') console.warn(error);
+    } finally {
+      if (this.#pending === promise) {
+        this.#pending = null;
+        if (related?.isConnected) related.hidden = true;
+      }
     }
   };
 }

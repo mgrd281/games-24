@@ -1,12 +1,11 @@
 {% doc %}
-  Delivery times for a shippable, available variant. The price container is
-  replaced by Shopify's variant response. Keep the bands in sync with
-  "Versand und Lieferung". A release date alone never confirms dispatch.
+  Delivery times for a shippable, available variant. Keep the bands in sync
+  with "Versand und Lieferung". A release date alone never confirms dispatch.
 
   @param {product} item - Product being viewed.
   @param {variant} variant - Selected variant.
   @param {boolean} [confirmed_rates] - Allow the preview rates on published products.
-  @param {object} [delivery_settings] - Price block settings, independent from checkout rates.
+  @param {object} [delivery_settings] - Fulfillment block settings, independent from checkout rates.
 {% enddoc %}
 
 {%- liquid
@@ -56,6 +55,9 @@
     assign days = nil
   elsif days != blank
     assign headline = 'product_page.delivery.estimate' | t: days: days
+    if country.iso_code == 'DE' and days == '1–2' and variant.inventory_management != blank and variant.inventory_quantity >= minimum
+      assign calendar_day = 'now' | date: '%Y-%m-%d'
+    endif
   endif
 
   # Do not advertise unverified rates to shoppers or convert a euro amount as local currency.
@@ -71,12 +73,27 @@
 -%}
 
 {%- if days != blank and headline != blank -%}
+  {% liquid
+    assign shipping = shop.shipping_policy
+    if shipping.body == blank and pages['versand-und-lieferung'].published_at != blank
+      assign shipping = pages['versand-und-lieferung']
+    endif
+  %}
   <details class="game-delivery">
     <summary>
       <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-13 5 2.5 2.5 5-5"/>
       </svg>
-      <span>{{ headline | escape }}</span>
+      <span>
+        {%- if calendar_day -%}
+          <delivery-window
+            data-day="{{ calendar_day }}"
+            data-template="{{ 'product_page.delivery.range' | t: dates: '[dates]' | escape }}"
+          >{{ headline | escape }}</delivery-window>
+        {%- else -%}
+          {{ headline | escape }}
+        {%- endif -%}
+      </span>
       {%- if fee != blank -%}
         <span class="game-delivery__fee"><span class="visually-hidden">{{ 'product_page.delivery.cost' | t | escape }} </span>{{ fee | escape }}</span>
       {%- endif -%}
@@ -85,6 +102,7 @@
     <div class="game-delivery__info">
       <strong>{{ country.name | escape }}</strong>
       {%- if fee != blank %} · {{ 'product_page.delivery.order_fee' | t: price: fee | escape }}{% endif %}
+      {% if calendar_day %}<p data-delivery-duration hidden>{{ headline | escape }}</p>{% endif %}
       {%- if pending -%}
         <p>{{ 'product_page.delivery.pending' | t | escape }}</p>
       {%- else -%}
@@ -92,6 +110,9 @@
         {% if dispatch_date == blank %}<p>{{ 'product_page.delivery.start' | t | escape }}</p>{% endif %}
         <p>{{ 'product_page.delivery.weekdays' | t | escape }}</p>
       {%- endif -%}
+      {% if shipping.body != blank and shipping.url != blank %}
+        <a href="{{ shipping.url | escape }}">{{ 'product_page.service.shipping_link' | t | escape }} {{ 'icon-arrow.svg' | inline_asset_content }}</a>
+      {% endif %}
     </div>
   </details>
 {%- endif -%}
