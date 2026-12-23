@@ -1,0 +1,51 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "blocks": {
+        "filters": {
+          "type": "filters",
+          "static": true,
+          "settings": {
+            "enable_filtering": true,
+            "filter_style": "vertical",
+            "enable_sorting": true,
+            "enable_grid_density": true
+          }
+        },
+        "product-card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": { "product_card_gap": 10 },
+          "blocks": {
+            "gallery": {
+              "type": "_product-card-gallery",
+              "settings": { "image_ratio": "square", "border_radius": 4 }
+            },
+            "title": {
+              "type": "product-title",
+              "settings": { "type_preset": "h5", "width": "100%" }
+            },
+            "price": {
+              "type": "price",
+              "settings": { "type_preset": "h6", "show_sale_price_first": true, "width": "100%" }
+            }
+          },
+          "block_order": ["gallery", "title", "price"]
+        }
+      },
+      "settings": {
+        "layout_type": "grid",
+        "product_card_size": "medium",
+        "mobile_product_card_size": "small",
+        "product_grid_width": "centered",
+        "full_width_on_mobile": false,
+        "columns_gap_horizontal": 16,
+        "columns_gap_vertical": 32,
+        "padding-block-start": 24,
+        "padding-block-end": 48
+      }
+    }
+  },
+  "order": ["main"]
+}

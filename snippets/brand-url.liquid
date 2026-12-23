@@ -1,0 +1,17 @@
+{%- doc -%}
+  Return an escaped storefront URL for one vendor. Reserve marke-* for
+  vendor collections so a platform collection cannot mix in other brands.
+  @param {string} vendor - Shopify product vendor.
+{%- enddoc -%}
+{%- liquid
+  assign name = vendor | strip
+  if name != blank
+    assign handle = name | handleize | prepend: 'marke-'
+    assign listing = collections[handle]
+    if listing.url != blank
+      echo listing.url | escape
+    else
+      echo name | url_for_vendor | escape
+    endif
+  endif
+-%}

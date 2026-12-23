@@ -29,6 +29,9 @@
     "slider_label": "Bildergalerie"
   },
   "product_page": {
+    "brand_products": "Alle Produkte von {{ brand }}",
+    "brand_empty": "Zurzeit haben wir keine Produkte dieser Marke im Sortiment.",
+    "browse_catalog": "Alle Produkte ansehen",
     "direct_checkout": "Direkt zur Kasse",
     "compare": "Versionen vergleichen",
     "inquire": "Verfügbarkeit anfragen",

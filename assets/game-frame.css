@@ -1,5 +1,5 @@
 /* Dwell's existing navigation and drawer stay in the merchant's section groups. */
-body:has(.game-product) {
+body:has(.game-product, .brand-collection) {
   --frame-font: 'Manrope', system-ui, sans-serif;
   --frame-ink: var(--g24-ink);
   --frame-accent: var(--g24-secondary);
@@ -15,7 +15,7 @@ body:has(.game-product) {
     font-family: var(--frame-font);
   }
 
-  /* Omit the theme's stock catalog strip on the product page only. */
+  /* The product and brand pages share the compact header. */
   #header-group > [id$='__header_announcements_pbXTDf'] {
     display: none;
   }

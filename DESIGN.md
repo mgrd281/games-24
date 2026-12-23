@@ -44,3 +44,9 @@ Für normalen Text mindestens 4,5 zu 1 Kontrast einhalten, für Bedienelemente m
 - Der Preisblock zeigt die Lieferzeit für das ausgewählte Lieferland direkt unter dem Preis. Die Lieferzeiten in `snippets/product-delivery.liquid` mit der Seite „Versand und Lieferung“ abgleichen. Werktage sind Montag bis Freitag, außer an Feiertagen am Versand- oder Lieferort.
 - Die Entwurfsvorschau zeigt die vorgesehenen Euro-Beträge. „Versandkosten im Shop anzeigen“ im Preisblock erst aktivieren, wenn die Tarife in Shopify geprüft sind. Der Schalter ändert keine Versandtarife.
 - Für Vorbestellungen das Tag `Vorbestellung` verwenden. Ein bestätigtes zukünftiges Versanddatum im Datumsfeld `custom.versand_ab` der Variante oder des Produkts hinterlegen. Die Variante hat Vorrang. Nach Versandstart das Tag entfernen, sobald der Artikel regulär lieferbar ist.
+
+## Markenseiten
+
+- Der Markenname über dem Produkttitel, das Logo und der gleichnamige Herausgeber in den Spieldetails führen zur selben Produktliste. Nur bei exakter Übereinstimmung von Herausgeber und Marke verlinken.
+- Für eine eigene Markenseite eine automatische Kollektion mit der Bedingung „Anbieter ist gleich Markenname“ anlegen. Den Handle aus `marke-` und dem von Shopify normalisierten Namen bilden, etwa `marke-rockstar-games`. Die Vorlage `collection.brand` verwenden und die Kollektion im Onlineshop veröffentlichen.
+- Ohne eigene Markenkollektion verwendet das Theme die Anbieterübersicht von Shopify. Plattformkollektionen wie `playstation` können mehrere Anbieter enthalten und sind kein Ersatz für die Markenliste. Produktentwürfe bleiben im Shop unsichtbar.

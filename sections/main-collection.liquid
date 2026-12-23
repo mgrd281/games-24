@@ -31,6 +31,11 @@
 
 {% render 'collection-wrapper-styles' %}
 
+{% if template.suffix == 'brand' %}
+  {% render 'brand-collection', listing: collection %}
+{% endif %}
+
+{% unless template.suffix == 'brand' and collection.all_products_count == 0 %}
 <div
   class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
 ></div>
@@ -90,6 +95,7 @@
     </div>
   </results-list>
 </collection-component>
+{% endunless %}
 
 {% schema %}
 {

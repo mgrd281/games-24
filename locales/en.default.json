@@ -9,6 +9,9 @@
  */
 {
   "product_page": {
+    "brand_products": "All products from {{ brand }}",
+    "brand_empty": "There are currently no products from this brand in our store.",
+    "browse_catalog": "View all products",
     "direct_checkout": "Buy it now",
     "compare": "Compare versions",
     "inquire": "Ask about availability",
