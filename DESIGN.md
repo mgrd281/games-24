@@ -36,7 +36,8 @@ Für normalen Text mindestens 4,5 zu 1 Kontrast einhalten, für Bedienelemente m
 ## Produktbilder und Artikelbeschreibung
 
 - Die Galerie zeigt ausschließlich die unter „Medien“ gespeicherten Shopify-Produktmedien. Bei einer zugeordneten Variantenansicht hat diese Vorrang. Keine Bilder aus dem Beschreibungstext in die Galerie kopieren.
-- „Artikelbeschreibung“ gibt `product.description` direkt aus. Reihenfolge, Bilder, Formatierung, Links und aufklappbare Inhalte im Shopify-Editor pflegen. Beim Variantenwechsel nur die zugehörigen Angaben und Empfehlungen aktualisieren. Produkttexte und Produktfotos gehören nicht in die Theme-Dateien.
+- Die Texte der „Artikelbeschreibung“ stammen aus `product.description`. Bei einem Spiel mit `custom.game_profile` gliedert das Theme die bekannte mehrteilige deutsche Beschreibung in Stichpunkte, Geschichte, Spieldetails, Aktivierung und häufige Fragen. Das farbige Titelbild entfällt in dieser Ansicht. Andere Beschreibungen sowie die vollständige Ansicht ohne JavaScript behalten das HTML aus Shopify.
+- Beim Variantenwechsel nur die zugehörigen Angaben und Empfehlungen aktualisieren. Produkttexte und Produktfotos gehören nicht in die Theme-Dateien.
 - „Passend dazu“ nutzt das jeweilige Produktbild. Ohne Foto bleibt die Zeile textbasiert. Für das Markenlogo auf der Produktseite dient das Produktmetafeld `custom.brand_logo` (Bilddatei). Ohne Logo erscheint der Anfangsbuchstabe.
 
 ## Links und Tastaturfokus
