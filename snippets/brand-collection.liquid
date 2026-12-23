@@ -3,7 +3,37 @@
   @param {collection} listing - The current brand collection.
 {%- enddoc -%}
 
+{%- liquid
+  assign banner = listing.image
+  if listing.handle == 'marke-rockstar-games' and banner == blank
+    assign banner = images['games24-vice-city.webp']
+  endif
+-%}
+
 <header class="section section--page-width brand-collection">
+  <div class="brand-collection__hero force-full-width{% if banner != blank %} brand-collection__hero--image{% endif %}">
+    {% if banner != blank %}
+      {% assign banner_width = banner.width | at_most: 2400 %}
+      {{
+        banner
+        | image_url: width: banner_width
+        | image_tag:
+          class: 'brand-collection__image',
+          widths: '480, 640, 800, 1000, 1232, 1600, 1920, 2400',
+          sizes: '(max-width: 520px) 520px, 100vw',
+          loading: 'eager',
+          fetchpriority: 'high',
+          alt: ''
+      }}
+    {% endif %}
+    <h1>
+      {% if listing.handle == 'marke-rockstar-games' %}
+        <img src="{{ 'brand-rockstar-games.webp' | asset_url }}" alt="" width="192" height="177">
+      {% endif %}
+      <span>{{ listing.title | escape }}</span>
+    </h1>
+  </div>
+
   <nav aria-label="{{ 'product_page.breadcrumbs' | t | escape }}">
     <a href="{{ routes.root_url }}">{{ 'accessibility.link_to_home' | t | escape }}</a>
     {{ 'icon-chevron-right.svg' | inline_asset_content }}
@@ -12,16 +42,19 @@
     <span aria-current="page">{{ listing.title | escape }}</span>
   </nav>
 
-  <h1>
-    {% if listing.image != blank %}
-      {{ listing.image | image_url: width: 192 | image_tag: widths: '64, 128, 192', sizes: '64px', alt: '' }}
-    {% elsif listing.handle == 'marke-rockstar-games' %}
-      <img src="{{ 'brand-rockstar-games.webp' | asset_url }}" alt="" width="192" height="177">
-    {% endif %}
-    <span>{{ listing.title | escape }}</span>
-  </h1>
-
   {% if listing.all_products_count == 0 %}
+    <div class="brand-collection__toolbar">
+      <button type="button" disabled>
+        {{ 'icon-filter.svg' | inline_asset_content }}
+        <span class="mobile:hidden">{{ 'content.filters' | t }}</span>
+        <span class="desktop:hidden">{{ 'product_page.brand_filter_sort' | t }}</span>
+      </button>
+      <span class="brand-count">{{ 'content.item_count' | t: count: 0 }}</span>
+      <button type="button" class="mobile:hidden" disabled>
+        {{ 'actions.sort' | t }}
+        {{ 'icon-caret.svg' | inline_asset_content }}
+      </button>
+    </div>
     <div class="brand-collection__empty">
       <p>{{ 'product_page.brand_empty' | t | escape }}</p>
       <a href="{{ routes.all_products_collection_url }}">
@@ -35,7 +68,7 @@
 {% stylesheet %}
   .brand-collection,
   .brand-collection ~ collection-component {
-    --page-width: min(100%, calc(80rem + 2 * var(--page-margin)));
+    --page-width: calc(80rem + 2 * var(--page-margin));
     --font-body--family: var(--frame-font);
     --font-heading--family: var(--frame-font);
     --font-paragraph--family: var(--frame-font);
@@ -70,30 +103,162 @@
     color: var(--frame-ink);
   }
 
-  .brand-collection h1 {
-    display: flex;
+  .brand-collection__hero {
+    display: grid;
+    grid-template-columns: var(--full-page-grid-with-margins);
     align-items: center;
-    gap: clamp(14px, 2vw, 24px);
-    padding-block: 12px clamp(24px, 3vw, 40px);
+    position: relative;
+    isolation: isolate;
+    background: var(--g24-surface);
+  }
+
+  .brand-collection__hero--image {
+    min-height: max(260px, 25vw);
+    background: var(--frame-ink);
+    color: var(--g24-paper);
+  }
+
+  .brand-collection__image,
+  .brand-collection__hero--image::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+  }
+
+  .brand-collection__image {
+    object-fit: cover;
+    object-position: center 5%;
+  }
+
+  .brand-collection__hero--image::after {
+    content: '';
+    background: linear-gradient(90deg, rgb(0 0 0 / 65%), rgb(0 0 0 / 40%) 38%, transparent 62%);
+  }
+
+  .brand-collection h1 {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(14px, 1.5vw, 24px);
+    padding-block: 32px;
+    max-width: 54%;
     margin: 0;
-    border-bottom: 1px solid var(--frame-line);
-    color: var(--frame-ink);
-    font: 800 clamp(1.75rem, 4vw, 3.25rem)/1.1 var(--frame-font);
+    color: inherit;
+    font: 800 clamp(2.125rem, 4.6vw, 4.5rem)/1.08 var(--frame-font);
     letter-spacing: -.05em;
     overflow-wrap: anywhere;
+    text-wrap: balance;
   }
 
   .brand-collection h1 img {
     flex: none;
-    width: clamp(44px, 6vw, 64px);
+    width: clamp(48px, 5vw, 76px);
     height: auto;
-    max-height: 64px;
     object-fit: contain;
+  }
+
+  .brand-collection__toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-block: 4px 20px;
+    border-bottom: 1px solid var(--frame-line);
+  }
+
+  .brand-collection__toolbar button,
+  .brand-collection ~ collection-component :is(.brand-filter-trigger, .facets-toggle__button),
+  .brand-collection ~ collection-component .facets--horizontal .facets__summary {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--g24-control);
+    border-radius: 4px;
+    color: var(--frame-ink);
+    background: var(--g24-paper);
+    font: 620 .875rem/1.35 var(--frame-font);
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  .brand-collection__toolbar button:disabled {
+    border-color: var(--frame-line);
+    color: var(--frame-accent);
+    cursor: default;
+    opacity: 1;
+  }
+
+  .brand-collection ~ collection-component :is(.brand-filter-trigger, .facets-toggle__button):hover,
+  .brand-collection ~ collection-component .facets--horizontal :is(.facets__summary:hover, [open] > .facets__summary) {
+    background: var(--g24-surface);
+    border-color: var(--frame-ink);
+  }
+
+  .brand-collection__toolbar .brand-count,
+  .brand-collection ~ collection-component .brand-count,
+  .brand-collection ~ collection-component .products-count-wrapper span {
+    margin-inline-start: auto;
+    border-radius: 20px;
+    padding: 5px 12px;
+    color: var(--frame-accent);
+    background: var(--g24-surface);
+    font: 650 .8125rem/1.4 var(--frame-font);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .brand-collection ~ collection-component .facets--horizontal {
+    --facets-form-horizontal-gap: 12px;
+  }
+
+  .brand-collection ~ collection-component .facets-toggle__wrapper { margin: 0; }
+
+  .brand-collection ~ collection-component #filters-drawer .facets__see-results {
+    display: flex;
+    justify-content: center;
+  }
+
+  @media screen and (750px <= width < 1050px) {
+    .brand-collection ~ collection-component .facets--horizontal .facets__filters-wrapper { display: none; }
+  }
+
+  @media screen and (max-width: 749px) {
+    .brand-collection__hero { align-items: end; }
+    .brand-collection__hero--image { min-height: max(232px, 44vw); }
+    .brand-collection__image { object-position: 70% 12%; }
+    .brand-collection__hero--image::after {
+      background: linear-gradient(0deg, rgb(0 0 0 / 85%), rgb(0 0 0 / 52%) 24%, transparent 56%);
+    }
+
+    .brand-collection h1 {
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      max-width: none;
+      font-size: clamp(1.75rem, 7.8vw, 2.5rem);
+      padding-block: 22px;
+    }
+
+    .brand-collection h1 img { width: clamp(36px, 10.5vw, 48px); }
+    .brand-collection nav { padding-block: 4px; gap: 8px; }
+  }
+
+  @media screen and (max-width: 374px) {
+    .brand-collection ~ collection-component .facets-toggle__button {
+      padding-inline: 8px;
+      gap: 4px;
+    }
   }
 
   .brand-collection__empty {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
     flex-direction: column;
     gap: 24px;
     padding-block: clamp(36px, 5vw, 72px) clamp(56px, 8vw, 108px);
