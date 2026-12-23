@@ -1,0 +1,277 @@
+/* One uncropped image at a time. The native scrolling track also works without JS. */
+game-gallery {
+  --gg-height: clamp(350px, min(46vw, 62svh), 520px);
+  --gg-rail: clamp(48px, 13.33%, 86px);
+  --gg-gap: clamp(12px, 1.67vw, 24px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  color: #181818;
+  background: #fff;
+}
+
+.gg-track {
+  display: flex;
+  height: var(--gg-height);
+  min-width: 0;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.gg-slide {
+  flex: 0 0 100%;
+  display: grid;
+  min-width: 0;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  cursor: zoom-in;
+}
+
+.gg-slide .product-media,
+.gg-slide img {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+game-gallery button {
+  appearance: none;
+  background: none;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+game-gallery :is(button, a):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 5px white;
+}
+
+.game-product:has(game-gallery[data-scenes]) .game-article__gallery { display: none; }
+.game-product .product-information__media:has(game-gallery) .product-gallery-note {
+  background: transparent;
+  padding-block: 10px 0;
+}
+
+.gg-scroll { display: none; }
+
+.gg-nav:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  scroll-padding: 2px;
+}
+
+.gg-nav button {
+  position: relative;
+  flex: none;
+  min-height: 32px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.gg-nav button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid transparent;
+}
+
+.gg-nav button[aria-current='true']::after { border-color: #222; }
+.gg-nav button:focus-visible { outline-offset: -5px; }
+.gg-nav button:focus-visible::after { box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 7px #222; }
+.gg-nav img { width: 100%; height: auto; display: block; pointer-events: none; }
+
+@media (min-width: 768px) {
+  game-gallery:has(> .gg-nav:not([hidden])) {
+    grid-template-columns: var(--gg-rail) minmax(0, 1fr);
+    gap: var(--gg-gap);
+  }
+  game-gallery > .gg-nav {
+    grid-area: 1 / 1;
+    max-height: var(--gg-height);
+  }
+  game-gallery > .gg-nav button { padding: 4px; min-height: 44px; }
+  game-gallery[data-overflow] > .gg-nav {
+    margin-block: 40px;
+    max-height: calc(var(--gg-height) - 80px);
+  }
+  game-gallery[data-overflow] .gg-scroll {
+    display: grid;
+    grid-area: 1 / 1;
+    place-items: center;
+    place-self: start center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+  }
+  game-gallery[data-overflow] .gg-scroll[data-scroll='1'] { align-self: end; }
+  .gg-scroll svg { width: 10px; height: 16px; rotate: 90deg; }
+  .gg-scroll:hover, .gg-scroll:disabled { background: #eee; }
+  .gg-scroll:disabled { color: #777; cursor: default; }
+  game-gallery > .gg-nav img { max-height: 140px; object-fit: contain; }
+  game-gallery > .gg-nav .gg-scene { min-height: 40px; object-fit: cover; object-position: 76% center; }
+  .game-product .product-information__media:has(game-gallery > .gg-nav:not([hidden])) .product-gallery-note {
+    padding-inline-start: calc(clamp(48px, 13.33%, 86px) + clamp(12px, 1.67vw, 24px) + 10px);
+  }
+}
+
+/* The modal has its own rail and never inherits an inline slide's crop or size. */
+html:has(.gg-viewer[open]),
+html:has(.gg-viewer[open]) .page-wrapper { overflow: hidden; }
+
+.gg-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  color: #111;
+  background: white;
+  overscroll-behavior: contain;
+}
+
+.gg-viewer::backdrop { background: white; }
+.gg-viewer .gg-nav {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 0;
+  padding: 12px;
+  gap: 9px;
+  width: 84px;
+  background: white;
+}
+.gg-viewer .gg-nav button { background: #f4f4f5; border-radius: 4px; }
+.gg-viewer .gg-nav button::after { border-width: 1px; }
+.gg-viewer .gg-nav img { max-height: 110px; object-fit: contain; }
+
+.gg-viewer .gg-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: zoom-in;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gg-canvas img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.gg-canvas[data-zoomed] { cursor: zoom-out; }
+.gg-viewer .gg-control {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  z-index: 1;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 90%);
+  --icon-stroke-width: 1.65px;
+}
+
+.gg-control svg { width: 15px; height: 24px; }
+.gg-control[data-close] { top: 12px; right: 12px; }
+.gg-control[data-close] svg { width: 36px; height: 36px; }
+.gg-control[data-step] { top: calc(50% - 24px); }
+.gg-control[data-step='-1'] { left: 96px; }
+.gg-control[data-step='1'] { right: 16px; }
+.gg-viewer:has(.gg-nav[hidden]) [data-step] { display: none; }
+
+@media (min-width: 768px) {
+  .gg-nav:not([hidden]) + .gg-canvas {
+    left: 84px;
+    width: calc(100% - 168px);
+  }
+}
+
+@media (hover: hover) {
+  .gg-control:hover { background: #efefef; }
+  .gg-viewer .gg-nav button:hover::after { border-color: #555; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gg-canvas:not([data-moving]) img { transition: transform 150ms ease-out; }
+}
+
+@media (max-width: 767px) {
+  game-gallery {
+    --gg-height: clamp(215px, min(86vw, 37svh), 390px);
+    padding-inline: 16px;
+  }
+  .game-product .product-information__media:has(game-gallery) .product-gallery-note { padding-block: 0 5px; }
+  game-gallery .gg-nav:not([hidden]) {
+    flex-direction: row;
+    justify-content: safe center;
+    align-items: center;
+    overflow: auto hidden;
+    height: 32px;
+    gap: 0;
+  }
+  game-gallery .gg-nav button, .gg-viewer .gg-nav button {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 32px;
+    background: transparent;
+  }
+  game-gallery .gg-nav img { display: none; }
+  game-gallery .gg-nav button::after {
+    position: static;
+    background: #cacaca;
+    border-radius: 10px;
+    border: 0;
+    height: 8px;
+    width: 8px;
+    box-shadow: none;
+  }
+  game-gallery .gg-nav button[aria-current='true']::after { width: 24px; background: #222; }
+  game-gallery .gg-nav button:focus-visible { outline-offset: -1px; }
+  .gg-viewer .gg-nav {
+    inset: auto 0 max(12px, env(safe-area-inset-bottom)) 0;
+    margin: auto;
+    padding: 0 8px;
+    border-radius: 20px;
+    background: rgb(255 255 255 / 90%);
+    width: fit-content;
+    max-width: calc(100% - 32px);
+  }
+  .gg-viewer .gg-control { width: 44px; height: 44px; }
+  .gg-control[data-close] {
+    top: max(16px, env(safe-area-inset-top));
+    right: 16px;
+    background: #f4f4f5;
+  }
+  .gg-control[data-close] svg { width: 30px; height: 30px; }
+  .gg-control[data-step] { top: calc(50% - 22px); }
+  .gg-control[data-step] svg { width: 11px; height: 18px; }
+  .gg-control[data-step='-1'] { left: 4px; }
+  .gg-control[data-step='1'] { right: 4px; }
+  .gg-viewer:has([data-zoomed]) :is(.gg-nav, [data-step]) { visibility: hidden; }
+}

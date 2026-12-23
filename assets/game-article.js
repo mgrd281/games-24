@@ -151,17 +151,13 @@ function arrangeEditorial(article, description, extra) {
   extra.append(title, specs, chapters);
   extra.closest('.game-article__more').hidden = false;
   description.replaceChildren(highlights, gallery.querySelector('.game-article__gallery'));
-  article.append(gallery.querySelector('dialog'));
 }
 
 class GameArticle extends HTMLElement {
   #picker;
   #toggle;
-  #scenes;
   #gameplay;
-  #sceneDialog;
   #screen;
-  #sceneIndex = 0;
 
   connectedCallback() {
     const extra = this.querySelector('.game-article__extra');
@@ -171,15 +167,10 @@ class GameArticle extends HTMLElement {
       arrangeEditorial(this, this.querySelector('.product-guide__description'), extra);
     }
     this.#gameplay ??= this.querySelector('.game-article__play');
-    this.#scenes ??= this.querySelector('.game-article__gallery');
-    this.#sceneDialog = this.querySelector('.game-scene-viewer');
-    if (this.#scenes && this.#sceneDialog) {
+    if (this.#gameplay) {
       this.#screen = window.matchMedia('(min-width: 1000px)');
-      this.#screen.addEventListener('change', this.#positionScenes);
-      this.#positionScenes();
-      this.#scenes.addEventListener('click', this.#openScene);
-      this.#sceneDialog.addEventListener('click', this.#handleScene);
-      this.#sceneDialog.addEventListener('keydown', this.#navigateScene);
+      this.#screen.addEventListener('change', this.#positionGameplay);
+      this.#positionGameplay();
     }
     this.#toggle = this.querySelector('.game-article__toggle');
     this.#toggle?.addEventListener('click', this.#toggleDetails);
@@ -188,56 +179,19 @@ class GameArticle extends HTMLElement {
   }
 
   disconnectedCallback() {
-    this.#screen?.removeEventListener('change', this.#positionScenes);
-    this.#scenes?.removeEventListener('click', this.#openScene);
-    this.#sceneDialog?.removeEventListener('click', this.#handleScene);
-    this.#sceneDialog?.removeEventListener('keydown', this.#navigateScene);
-    this.#scenes?.remove();
+    this.#screen?.removeEventListener('change', this.#positionGameplay);
     this.#gameplay?.remove();
     this.#toggle?.removeEventListener('click', this.#toggleDetails);
     this.#picker?.removeEventListener(StandardEvents.productSelect, this.#updateVariant);
   }
 
-  #positionScenes = () => {
+  #positionGameplay = () => {
     const media = this.closest('.game-product')?.querySelector('.product-information__media');
-    const above = this.#screen.matches && media?.querySelector('.slideshow--single-media');
-    const slot = above ? media : this.querySelector('.product-guide__description');
-    if (slot && slot !== this.#scenes.parentElement) slot.append(this.#scenes);
-    if (!this.#gameplay) return;
+    const above = this.#screen.matches && media?.querySelector('game-gallery, .slideshow--single-media');
     const service = this.closest('.game-product')?.querySelector('.product-details product-service');
     const info = this.querySelector('.game-article__info') || this.querySelector('.game-article__side');
     if (above && service) service.append(this.#gameplay);
     else info?.insertBefore(this.#gameplay, info.querySelector('.game-article__steps'));
-  };
-
-  #showScene(index) {
-    const images = this.#scenes.querySelectorAll('img');
-    this.#sceneIndex = (index + images.length) % images.length;
-    const source = images[this.#sceneIndex];
-    const image = this.#sceneDialog.querySelector('img');
-    image.src = source.src;
-    image.alt = source.alt;
-    this.#sceneDialog.querySelector('span').textContent = source.alt;
-  }
-
-  #openScene = (event) => {
-    const button = event.target.closest('button');
-    if (!button) return;
-    this.#showScene(Array.from(this.#scenes.children).indexOf(button));
-    this.#sceneDialog.showModal();
-  };
-
-  #handleScene = (event) => {
-    const button = event.target.closest('button');
-    if (button?.hasAttribute('data-step')) this.#showScene(this.#sceneIndex + Number(button.dataset.step));
-    else if (button || event.target === this.#sceneDialog) this.#sceneDialog.close();
-  };
-
-  #navigateScene = (event) => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      this.#showScene(this.#sceneIndex + (event.key === 'ArrowLeft' ? -1 : 1));
-    }
   };
 
   #toggleDetails = () => {

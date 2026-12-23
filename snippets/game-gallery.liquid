@@ -1,0 +1,71 @@
+{% doc %}
+  Product image gallery. The enclosing media-gallery handles Shopify variant updates.
+  @param {media[]} images - Product images, selected variant first
+  @param {string} title - Product title
+  @param {string} sizes - Responsive image sizes
+{% enddoc %}
+
+{{ 'game-gallery.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'game-gallery.js' | asset_url }}" type="module"></script>
+
+<game-gallery
+  role="region"
+  aria-label="{{ 'product_page.gallery_title' | t | escape }}"
+  data-position="{{ 'product_page.gallery_position' | t: index: '[i]', total: '[n]' | escape }}"
+  data-open="{{ 'actions.open_image_in_full_screen' | t | escape }}"
+>
+  <div class="gg-track">
+    {% for media in images %}
+      {% liquid
+        assign label = media.alt | default: title
+        assign loading = 'lazy'
+        if forloop.first
+          assign loading = 'eager'
+        endif
+      %}
+      <a
+        class="gg-slide"
+        href="{{ media.preview_image | image_url: width: 3840 | escape }}"
+        data-thumb="{{ media.preview_image | image_url: width: 180 | escape }}"
+        aria-label="{{ label | escape }} – {{ 'actions.open_image_in_full_screen' | t | escape }}"
+        aria-haspopup="dialog"
+      >
+        {% render 'product-media',
+          media: media,
+          sizes: sizes,
+          loading: loading,
+          is_main_product_media: forloop.first,
+          preview_image_only: true
+        %}
+      </a>
+    {% endfor %}
+  </div>
+  <div class="gg-nav" role="group" aria-label="{{ 'product_page.gallery_title' | t | escape }}" hidden></div>
+
+  <button type="button" class="gg-scroll" data-scroll="-1" aria-label="{{ 'product_page.gallery_up' | t | escape }}">
+    {{ 'icon-chevron-left.svg' | inline_asset_content }}
+  </button>
+  <button type="button" class="gg-scroll" data-scroll="1" aria-label="{{ 'product_page.gallery_down' | t | escape }}">
+    {{ 'icon-chevron-right.svg' | inline_asset_content }}
+  </button>
+
+  <dialog class="gg-viewer" aria-label="{{ 'product_page.gallery_title' | t | escape }} – {{ title | escape }}">
+    <button type="button" class="gg-control" data-close aria-label="{{ 'actions.close' | t | escape }}" autofocus>
+      {{ 'icon-close.svg' | inline_asset_content }}
+    </button>
+    <div class="gg-nav" role="group" aria-label="{{ 'product_page.gallery_title' | t | escape }}" hidden></div>
+    <button
+      type="button"
+      class="gg-canvas"
+      data-enlarge="{{ 'product_page.gallery_enlarge' | t | escape }}"
+      data-reduce="{{ 'product_page.gallery_reduce' | t | escape }}"
+    ></button>
+    <button type="button" class="gg-control" data-step="-1" aria-label="{{ 'product_page.gallery_previous' | t | escape }}">
+      {{ 'icon-chevron-left.svg' | inline_asset_content }}
+    </button>
+    <button type="button" class="gg-control" data-step="1" aria-label="{{ 'product_page.gallery_next' | t | escape }}">
+      {{ 'icon-chevron-right.svg' | inline_asset_content }}
+    </button>
+    <span class="visually-hidden" role="status"></span>
+  </dialog>
+</game-gallery>
