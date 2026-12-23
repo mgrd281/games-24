@@ -103,9 +103,12 @@
     padding: var(--padding-2xs) var(--padding-xs);
   }
 
-  .blog-post-comments-pagination .current,
-  .blog-post-comments-pagination a:hover {
+  .blog-post-comments-pagination .current {
     border-bottom: 1px solid var(--color-foreground);
+  }
+
+  .blog-post-comments-pagination a:hover {
+    background-color: rgb(var(--color-foreground-rgb) / var(--opacity-8));
   }
 {% endstylesheet %}
 

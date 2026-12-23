@@ -179,9 +179,8 @@
   background: var(--product-accent);
 }
 
-.game-comparison__link[aria-current='true']:is(:hover, :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.game-comparison .game-comparison__link[aria-current='true']:hover {
+  background: var(--g24-strong);
 }
 
 .game-comparison__current,

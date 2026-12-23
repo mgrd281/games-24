@@ -30,9 +30,9 @@
   text-decoration: none;
 }
 
-.game-article :is(a, button):is(:hover, :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: .2em;
+.game-article a:hover,
+.game-service .game-article__play:hover {
+  color: var(--product-muted);
 }
 
 .game-article__main,
@@ -93,11 +93,6 @@
   gap: 6px;
 }
 
-.game-article .game-article__brand a:is(:hover, :focus-visible) { text-decoration: none; }
-.game-article__brand a:is(:hover, :focus-visible) .game-article__brand-copy > span {
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
 .game-article__brand svg { flex: none; width: 18px; height: 18px; }
 .game-article__copy { padding-block-start: var(--article-space); }
 .game-article__copy > details:not([open]) { padding-bottom: var(--article-space); }
@@ -340,8 +335,6 @@
 .game-article__toggle[aria-expanded="false"] span + span,
 .game-article__copy details[open] > summary .horizontal { display: none; }
 
-.game-article .game-article__toggle:is(:hover, :focus-visible) { text-decoration: none; }
-
 @media (hover: hover) {
   .game-article__more > .game-article__toggle:hover {
     border-color: var(--product-ink);
@@ -556,7 +549,6 @@
   border-block: 1px solid var(--product-line);
 }
 
-.game-service .game-article__play:hover { text-decoration: underline; text-underline-offset: .2em; }
 .game-service .game-article__play::before { width: 20px; height: 14px; }
 .game-service .game-article__play::after {
   content: '';
@@ -660,13 +652,10 @@
 }
 
 .game-article__related a > svg { width: 22px; height: 22px; }
-.game-article .game-article__related a:is(:hover, :focus-visible) { text-decoration: none; }
-.game-article__related a:is(:hover, :focus-visible) .game-accessory__title {
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
 
 @media (prefers-reduced-motion: no-preference) {
+  .game-service .game-article__play::after { transition: transform 160ms ease; }
+  .game-service .game-article__play:hover::after { transform: translate(2px, -2px); }
   .game-article__related a > svg { transition: transform 160ms ease; }
   .game-article__related a:is(:hover, :focus-visible) > svg { transform: translateX(3px); }
 }

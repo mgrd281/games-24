@@ -1057,30 +1057,16 @@
   }
 
   /* Facets - Text */
-  .facets__label,
-  .facets__clear-all-link,
-  .clear-filter {
-    text-decoration-color: transparent;
-    text-decoration-thickness: 0.075em;
-    text-underline-offset: 0.125em;
-    transition: text-decoration-color var(--animation-speed) var(--animation-easing);
-  }
-
   .facets__clear-all-link {
     display: none;
     cursor: pointer;
     padding: var(--padding-xs);
     color: var(--button-color);
-    transition:
-      text-decoration-color var(--animation-speed) var(--animation-easing),
-      color var(--animation-speed) var(--animation-easing);
+    transition: color var(--animation-speed) var(--animation-easing);
   }
 
   .facets__clear-all-link:hover {
     --button-color: rgb(var(--color-foreground-rgb) / var(--opacity-80));
-
-    text-decoration: underline;
-    text-decoration-color: var(--button-color);
   }
 
   .facets__clear-all-link--horizontal {
@@ -1105,7 +1091,7 @@
   }
 
   .clear-filter:hover {
-    text-decoration: underline;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-80));
   }
 
   /* Clear button */
