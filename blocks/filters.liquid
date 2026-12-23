@@ -238,6 +238,18 @@
                 {%- endfor -%}
               {% endcapture %}
 
+              {% if template.suffix == 'brand' and block_settings.filter_style == 'horizontal' and filters != blank %}
+                <button
+                  type="button"
+                  class="button-unstyled brand-filter-trigger"
+                  on:click="#filters-drawer/open"
+                  aria-haspopup="dialog"
+                >
+                  {{ 'icon-filter.svg' | inline_asset_content }}
+                  {{ 'content.filters' | t }}
+                </button>
+              {% endif %}
+
               <div class="facets__filters-wrapper">
                 {% if block_settings.filter_style == 'horizontal' %}
                   {% liquid
@@ -336,7 +348,15 @@
             {{ 'icon-filter.svg' | inline_asset_content }}
           </span>
 
-          {{ 'actions.show_filters' | t }}
+          {% if template.suffix == 'brand' and block_settings.enable_sorting %}
+            {% if filters == blank %}
+              {{ 'actions.sort' | t }}
+            {% else %}
+              {{ 'product_page.brand_filter_sort' | t }}
+            {% endif %}
+          {% else %}
+            {{ 'actions.show_filters' | t }}
+          {% endif %}
 
           {% if total_active_values > 0 %}
             <div
@@ -370,6 +390,9 @@
     %}
 
     <div class="facets-mobile-wrapper facets-controls-wrapper{% if child_count > 1 %} facets-mobile-wrapper--multiple-controls{% endif %}">
+      {% if template.suffix == 'brand' and child_count == 0 %}
+        <span class="brand-count" role="status">{{ 'content.item_count' | t: count: products_count }}</span>
+      {% endif %}
       {% if block_settings.enable_filtering == false and block_settings.enable_sorting %}
         <facets-form-component
           section-id="{{ section.id }}"
