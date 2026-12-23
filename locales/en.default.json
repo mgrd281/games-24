@@ -9,6 +9,7 @@
  */
 {
   "product_page": {
+    "direct_checkout": "Buy it now",
     "compare": "Compare versions",
     "inquire": "Ask about availability",
     "inquiry_subject": "Availability of {{ item }}",

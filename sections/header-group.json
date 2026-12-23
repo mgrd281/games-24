@@ -17,7 +17,7 @@
         "announcement_KMAGKG": {
           "type": "_announcement",
           "settings": {
-            "text": "Shop the bedroom event - on now!",
+            "text": "Videospiele und Zubehör entdecken",
             "link": "shopify://collections/all",
             "font": "var(--font-accent--family)",
             "font_size": "0.75rem",

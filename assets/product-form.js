@@ -252,6 +252,24 @@ class ProductFormComponent extends Component {
 
     // Listen for cart updates to sync data-cart-quantity
     document.addEventListener(StandardEvents.cartLinesUpdate, this.#onCartUpdate, { signal });
+
+    // Shopify inserts the unbranded button asynchronously. Only translate its
+    // plain text, leaving wallet buttons, their markup and payment events alone.
+    const checkout = this.refs.acceleratedCheckoutButtonContainer;
+    const label = checkout?.dataset.checkoutLabel;
+    if (checkout && label) {
+      const localize = () => {
+        const button = checkout.querySelector('shopify-buy-it-now-button button');
+        if (!button || button.childNodes.length !== 1 || button.firstChild?.nodeType !== Node.TEXT_NODE) return;
+        if (['Jetzt zum Checkout', 'Buy it now'].includes(button.textContent.trim())) {
+          button.firstChild.textContent = label;
+        }
+      };
+      const observer = new MutationObserver(localize);
+      observer.observe(checkout, { childList: true, subtree: true, characterData: true });
+      signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+      localize();
+    }
   }
 
   disconnectedCallback() {
@@ -495,9 +513,10 @@ class ProductFormComponent extends Component {
       .then((response) => response.json())
       .then(async (response) => {
         if (response.status) {
+          const message = response.message || Theme.translations.add_to_cart_error;
           this.dispatchEvent(
             new CartErrorEvent({
-              error: response.message || 'Add to cart failed',
+              error: message,
               code: 'INVALID',
               detail: {
                 description: response.description,
@@ -529,14 +548,14 @@ class ProductFormComponent extends Component {
           // Reuse the text node if the user is spam-clicking
           const textNode = addToCartTextError.childNodes[2];
           if (textNode) {
-            textNode.textContent = response.message;
+            textNode.textContent = message;
           } else {
-            const newTextNode = document.createTextNode(response.message);
+            const newTextNode = document.createTextNode(message);
             addToCartTextError.appendChild(newTextNode);
           }
 
           // Create or get existing error live region for screen readers
-          this.#setLiveRegionText(response.message);
+          this.#setLiveRegionText(message);
 
           this.#timeout = setTimeout(() => {
             if (!addToCartTextError) return;
@@ -602,7 +621,7 @@ class ProductFormComponent extends Component {
 
         this.dispatchEvent(
           new CartErrorEvent({
-            error: error?.message || 'Network error during add to cart',
+            error: Theme.translations.add_to_cart_error,
             code: 'SERVICE_UNAVAILABLE',
           })
         );
@@ -664,9 +683,10 @@ class ProductFormComponent extends Component {
       .then((response) => response.json())
       .then(async (response) => {
         if (response.status) {
+          const message = response.message || Theme.translations.add_to_cart_error;
           this.dispatchEvent(
             new CartErrorEvent({
-              error: response.message || 'Add to cart failed',
+              error: message,
               code: 'INVALID',
               detail: {
                 description: response.description,
@@ -695,11 +715,11 @@ class ProductFormComponent extends Component {
           addToCartTextError.classList.remove('hidden');
           const textNode = addToCartTextError.childNodes[2];
           if (textNode) {
-            textNode.textContent = response.message;
+            textNode.textContent = message;
           } else {
-            addToCartTextError.appendChild(document.createTextNode(response.message));
+            addToCartTextError.appendChild(document.createTextNode(message));
           }
-          this.#setLiveRegionText(response.message);
+          this.#setLiveRegionText(message);
 
           this.#timeout = setTimeout(() => {
             addToCartTextError.classList.add('hidden');
@@ -746,7 +766,7 @@ class ProductFormComponent extends Component {
 
         this.dispatchEvent(
           new CartErrorEvent({
-            error: error?.message || 'Network error during add to cart',
+            error: Theme.translations.add_to_cart_error,
             code: 'SERVICE_UNAVAILABLE',
           })
         );

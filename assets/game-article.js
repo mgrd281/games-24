@@ -35,7 +35,7 @@ function gameFacts(entries) {
   for (const entry of entries) {
     const label = entry.firstElementChild.textContent.trim();
     const key = label.toLowerCase().replace(/\s+/g, ' ');
-    const term = element('dt', label);
+    const term = element('dt', key === 'entwickler & publisher' ? 'Entwickler und Herausgeber' : label);
     term.prepend(factIcon(key));
     const value = element('dd');
     // Keep the merchant's emphasis and line breaks without importing inline styles.
@@ -121,6 +121,9 @@ function arrangeEditorial(article, description, extra) {
     gameplay.removeAttribute('style');
     gameplay.className = 'game-article__play';
     gameplay.querySelector('span')?.remove();
+    if (gameplay.textContent.trim() === 'Offizielles Gameplay ansehen') {
+      gameplay.textContent = 'Offizielle Spielszenen ansehen';
+    }
     info.append(gameplay);
   }
 

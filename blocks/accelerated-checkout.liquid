@@ -28,6 +28,9 @@
   <div
     class="accelerated-checkout-block"
     ref="acceleratedCheckoutButtonContainer"
+    {% if request.page_type == 'product' and request.locale.iso_code == 'de' %}
+      data-checkout-label="{{ 'product_page.direct_checkout' | t | escape }}"
+    {% endif %}
     {{ block.shopify_attributes }}
     {% if request.visual_preview_mode %}
       data-shopify-visual-preview

@@ -7,6 +7,17 @@
   dir="{{ request.locale.direction | default: 'ltr' }}"
 >
   <head>
+    {%- if request.locale.iso_code == 'en' and request.path == '/products_preview' -%}
+      {% comment %}
+        Signed draft previews use the shop's source locale instead of the German
+        market default. Load Shopify's German page, retaining the key and variant.
+      {% endcomment %}
+      <script>
+        if (location.pathname === '/products_preview' && new URLSearchParams(location.search).has('preview_key')) {
+          location.replace('/de/products_preview' + location.search + location.hash);
+        }
+      </script>
+    {%- endif -%}
     {%- if settings.favicon != blank -%}
       <link
         rel="icon"
