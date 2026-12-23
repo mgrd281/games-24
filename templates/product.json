@@ -25,11 +25,11 @@
             "slideshow_mobile_controls_style": "thumbnails",
             "thumbnail_position": "bottom",
             "thumbnail_width": 72,
-            "thumbnail_radius": 12,
+            "thumbnail_radius": 4,
             "aspect_ratio": "1",
             "constrain_to_viewport": false,
             "media_fit": "contain",
-            "media_radius": 18,
+            "media_radius": 4,
             "extend_media": false,
             "zoom": true,
             "video_loop": false,
@@ -203,7 +203,7 @@
                     "input_text_color": "{{ settings.color_palette.foreground }}",
                     "input_border_color": "{{ settings.color_palette.foreground }}",
                     "border_width": 1,
-                    "border_radius": 12
+                    "border_radius": 4
                   },
                   "blocks": {}
                 },

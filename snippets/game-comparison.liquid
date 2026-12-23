@@ -10,6 +10,7 @@
   <game-comparison
     id="GameComparison-{{ section.id }}"
     class="game-comparison"
+    lang="de"
     role="region"
     aria-labelledby="ComparisonTitle-{{ section.id }}"
     tabindex="-1"
@@ -18,7 +19,7 @@
       <h2 id="ComparisonTitle-{{ section.id }}">Versionen im Vergleich</h2>
       {% if count <= 50 %}
         <label class="game-comparison__filter" hidden>
-          <input type="checkbox" aria-controls="ComparisonTable-{{ section.id }}">
+          <input type="checkbox" role="switch" aria-controls="ComparisonTable-{{ section.id }}">
           Nur Unterschiede
         </label>
       {% endif %}
@@ -69,8 +70,11 @@
             <tr>
               <td class="game-comparison__key"></td>
               {% for variant in product.variants %}
-                <th scope="col" data-version="{{ variant.id }}">
-                  {% if platform_pair and variant.title == 'PS5' %}PlayStation 5{% else %}{{ variant.title | escape }}{% endif %}
+                <th scope="col" data-version="{{ variant.id }}"{% if variant.id == selected_id %} data-current{% endif %}>
+                  <span class="game-comparison__version">
+                    {% if platform_pair %}{% render 'game-platform-icon', platform: variant.title %}{% endif %}
+                    <span>{% if platform_pair and variant.title == 'PS5' %}PlayStation 5{% else %}{{ variant.title | escape }}{% endif %}</span>
+                  </span>
                 </th>
               {% endfor %}
             </tr>
@@ -82,7 +86,7 @@
                 <tr>
                   <th scope="row" class="game-comparison__key"><span>{{ option | escape }}</span></th>
                   {% for variant in product.variants %}
-                    <td data-version="{{ variant.id }}">{{ variant.options[index] | escape }}</td>
+                    <td data-version="{{ variant.id }}"{% if variant.id == selected_id %} data-current{% endif %}>{{ variant.options[index] | escape }}</td>
                   {% endfor %}
                 </tr>
               {% endfor %}
@@ -91,7 +95,7 @@
               <tr>
                 <th scope="row" class="game-comparison__key"><span>{{ field }}</span></th>
                 {% for variant in product.variants %}
-                  <td data-version="{{ variant.id }}">
+                  <td data-version="{{ variant.id }}"{% if variant.id == selected_id %} data-current{% endif %}>
                     {% case field %}
                       {% when 'Kompatibel mit' %}
                         {% if variant.title == 'PS5' %}PS5, PS5 Digital Edition und PS5&nbsp;Pro{% else %}Xbox Series&nbsp;X und Xbox Series&nbsp;S{% endif %}
@@ -121,7 +125,7 @@
             <tr>
               <td class="game-comparison__key"></td>
               {% for variant in product.variants %}
-                <td data-version="{{ variant.id }}">
+                <td data-version="{{ variant.id }}"{% if variant.id == selected_id %} data-current{% endif %}>
                   <a
                     class="game-comparison__link"
                     href="{{ product_path | escape }}?variant={{ variant.id }}#ProductInformation-{{ section.id }}"

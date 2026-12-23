@@ -90,15 +90,6 @@
       {%- endform -%}
     </div>
   {%- endif -%}
-  {% if request.page_type == 'product' and product_resource.id == product.id and product_resource.metafields.custom.code_in_box.value == true %}
-    <div class="product-format">
-      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 7v10l-9 5-9-5V7l9-5 9 5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/>
-      </svg>
-      {{ 'product_page.code_in_box' | t | escape }}
-    </div>
-  {% endif %}
 </product-price>
 
 {% render 'payment-terms-styles' %}

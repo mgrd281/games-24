@@ -22,7 +22,10 @@
     assign has_custom_variant_buttons = true
   endif
   assign fieldset_index = 0
-  assign guide_block = section.blocks | find: 'type', '_product-guide'
+  assign product_page = false
+  if request.page_type == 'product' and product_resource.id == product.id
+    assign product_page = true
+  endif
   assign option_count = product_resource.variants_count | default: product_resource.variants.size
 %}
 
@@ -112,10 +115,10 @@
               {%- if variant_style == 'swatch' -%}
                 <span class="variant-option__swatch-value">{{ product_option.selected_value }}</span>
               {%- endif %}
-              {% if forloop.first and guide_block and option_count > 1 and option_count <= 50 %}
+              {% if forloop.first and product_page and option_count > 1 and option_count <= 50 %}
                 <a class="game-compare-link" href="#GameComparison-{{ section.id }}">
                   <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></svg>
-                  Versionen vergleichen
+                  {{ 'product_page.compare' | t | escape }}
                 </a>
               {% endif %}
             </legend>
@@ -148,7 +151,7 @@
                   name="{{ product_option.name | escape }}-{{ block.id }}-{{ product_resource.id }}"
                   value="{{ product_option_value | escape }}"
                   aria-label="{{ product_option_value.name | escape }}{% if option_value_sold_out %} - {{ 'products.product.sold_out' | t }}{% elsif option_value_available == false %} - {{ 'products.product.unavailable' | t }}{% endif %}"
-                  {% if guide_block == blank and option_value_available == false %}aria-disabled="true"{% endif %}
+                  {% if product_page == false and option_value_available == false %}aria-disabled="true"{% endif %}
                   data-previous-checked="false"
                   data-fieldset-index="{{ fieldset_index }}"
                   data-input-index="{{ forloop.index0 }}"
@@ -190,7 +193,7 @@
                       data-key="variant-option-pill"
                     ></span>
                   {% endif %}
-                  {% if guide_block %}
+                  {% if product_page %}
                     {% if product_option_value.name == 'PS5' or product_option_value.name == 'Xbox Series X|S' %}
                       <span class="game-platform" aria-hidden="true">
                         {% render 'game-platform-icon', platform: product_option_value.name %}
@@ -202,11 +205,11 @@
                     data-key="variant-option-text"
                   >
                     {{- product_option_value | escape -}}
-                    {% if guide_block and option_value_available == false and product_resource.available %}
+                    {% if product_page and option_value_available == false and product_resource.available %}
                       <small>{% if option_value_sold_out %}{{ 'products.product.sold_out' | t }}{% else %}{{ 'products.product.unavailable' | t }}{% endif %}</small>
                     {% endif %}
                   </span>
-                  {% if guide_block %}<span class="game-option-mark" aria-hidden="true"></span>{% endif %}
+                  {% if product_page %}<span class="game-option-mark" aria-hidden="true"></span>{% endif %}
                 {% endif %}
                 {% render 'strikethrough-variant',
                   product_option: product_option_value,

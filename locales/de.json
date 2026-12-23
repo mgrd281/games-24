@@ -29,6 +29,15 @@
     "slider_label": "Slider"
   },
   "product_page": {
+    "compare": "Versionen vergleichen",
+    "inquire": "Verfügbarkeit anfragen",
+    "inquiry_subject": "Verfügbarkeit von {{ item }}",
+    "inquiry_message": "Hallo, wann ist „{{ item }}“ wieder verfügbar? Vielen Dank!",
+    "shared_cover": "Die Abbildung kann je nach Plattform abweichen.",
+    "postal": "Versand per Post",
+    "format_explanation": "Du erhältst den Downloadcode per Post in der Spielebox. Du brauchst kein Disc-Laufwerk. Den Code versenden wir nicht per E-Mail.",
+    "visual_open": "Spielszene {{ number }} vergrößern",
+    "visual_label": "Spielszene {{ number }}",
     "breadcrumbs": "Brotkrumennavigation",
     "share": "Teilen",
     "copy_link": "Link kopieren",
