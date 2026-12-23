@@ -31,4 +31,10 @@ Für normalen Text mindestens 4,5 zu 1 Kontrast einhalten, für Bedienelemente m
 - Kaufaktion schwarz mit weißer Schrift, zweite Aktion weiß mit schwarzer Kontur. Auf der Produktseite 54 px Höhe und 13 px Eckenradius. Shopify-Zahlungsmarken in ihrer Originaldarstellung belassen.
 - Plattformen mit 11 px Eckenradius, klarer Kontur und Häkchen für die aktuelle Auswahl. Verfügbarkeit und Fehler immer in Worten ausdrücken. Tastaturfokus deutlich markieren.
 - Kollektionen und Produktkarten verwenden neutrale Flächen, vollständige Cover und gut lesbare Preise. Originalbilder, Markenlogos und echte Farbmuster behalten ihre Farben. Nur die SVG-Platzhalter von Shopify in Graustufen darstellen. Farbige Verläufe und großflächige Schatten vermeiden.
-- Im Footer trennen feine Linien Newsletter, Navigation, Service und Rechtliches. Links beim Überfahren und bei Fokus unterstreichen. Bewegung auf kurze Rückmeldungen an Bedienelementen beschränken und reduzierte Bewegung respektieren.
+- Im Footer trennen feine Linien Newsletter, Navigation, Service und Rechtliches. Bewegung auf kurze Rückmeldungen an Bedienelementen beschränken und reduzierte Bewegung respektieren.
+
+## Links und Tastaturfokus
+
+- Links und als Links gestaltete Schaltflächen im gesamten Shop ohne Unterstreichung darstellen. Das gilt auch bei `:hover` und `:focus-visible`, für verschachtelte Beschriftungen und für neue Komponenten. Keine Unterstreichungen mit Rahmen oder Pseudoelementen nachbilden.
+- Links im Fließtext durch höhere Schriftstärke hervorheben. Beim Überfahren die Textfarbe oder den Hintergrund dezent ändern. Den sichtbaren Fokusrahmen für die Tastatur beibehalten.
+- Bei Änderungen die Links „Offizielle Spielszenen ansehen“, „Artikelbeschreibung“ und „Versionen vergleichen“ sowie die Navigation und den Footer mit Maus und Tabulatortaste prüfen.

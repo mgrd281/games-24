@@ -422,10 +422,8 @@
   font: 610 .875rem/1.5 var(--product-font);
   text-decoration: none;
   letter-spacing: -.012em;
-}
-.game-product .game-compare-link:hover, .game-product .game-service a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+
+  &:hover { color: var(--product-muted); }
 }
 .game-product .variant-option--buttons .variant-option__button-label:not(.variant-option__button-label--has-swatch) {
   flex: 1 1 100px;
@@ -653,7 +651,8 @@
 }
 .game-service svg { flex: none; }
 .game-service__shipping { color: var(--product-muted); padding-inline-end: 8px; }
-.game-service__shipping a { color: inherit; text-underline-offset: .2em; }
+.game-service__shipping a { color: var(--product-ink); font-weight: 650; }
+.game-service__shipping a:hover { color: var(--product-muted); }
 .game-service__shipping:has(a) { grid-column: 1 / -1; }
 .game-service__shipping:has(a) + .product-guide__jump { justify-self: start; }
 
@@ -712,11 +711,8 @@
   font: inherit;
   justify-self: end;
   text-decoration: none;
-}
 
-.game-product .product-information:has(> .product-guide) .product-guide__jump:is(:hover, :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  &:hover { color: var(--product-muted); }
 }
 
 .product-guide__jump svg {

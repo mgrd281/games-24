@@ -39,13 +39,14 @@
   align-items: center;
   gap: 12px;
   text-decoration: none;
-  text-underline-offset: 0.28em;
-  text-decoration-thickness: 1px;
 }
 
-.g24-footer a:is(:hover, :focus-visible) {
+.g24-footer a:hover {
+  color: var(--g24-muted);
+}
+
+.g24-footer__base a:hover {
   color: var(--g24-paper);
-  text-decoration-line: underline;
 }
 
 .g24-footer :is(a, button, input):focus-visible {
