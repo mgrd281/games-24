@@ -3,7 +3,7 @@
 Reihenfolge nach Nutzen und Risiko. Jeder Punkt ist ein eigener Branch mit Test.
 
 1. Plattformauswahl ohne Wortumbruch bei vielen Plattformen.
-2. Produktkarten mit Plattform, USK, Verfügbarkeit und Schnellkauf auf dem Handy.
+2. Produktkarten mit USK, Verfügbarkeit und Schnellkauf auf dem Handy.
 3. Echter Link auf die nächste Kollektionsseite, den auch das Nachladen verwendet.
 4. Barrierefreiheit: bekannte axe-Befunde beheben und aus `a11y-known.json` entfernen.
 5. Ein festes Organization- und WebSite-Schema.

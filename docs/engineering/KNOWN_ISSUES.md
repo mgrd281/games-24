@@ -8,7 +8,7 @@ Nur technische Punkte. Rechtliche, geschäftliche und shopbezogene Punkte gehör
 | --- | --- | --- |
 | Produktseite | Bei vier oder mehr Plattformen brechen Namen mitten im Wort um | `assets/product-page.css`, Plattformauswahl |
 | Produktseite | Überschriften in Empfehlungen und Beschreibung verwenden Newsreader statt Manrope | `snippets/theme-styles-variables.liquid`, `assets/base.css` |
-| Produktkarten | Plattform, USK, Verfügbarkeit und Lieferdatum fehlen, Schnellkauf auf dem Handy ebenfalls | `snippets/product-card*.liquid` |
+| Produktkarten | USK, Verfügbarkeit und Lieferdatum fehlen, Schnellkauf auf dem Handy ebenfalls | `snippets/product-card*.liquid` |
 | Plattformen | Nur PS5 und Xbox Series haben eigene Symbole und Zuordnung | `snippets/game-platform-icon.liquid` |
 | Kollektion | Weitere Seiten sind ohne JavaScript nicht erreichbar | `snippets/product-grid.liquid`, `sections/main-collection.liquid` |
 | Kollektion | Doppelte HTML-IDs in den Filtern | `blocks/filters.liquid` |

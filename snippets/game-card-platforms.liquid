@@ -1,0 +1,41 @@
+{% doc %}
+  Platforms on a product card. The platform option has priority, products without it use their platform tags.
+  Renders nothing when neither is maintained.
+  @param {product} [product] - Product of the card, blank for placeholders.
+{% enddoc %}
+
+{%- liquid
+  assign known_platforms = 'PS5,PS4,Xbox Series X|S,Xbox One,Nintendo Switch 2,Nintendo Switch,PC' | split: ','
+  assign platforms = ''
+
+  for option in product.options_with_values
+    assign option_key = option.name | downcase
+    if option_key == 'plattform' or option_key == 'platform'
+      assign platforms = option.values | join: ' · '
+    endif
+  endfor
+
+  if platforms == ''
+    capture tagged
+      for platform in known_platforms
+        if product.tags contains platform
+          echo platform | append: ','
+        endif
+      endfor
+    endcapture
+    assign platforms = tagged | strip | split: ',' | join: ' · '
+  endif
+-%}
+
+{%- if platforms != '' -%}
+  <p class="game-card-platforms">{{ platforms | replace: 'Switch 2', 'Switch 2' | escape }}</p>
+{%- endif -%}
+
+{% stylesheet %}
+  .game-card-platforms {
+    margin: 0;
+    color: var(--g24-secondary);
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+{% endstylesheet %}

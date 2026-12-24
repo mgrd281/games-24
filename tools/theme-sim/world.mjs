@@ -208,6 +208,7 @@ export const headset = product({
   vendor: 'Sony',
   type: 'Zubehör',
   price: 14999,
+  tags: ['PC', 'PS5'],
   compare: 16999,
   hue: 30,
 });

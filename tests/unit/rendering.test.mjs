@@ -79,3 +79,16 @@ test('JSON-Vorlagen verweisen nur auf vorhandene Sections und Blöcke', () => {
     }
   assert.deepEqual(missing, []);
 });
+
+test('Produktkarten nennen die Plattform aus Option oder Tags', async () => {
+  const { html } = await get('/collections/ps5');
+  const cards = html.split('<product-card').slice(1);
+  const platforms = (title) =>
+    cards
+      .find((card) => card.includes(`aria-label="${title}`))
+      .match(/game-card-platforms">([^<]+)<\/p>/)?.[1]
+      .replaceAll('\u00a0', ' ');
+  assert.equal(platforms('Grand Game VI'), 'PS5 · Xbox Series X|S', 'Option');
+  assert.equal(platforms('Kabelloses Headset'), 'PS5 · PC', 'Tags');
+  assert.equal(platforms('Rennlegenden 5'), undefined, 'ohne Angabe');
+});

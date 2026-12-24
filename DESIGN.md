@@ -31,6 +31,7 @@ Für normalen Text mindestens 4,5 zu 1 Kontrast einhalten, für Bedienelemente m
 - Kaufaktion schwarz mit weißer Schrift, zweite Aktion weiß mit schwarzer Kontur. Auf der Produktseite 54 px Höhe und 13 px Eckenradius. Shopify-Zahlungsmarken in ihrer Originaldarstellung belassen.
 - Plattformen mit 11 px Eckenradius, klarer Kontur und Häkchen für die aktuelle Auswahl. Verfügbarkeit und Fehler immer in Worten ausdrücken. Tastaturfokus deutlich markieren.
 - Kollektionen und Produktkarten verwenden neutrale Flächen, vollständige Cover und gut lesbare Preise. Originalbilder, Markenlogos und echte Farbmuster behalten ihre Farben. Nur die SVG-Platzhalter von Shopify in Graustufen darstellen. Farbige Verläufe und großflächige Schatten vermeiden.
+- Produktkarten nennen unter dem Preis die Plattform in Dunkelgrau, 14 px. Sie stammt aus der Option „Plattform“, sonst aus den Plattform-Tags. Ohne Angabe entfällt die Zeile.
 - Im Footer trennen feine Linien Newsletter, Navigation, Service und Rechtliches. Bewegung auf kurze Rückmeldungen an Bedienelementen beschränken und reduzierte Bewegung respektieren.
 
 ## Produktbilder und Artikelbeschreibung
