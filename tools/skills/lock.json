@@ -1,0 +1,132 @@
+{
+  "ab-testing": {
+    "source": "https://github.com/coreyhaines31/marketingskills/tree/52e78c716af775e50b80f72025413872aa0b09b5/skills/ab-testing",
+    "license": "MIT",
+    "sha256": "038502f8f15f883978a60758b377574e0216db2f5bd6dfa68d7e554c3cd11aa7"
+  },
+  "accessibility-engineering": {
+    "source": "https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08/skills/accessibility-engineering",
+    "license": "MIT",
+    "sha256": "70e658f09726478a80e17adff5b26b5699b3891d0b4c2176ef1674187517bcdf"
+  },
+  "ai-seo": {
+    "source": "https://github.com/coreyhaines31/marketingskills/tree/52e78c716af775e50b80f72025413872aa0b09b5/skills/ai-seo",
+    "license": "MIT",
+    "sha256": "74cf9b70976934e42e94373eca9fe08d2bfadb22aef3a453a4696fe5ecf5da3a"
+  },
+  "analytics": {
+    "source": "https://github.com/coreyhaines31/marketingskills/tree/52e78c716af775e50b80f72025413872aa0b09b5/skills/analytics",
+    "license": "MIT",
+    "sha256": "811a8a5966db0d615c2da322acce5af170cfc48cd2bc0ac737026927ea916e24"
+  },
+  "browser-testing-with-devtools": {
+    "source": "https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08/skills/browser-testing-with-devtools",
+    "license": "MIT",
+    "sha256": "d4f72d89f1898b59553d4ffb3418efe16444514050333c458d24d16daff49aa0"
+  },
+  "ci-cd-and-automation": {
+    "source": "https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08/skills/ci-cd-and-automation",
+    "license": "MIT",
+    "sha256": "23684cd5e32063bdf6c2e76c625bcf8284b8495090004a32fee5ebdd269073bf"
+  },
+  "code-review-and-quality": {
+    "source": "https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08/skills/code-review-and-quality",
+    "license": "MIT",
+    "sha256": "6a391948f54b2a5683658bafcdeb8b499ceeb0592d0f4b8af34e3f0fc1dd53d4"
+  },
+  "code-simplification": {
+    "source": "https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08/skills/code-simplification",
+    "license": "MIT",
+    "sha256": "b6d05cdcc4426313db0bc4fefffdcca7c9e471807b40e3402b6a2d95c9dffcab"
+  },
+  "competitor-profiling": {
+    "source": "https://github.com/coreyhaines31/marketingskills/tree/52e78c716af775e50b80f72025413872aa0b09b5/skills/competitor-profiling",
+    "license": "MIT",
+    "sha256": "defdb99f68d0175e60ea771c4c13a35c714dc96cddc9a8aea2388810e69da812"
+  },
+  "content-strategy": {
+    "source": "https://github.com/coreyhaines31/marketingskills/tree/52e78c716af775e50b80f72025413872aa0b09b5/skills/content-strategy",
+    "license": "MIT",
+    "sha256": "4cee02cf931c9e4cfb211ba6c322a6b945b49e1c1b61bb4e1ac4c95c10a7012b"
+  },
+  "copywriting": {
+    "source": "https://github.com/coreyhaines31/marketingskills/tree/52e78c716af775e50b80f72025413872aa0b09b5/skills/copywriting",
+    "license": "MIT",
+    "sha256": "404e2ee75a9399fd5785d1cbb2c1167c45758585f035fb571ca13f0de0646ed9"
+  },
+  "cro": {
+    "source": "https://github.com/coreyhaines31/marketingskills/tree/52e78c716af775e50b80f72025413872aa0b09b5/skills/cro",
+    "license": "MIT",
+    "sha256": "07be214c9de43a6e5b1969080ffd7c8ec66c0ce1a1ae228b85834ede89ad56d4"
+  },
+  "debugging-and-error-recovery": {
+    "source": "https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08/skills/debugging-and-error-recovery",
+    "license": "MIT",
+    "sha256": "f3e926b947c978f0c7b1884d730b4676a37714d0c8917c4f58b2829233d8eb8e"
+  },
+  "documentation-and-adrs": {
+    "source": "https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08/skills/documentation-and-adrs",
+    "license": "MIT",
+    "sha256": "6aff36e53d99394259a0adeb57545eb6dbef598cecd7d265e16b9a46ce24bdbb"
+  },
+  "frontend-design": {
+    "source": "https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070/skills/frontend-design",
+    "license": "Apache-2.0",
+    "sha256": "19de668f2da4a0cd78cce1a5e7e10094ac01d0feb80bcc7190fee085ce49df32"
+  },
+  "observability-and-instrumentation": {
+    "source": "https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08/skills/observability-and-instrumentation",
+    "license": "MIT",
+    "sha256": "44afece0e3fe772a19851f6121120139e7ed39c6fe3f090a63248c7842065284"
+  },
+  "performance-optimization": {
+    "source": "https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08/skills/performance-optimization",
+    "license": "MIT",
+    "sha256": "595768b2fd4bcce248b51cc1dae85b2529bf3adcdda7fb631717b5b5f689ca4e"
+  },
+  "schema": {
+    "source": "https://github.com/coreyhaines31/marketingskills/tree/52e78c716af775e50b80f72025413872aa0b09b5/skills/schema",
+    "license": "MIT",
+    "sha256": "0a2f3dbd788f883129f5d8622c06055a397fcf213b9f797eaf25b27bd2272cd6"
+  },
+  "security-and-hardening": {
+    "source": "https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08/skills/security-and-hardening",
+    "license": "MIT",
+    "sha256": "8888bcc3222eb7967ad094301df7405f671bb3e4241518d0b0e92b05a08434d8"
+  },
+  "seo-audit": {
+    "source": "https://github.com/coreyhaines31/marketingskills/tree/52e78c716af775e50b80f72025413872aa0b09b5/skills/seo-audit",
+    "license": "MIT",
+    "sha256": "d2e785ab7bc828feb753f9cb5f080cc40ded36a8364b207dd52b18885f68255e"
+  },
+  "shipping-and-launch": {
+    "source": "https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08/skills/shipping-and-launch",
+    "license": "MIT",
+    "sha256": "1db16e32e0211f6df9539836948ceb249045fa93245bb21c9d12c1150c265518"
+  },
+  "site-architecture": {
+    "source": "https://github.com/coreyhaines31/marketingskills/tree/52e78c716af775e50b80f72025413872aa0b09b5/skills/site-architecture",
+    "license": "MIT",
+    "sha256": "f4cef6f8267f723794fb4cf974ed33df674ab2ebf5857c3dfc9ec506ca71ea99"
+  },
+  "spec-driven-development": {
+    "source": "https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08/skills/spec-driven-development",
+    "license": "MIT",
+    "sha256": "083787ac3b1dddaff1474b42d6f1695430697b18a8997dfc810e2ab8d025789c"
+  },
+  "test-driven-development": {
+    "source": "https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08/skills/test-driven-development",
+    "license": "MIT",
+    "sha256": "8eb1aabd6d6c244401913f62992735842e2d5dff10e1e6839ac715840b7913d5"
+  },
+  "verification-before-completion": {
+    "source": "https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion",
+    "license": "MIT",
+    "sha256": "4b89e088a1adc0b08f6f34a802d711f63bb1c8104b8418768f9ef07075a7acbc"
+  },
+  "web-design-guidelines": {
+    "source": "https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines",
+    "license": "MIT",
+    "sha256": "e6d5d193937379d601baafb394340515ccfa90138a8102536870b282f572c519"
+  }
+}

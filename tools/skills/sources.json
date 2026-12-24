@@ -1,0 +1,69 @@
+{
+  "sources": [
+    {
+      "repo": "addyosmani/agent-skills",
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "path": "skills",
+      "skills": [
+        "accessibility-engineering",
+        "browser-testing-with-devtools",
+        "ci-cd-and-automation",
+        "code-review-and-quality",
+        "code-simplification",
+        "debugging-and-error-recovery",
+        "documentation-and-adrs",
+        "observability-and-instrumentation",
+        "performance-optimization",
+        "security-and-hardening",
+        "shipping-and-launch",
+        "spec-driven-development",
+        "test-driven-development"
+      ]
+    },
+    {
+      "repo": "obra/superpowers",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "path": "skills",
+      "skills": ["verification-before-completion"]
+    },
+    {
+      "repo": "anthropics/skills",
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "license": "Apache-2.0",
+      "licenseFile": "skills/frontend-design/LICENSE.txt",
+      "path": "skills",
+      "skills": ["frontend-design"]
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "license": "MIT",
+      "licenseFile": null,
+      "path": "skills",
+      "skills": ["web-design-guidelines"]
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "path": "skills",
+      "skills": [
+        "ab-testing",
+        "ai-seo",
+        "analytics",
+        "competitor-profiling",
+        "content-strategy",
+        "copywriting",
+        "cro",
+        "schema",
+        "seo-audit",
+        "site-architecture"
+      ]
+    }
+  ]
+}
