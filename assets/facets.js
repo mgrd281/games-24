@@ -11,6 +11,21 @@ import { CollectionUpdateEvent, SearchUpdateEvent, StandardEvents } from '@shopi
 const SEARCH_QUERY = 'q';
 
 /**
+ * Identifies the filters, sorting and search term in the current URL. The page number is left out because
+ * infinite scroll adds pages to the list without rendering the section again.
+ * @returns {string}
+ */
+function getFilterKey() {
+  const params = new URLSearchParams(window.location.search);
+  params.delete('page');
+  params.sort();
+  return params.toString();
+}
+
+/** The filters that the product list on the page shows. */
+let renderedFilterKey = getFilterKey();
+
+/**
  * Handles the main facets form functionality
  *
  * @typedef {Object} FacetsFormRefs
@@ -117,21 +132,38 @@ class FacetsFormComponent extends Component {
    */
   updateFilters = () => {
     this.#updateURLHash();
-    const renderPromise = this.#updateSection();
+    this.#renderCurrentURL();
+  };
+
+  /**
+   * Restores the product list and filters after the browser moved back or forward to another filter state.
+   * The browser may animate that navigation itself, so the update runs without a view transition.
+   */
+  restoreFromHistory() {
+    if (getFilterKey() !== renderedFilterKey) this.#renderCurrentURL({ viewTransition: false });
+  }
+
+  /**
+   * Renders the section for the current URL and announces the update
+   * @param {Object} [options]
+   * @param {boolean} [options.viewTransition] - Whether to animate the product grid
+   */
+  #renderCurrentURL({ viewTransition = !this.closest('dialog') } = {}) {
+    renderedFilterKey = getFilterKey();
+    const renderPromise = this.#updateSection(viewTransition);
     if (this.dataset.pageType === 'search') {
       this.#dispatchSearchUpdateEvent(renderPromise);
     } else {
       this.#dispatchCollectionUpdateEvent(renderPromise);
     }
-  };
+  }
 
   /**
    * Updates the section
+   * @param {boolean} viewTransition - Whether to animate the product grid
    * @returns {Promise<void>}
    */
-  #updateSection() {
-    const viewTransition = !this.closest('dialog');
-
+  #updateSection(viewTransition) {
     if (viewTransition) {
       return startViewTransition(() => sectionRenderer.renderSection(this.sectionId), ['product-grid']);
     } else {
@@ -182,12 +214,7 @@ class FacetsFormComponent extends Component {
     const destination = new URL(url, window.location.href);
     this.#preserveVendorView(destination.searchParams);
     history.pushState('', '', destination.href);
-    const renderPromise = this.#updateSection();
-    if (this.dataset.pageType === 'search') {
-      this.#dispatchSearchUpdateEvent(renderPromise);
-    } else {
-      this.#dispatchCollectionUpdateEvent(renderPromise);
-    }
+    this.#renderCurrentURL();
   }
 
   /**
@@ -226,6 +253,12 @@ class FacetsFormComponent extends Component {
 
 if (!customElements.get('facets-form-component')) {
   customElements.define('facets-form-component', FacetsFormComponent);
+
+  // A page can hold several filter forms for the same section. One of them restores it.
+  window.addEventListener('popstate', () => {
+    const facetsForm = document.querySelector('facets-form-component');
+    if (facetsForm instanceof FacetsFormComponent) facetsForm.restoreFromHistory();
+  });
 }
 
 /**
