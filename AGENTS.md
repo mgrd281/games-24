@@ -18,6 +18,7 @@ Shopify-Theme für einen deutschen Onlineshop mit Konsolenspielen, Konsolen und 
 | `tools/check`, `tests` | Prüfungen und Rückschrittsperre |
 | `tools/images`, `tools/perf`, `tools/skills`, `tools/mcp` | Bilder, Laborwerte, Skills, Prüfung der MCP-Server |
 | `.claude/skills` | Skills. `.agents/skills` verweist auf denselben Ordner |
+| `.claude/agents` | `shop-assistant` legt Produkte als Entwurf an und prüft sie |
 
 Grundlage ist das Shopify-Theme Dwell 4.5.1. Eigene Teile heißen `game-*` oder liegen in `product-page.css`, `product-delivery` und `product-service`. Shopify übernimmt aus dem Hauptordner nur die Theme-Ordner sowie `AGENTS.md` und `DESIGN.md`.
 
